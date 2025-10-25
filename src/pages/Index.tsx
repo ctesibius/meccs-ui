@@ -90,37 +90,55 @@ const Index = () => {
   const [progress, setProgress] = useState(33);
 
   return (
-    <div className="flex min-h-screen">
-      {/* Main Content Area */}
-      <div className="flex-1 min-h-screen pb-20">
-        {/* Sticky Header */}
-        <header className="sticky top-0 z-50 glass-effect border-b border-glass-border">
-          <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl gradient-primary flex items-center justify-center shadow-glow">
-                <Sparkles className="h-5 w-5 text-white" />
-              </div>
-              <h1 className="text-2xl font-bold">UI Playground</h1>
-            </div>
+    <div className="min-h-screen">
+      {/* Top Navigation Bar */}
+      <header className="sticky top-0 z-40 w-full border-b bg-card/95 backdrop-blur-sm">
+        <div className="container flex h-16 items-center justify-between px-6">
+          <div className="flex items-center gap-6">
+            <h1 className="text-xl font-bold">UI Playground</h1>
+            <nav className="hidden md:flex items-center gap-6 text-sm">
+              <a href="#components" className="text-muted-foreground hover:text-foreground transition-colors">
+                Components
+              </a>
+              <a href="#blocks" className="text-muted-foreground hover:text-foreground transition-colors">
+                Blocks
+              </a>
+              <a href="#themes" className="text-muted-foreground hover:text-foreground transition-colors">
+                Themes
+              </a>
+            </nav>
+          </div>
+          <div className="flex items-center gap-3">
             <ThemeToggle />
           </div>
-        </header>
-
-        {/* Main Content */}
-        <main className="container mx-auto px-6 py-12">
-        {/* Hero Section */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
-            <Zap className="h-4 w-4" />
-            Complete Design System
-          </div>
-          <h1 className="mb-4 gradient-primary bg-clip-text text-transparent">
-            Component Library
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A comprehensive showcase of all UI components, patterns, and design tokens for building modern SaaS applications.
-          </p>
         </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="border-b bg-gradient-to-b from-background to-muted/20">
+        <div className="container px-6 py-24 md:py-32">
+          <div className="mx-auto max-w-3xl text-center space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs">
+              <Sparkles className="w-3 h-3 text-primary" />
+              <span>New: Dynamic Design System Configuration</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight">
+              The Foundation for your Design System
+            </h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              A set of beautifully designed components that you can customize, extend, and build on. 
+              Start here then make it your own. Open Source. Open Code.
+            </p>
+            <div className="flex items-center justify-center gap-4 pt-4">
+              <Button size="lg">Get Started</Button>
+              <Button size="lg" variant="outline">View Components</Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <div className="container mx-auto px-6 py-12 max-w-7xl">
 
         {/* Color Palette Section */}
         <ComponentSection 
@@ -852,14 +870,11 @@ const Index = () => {
             </div>
           </ComponentDemo>
         </ComponentSection>
-      </main>
-    </div>
+      </div>
 
-    {/* Design Config Sidebar */}
-    <aside className="sticky top-0 h-screen">
+      {/* Config Drawer */}
       <DesignConfigPanel />
-    </aside>
-  </div>
+    </div>
   );
 };
 

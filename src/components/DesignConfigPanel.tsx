@@ -4,8 +4,19 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Card } from '@/components/ui/card';
-import { Shuffle, RotateCcw, Palette, Ruler, Type, Box, Space } from 'lucide-react';
+import { Shuffle, RotateCcw, Palette, Ruler, Type, Box, Space, Grid3x3, Square } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+import { Settings } from 'lucide-react';
 
 const presetColors = [
   { name: 'Purple', hue: 262 },
@@ -21,6 +32,7 @@ const presetColors = [
 export function DesignConfigPanel() {
   const { tokens, updateToken, generateColorScheme, randomizeColors, resetDefaults } = useDesignSystem();
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [open, setOpen] = useState(false);
 
   const handlePresetColor = (hue: number) => {
     generateColorScheme(hue);
@@ -29,16 +41,34 @@ export function DesignConfigPanel() {
   };
 
   return (
-    <div className="w-80 h-screen overflow-y-auto border-l border-border bg-card p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold flex items-center gap-2">
-          <Palette className="w-5 h-5" />
-          Design Config
-        </h2>
-        <Button variant="ghost" size="icon" onClick={resetDefaults} title="Reset to defaults">
-          <RotateCcw className="w-4 h-4" />
+    <Drawer open={open} onOpenChange={setOpen} direction="right">
+      <DrawerTrigger asChild>
+        <Button 
+          variant="outline" 
+          size="icon"
+          className="fixed top-4 right-4 z-50 h-10 w-10 rounded-full shadow-lg bg-card/90 backdrop-blur-sm border-border/50"
+        >
+          <Settings className="w-5 h-5" />
         </Button>
-      </div>
+      </DrawerTrigger>
+      <DrawerContent className="h-screen w-[400px] fixed right-0 top-0 mt-0 rounded-none">
+        <div className="h-full overflow-y-auto">
+          <DrawerHeader className="sticky top-0 bg-card/95 backdrop-blur-sm border-b z-10">
+            <div className="flex items-center justify-between">
+              <DrawerTitle className="flex items-center gap-2">
+                <Palette className="w-5 h-5" />
+                Design Configuration
+              </DrawerTitle>
+              <Button variant="ghost" size="icon" onClick={resetDefaults} title="Reset to defaults">
+                <RotateCcw className="w-4 h-4" />
+              </Button>
+            </div>
+            <DrawerDescription>
+              Customize your design system tokens and see changes in real-time
+            </DrawerDescription>
+          </DrawerHeader>
+
+          <div className="p-6 space-y-6">
 
       {/* Color Configuration */}
       <Card className="p-4 space-y-4">
@@ -235,15 +265,70 @@ export function DesignConfigPanel() {
         </div>
       </Card>
 
+      {/* Background Style Configuration */}
+      <Card className="p-4 space-y-4">
+        <Label className="text-sm font-semibold flex items-center gap-2">
+          <Grid3x3 className="w-4 h-4" />
+          Background Style
+        </Label>
+        <div className="grid grid-cols-2 gap-2">
+          {(['solid', 'gradient', 'mesh', 'dots'] as const).map((style) => (
+            <Button
+              key={style}
+              variant={tokens.backgroundStyle === style ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => updateToken('backgroundStyle', style as any)}
+              className="capitalize"
+            >
+              {style}
+            </Button>
+          ))}
+        </div>
+      </Card>
+
+      {/* Border Style Configuration */}
+      <Card className="p-4 space-y-4">
+        <Label className="text-sm font-semibold flex items-center gap-2">
+          <Square className="w-4 h-4" />
+          Border Style
+        </Label>
+        <div className="grid grid-cols-2 gap-2">
+          {(['solid', 'dashed', 'dotted', 'none'] as const).map((style) => (
+            <Button
+              key={style}
+              variant={tokens.borderStyle === style ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => updateToken('borderStyle', style as any)}
+              className="capitalize"
+            >
+              {style}
+            </Button>
+          ))}
+        </div>
+        <div 
+          className="h-16 rounded-lg bg-card" 
+          style={{ 
+            borderWidth: tokens.borderStyle === 'none' ? '0' : '2px',
+            borderStyle: tokens.borderStyle === 'none' ? 'solid' : tokens.borderStyle,
+            borderColor: 'hsl(var(--border))'
+          }} 
+        />
+      </Card>
+
       {/* Export Config */}
       <Card className="p-4 space-y-2 bg-muted/50">
         <Label className="text-xs font-semibold">CSS Variables</Label>
         <pre className="text-[10px] bg-background p-2 rounded overflow-x-auto">
 {`--primary: ${tokens.primaryHue} ${tokens.primarySat}% ${tokens.primaryLight}%;
 --accent: ${tokens.accentHue} ${tokens.accentSat}% ${tokens.accentLight}%;
---radius: ${tokens.radius}rem;`}
+--radius: ${tokens.radius}rem;
+--background-style: ${tokens.backgroundStyle};
+--border-style: ${tokens.borderStyle};`}
         </pre>
       </Card>
-    </div>
+          </div>
+        </div>
+      </DrawerContent>
+    </Drawer>
   );
 }

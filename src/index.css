@@ -173,8 +173,43 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground antialiased;
-    background: var(--gradient-background);
     min-height: 100vh;
+  }
+
+  body.bg-solid {
+    background: var(--gradient-background);
+  }
+
+  body.bg-gradient {
+    background-image: radial-gradient(
+      circle at 20% 20%,
+      hsl(var(--brand-muted) / 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      hsl(var(--brand-accent) / 0.08),
+      transparent 70%
+    );
+    background-color: hsl(var(--background));
+    background-attachment: fixed;
+  }
+
+  body.bg-mesh {
+    background-image: 
+      linear-gradient(135deg, hsl(var(--brand-muted) / 0.05) 25%, transparent 25%),
+      linear-gradient(225deg, hsl(var(--brand-muted) / 0.05) 25%, transparent 25%),
+      linear-gradient(45deg, hsl(var(--brand-muted) / 0.05) 25%, transparent 25%),
+      linear-gradient(315deg, hsl(var(--brand-muted) / 0.05) 25%, hsl(var(--background)) 25%);
+    background-size: 80px 80px;
+    background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
+    background-color: hsl(var(--background));
+  }
+
+  body.bg-dots {
+    background-image: radial-gradient(circle, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-color: hsl(var(--background));
   }
 
   h1, h2, h3, h4, h5, h6 {

@@ -11,6 +11,8 @@ interface DesignTokens {
   fontScale: number;
   shadowIntensity: number;
   spacing: number;
+  backgroundStyle: 'solid' | 'gradient' | 'mesh' | 'dots';
+  borderStyle: 'solid' | 'dashed' | 'dotted' | 'none';
 }
 
 interface DesignSystemContextType {
@@ -32,6 +34,8 @@ const defaultTokens: DesignTokens = {
   fontScale: 1,
   shadowIntensity: 1,
   spacing: 1,
+  backgroundStyle: 'gradient',
+  borderStyle: 'solid',
 };
 
 const DesignSystemContext = createContext<DesignSystemContextType | undefined>(undefined);
@@ -72,6 +76,14 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
     
     // Update spacing scale
     root.style.setProperty('--spacing-scale', `${tokens.spacing}`);
+    
+    // Update background style
+    const body = document.body;
+    body.classList.remove('bg-solid', 'bg-gradient', 'bg-mesh', 'bg-dots');
+    body.classList.add(`bg-${tokens.backgroundStyle}`);
+    
+    // Update border style
+    root.style.setProperty('--border-style', tokens.borderStyle);
   }, [tokens]);
 
   const updateToken = (key: keyof DesignTokens, value: number) => {
