@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { DesignConfigPanel } from "@/components/DesignConfigPanel";
 import { ComponentSection } from "@/components/ComponentSection";
 import { ComponentDemo } from "@/components/ComponentDemo";
 import { Button } from "@/components/ui/button";
@@ -89,22 +90,24 @@ const Index = () => {
   const [progress, setProgress] = useState(33);
 
   return (
-    <div className="min-h-screen pb-20">
-      {/* Sticky Header */}
-      <header className="sticky top-0 z-50 glass-effect border-b border-glass-border">
-        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl gradient-primary flex items-center justify-center shadow-glow">
-              <Sparkles className="h-5 w-5 text-white" />
+    <div className="flex min-h-screen">
+      {/* Main Content Area */}
+      <div className="flex-1 min-h-screen pb-20">
+        {/* Sticky Header */}
+        <header className="sticky top-0 z-50 glass-effect border-b border-glass-border">
+          <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl gradient-primary flex items-center justify-center shadow-glow">
+                <Sparkles className="h-5 w-5 text-white" />
+              </div>
+              <h1 className="text-2xl font-bold">UI Playground</h1>
             </div>
-            <h1 className="text-2xl font-bold">UI Playground</h1>
+            <ThemeToggle />
           </div>
-          <ThemeToggle />
-        </div>
-      </header>
+        </header>
 
-      {/* Main Content */}
-      <main className="container mx-auto px-6 py-12">
+        {/* Main Content */}
+        <main className="container mx-auto px-6 py-12">
         {/* Hero Section */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
@@ -851,6 +854,12 @@ const Index = () => {
         </ComponentSection>
       </main>
     </div>
+
+    {/* Design Config Sidebar */}
+    <aside className="sticky top-0 h-screen">
+      <DesignConfigPanel />
+    </aside>
+  </div>
   );
 };
 
