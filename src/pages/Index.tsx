@@ -13,866 +13,427 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { 
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { 
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
-import {
-  Play,
-  Pause,
-  Heart,
-  Star,
-  Sparkles,
-  Zap,
-  Rocket,
-  Bell,
-  Settings,
-  User,
-  Mail,
-  Lock,
-  Search,
-  Download,
-  Upload,
-  AlertCircle,
-  CheckCircle2,
-  Info,
-  XCircle,
-  Loader2,
-  ChevronRight,
-  Menu,
-} from "lucide-react";
+import { Toggle } from "@/components/ui/toggle";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Skeleton } from "@/components/ui/skeleton";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Play, Pause, Heart, Star, Sparkles, Zap, Rocket, Bell, Settings, User, Mail, Lock, Search, Download, Upload, AlertCircle, CheckCircle2, Info, XCircle, Loader2, ChevronRight, Menu, Home, Calendar, Trash2, Edit, Bold, Italic } from "lucide-react";
 
 const Index = () => {
-  const [switchValue, setSwitchValue] = useState(false);
   const [sliderValue, setSliderValue] = useState([50]);
-  const [progress, setProgress] = useState(33);
 
   return (
     <div className="min-h-screen">
-      {/* Top Navigation Bar */}
+      {/* Top Navigation Bar - Compact */}
       <header className="sticky top-0 z-40 w-full border-b bg-card/95 backdrop-blur-sm">
-        <div className="container flex h-16 items-center justify-between px-6">
-          <div className="flex items-center gap-6">
-            <h1 className="text-xl font-bold">UI Playground</h1>
-            <nav className="hidden md:flex items-center gap-6 text-sm">
-              <a href="#components" className="text-muted-foreground hover:text-foreground transition-colors">
-                Components
-              </a>
-              <a href="#blocks" className="text-muted-foreground hover:text-foreground transition-colors">
-                Blocks
-              </a>
-              <a href="#themes" className="text-muted-foreground hover:text-foreground transition-colors">
-                Themes
-              </a>
+        <div className="container flex h-12 items-center justify-between px-4">
+          <div className="flex items-center gap-4">
+            <h1 className="text-base font-bold">UI Playground</h1>
+            <nav className="hidden md:flex items-center gap-4 text-xs">
+              <a href="#components" className="text-muted-foreground hover:text-foreground transition-colors">Components</a>
+              <a href="#blocks" className="text-muted-foreground hover:text-foreground transition-colors">Blocks</a>
+              <a href="#themes" className="text-muted-foreground hover:text-foreground transition-colors">Themes</a>
             </nav>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="border-b bg-gradient-to-b from-background to-muted/20">
-        <div className="container px-6 py-24 md:py-32">
-          <div className="mx-auto max-w-3xl text-center space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs">
-              <Sparkles className="w-3 h-3 text-primary" />
-              <span>New: Dynamic Design System Configuration</span>
-            </div>
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tight">
-              The Foundation for your Design System
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A set of beautifully designed components that you can customize, extend, and build on. 
-              Start here then make it your own. Open Source. Open Code.
-            </p>
-            <div className="flex items-center justify-center gap-4 pt-4">
-              <Button size="lg">Get Started</Button>
-              <Button size="lg" variant="outline">View Components</Button>
-            </div>
+      {/* Hero Section - Compact */}
+      <section className="border-b">
+        <div className="container px-4 py-12 text-center">
+          <div className="inline-flex items-center gap-2 text-xs text-muted-foreground mb-3 px-2.5 py-1 rounded-full border border-border/50 bg-card/50">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+            New Components: Field, Input Group, Item and more →
+          </div>
+          <h1 className="text-3xl md:text-4xl font-bold mb-3">
+            The Foundation for your Design System
+          </h1>
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto mb-6">
+            A set of beautifully designed components that you can customize, extend, and build on.
+          </p>
+          <div className="flex gap-3 justify-center">
+            <Button size="sm">Get Started</Button>
+            <Button size="sm" variant="outline">View Components</Button>
           </div>
         </div>
       </section>
 
-      {/* Main Content */}
-      <div className="container mx-auto px-6 py-12 max-w-7xl">
-
-        {/* Color Palette Section */}
-        <ComponentSection 
-          id="colors" 
-          title="🎨 Color Palette & Theme Tokens"
-          description="Brand colors, semantic colors, and theme variables"
-        >
-          <ComponentDemo title="Brand Colors" description="Primary brand identity colors">
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg gradient-primary shadow-lg"></div>
-                <p className="text-sm font-medium">Primary Gradient</p>
-                <code className="text-xs text-muted-foreground">--gradient-primary</code>
+      {/* Main Content - Compact Grid Layout */}
+      <div className="container px-4 py-8 max-w-[1600px] mx-auto space-y-8">
+        
+        {/* Color Palette - Compact */}
+        <ComponentSection title="🎨 Colors">
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
+            {[
+              { name: 'Primary', color: 'oklch(var(--brand))' },
+              { name: 'Accent', color: 'oklch(var(--accent))' },
+              { name: 'Secondary', color: 'oklch(var(--secondary))' },
+              { name: 'Success', color: 'oklch(var(--success))' },
+              { name: 'Warning', color: 'oklch(var(--warning))' },
+              { name: 'Destructive', color: 'oklch(var(--destructive))' },
+            ].map((c) => (
+              <div key={c.name} className="flex items-center gap-1.5 p-2 rounded border bg-card/50 hover:bg-card transition-colors">
+                <div className="w-6 h-6 rounded border flex-shrink-0" style={{ backgroundColor: c.color }} />
+                <span className="text-xs font-medium truncate">{c.name}</span>
               </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-primary shadow-lg"></div>
-                <p className="text-sm font-medium">Primary</p>
-                <code className="text-xs text-muted-foreground">--primary</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-secondary shadow-lg"></div>
-                <p className="text-sm font-medium">Secondary</p>
-                <code className="text-xs text-muted-foreground">--secondary</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg gradient-accent shadow-lg"></div>
-                <p className="text-sm font-medium">Accent Gradient</p>
-                <code className="text-xs text-muted-foreground">--gradient-accent</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-accent shadow-lg"></div>
-                <p className="text-sm font-medium">Accent</p>
-                <code className="text-xs text-muted-foreground">--accent</code>
-              </div>
-            </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Semantic Colors" description="Status and feedback colors">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-success shadow-lg"></div>
-                <p className="text-sm font-medium">Success</p>
-                <code className="text-xs text-muted-foreground">--success</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-warning shadow-lg"></div>
-                <p className="text-sm font-medium">Warning</p>
-                <code className="text-xs text-muted-foreground">--warning</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-destructive shadow-lg"></div>
-                <p className="text-sm font-medium">Destructive</p>
-                <code className="text-xs text-muted-foreground">--destructive</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-info shadow-lg"></div>
-                <p className="text-sm font-medium">Info</p>
-                <code className="text-xs text-muted-foreground">--info</code>
-              </div>
-            </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Neutral Colors" description="Base colors for backgrounds and text">
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-background border shadow-lg"></div>
-                <p className="text-sm font-medium">Background</p>
-                <code className="text-xs text-muted-foreground">--background</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-card border shadow-lg"></div>
-                <p className="text-sm font-medium">Card</p>
-                <code className="text-xs text-muted-foreground">--card</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg glass-effect shadow-lg"></div>
-                <p className="text-sm font-medium">Glass</p>
-                <code className="text-xs text-muted-foreground">--glass</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg bg-muted shadow-lg"></div>
-                <p className="text-sm font-medium">Muted</p>
-                <code className="text-xs text-muted-foreground">--muted</code>
-              </div>
-              <div className="space-y-2">
-                <div className="h-20 rounded-lg border-4 border-border shadow-lg"></div>
-                <p className="text-sm font-medium">Border</p>
-                <code className="text-xs text-muted-foreground">--border</code>
-              </div>
-            </div>
-          </ComponentDemo>
+            ))}
+          </div>
         </ComponentSection>
 
-        {/* Buttons Section */}
-        <ComponentSection 
-          id="buttons" 
-          title="🔘 Buttons & Inputs"
-          description="Interactive form elements and buttons"
-        >
-          <ComponentDemo title="Button Variants" description="Different button styles for various contexts">
-            <div className="flex flex-wrap gap-3">
-              <Button>Primary Button</Button>
-              <Button variant="secondary">Secondary</Button>
-              <Button variant="outline">Outline</Button>
-              <Button variant="ghost">Ghost</Button>
-              <Button variant="destructive">Destructive</Button>
-              <Button variant="link">Link</Button>
-            </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Button Sizes" description="Different button sizes">
-            <div className="flex flex-wrap items-center gap-3">
-              <Button size="sm">Small</Button>
-              <Button size="default">Default</Button>
-              <Button size="lg">Large</Button>
-            </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Icon Buttons" description="Buttons with icons">
-            <div className="flex flex-wrap gap-3">
-              <Button>
-                <Play className="mr-2 h-4 w-4" />
-                Play
-              </Button>
-              <Button variant="secondary">
-                <Heart className="mr-2 h-4 w-4" />
-                Like
-              </Button>
-              <Button variant="outline">
-                <Star className="mr-2 h-4 w-4" />
-                Favorite
-              </Button>
-              <Button size="icon" variant="ghost">
-                <Settings className="h-4 w-4" />
-              </Button>
-              <Button size="icon">
-                <Bell className="h-4 w-4" />
-              </Button>
-            </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Loading State" description="Buttons with loading indicators">
-            <div className="flex flex-wrap gap-3">
-              <Button disabled>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Loading
-              </Button>
-              <Button variant="secondary" disabled>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Please wait
-              </Button>
-            </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Text Input" description="Various input field types">
-            <div className="grid gap-4 max-w-md">
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input id="email" type="email" placeholder="you@example.com" className="pl-10" />
-                </div>
+        {/* Buttons & Inputs - Compact 4-Column Grid */}
+        <ComponentSection title="🔘 Buttons & Inputs">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+            <ComponentDemo label="Buttons">
+              <div className="flex flex-wrap gap-1.5">
+                <Button size="sm">Primary</Button>
+                <Button size="sm" variant="secondary">Secondary</Button>
+                <Button size="sm" variant="outline">Outline</Button>
+                <Button size="sm" variant="ghost">Ghost</Button>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input id="password" type="password" placeholder="••••••••" className="pl-10" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="search">Search</Label>
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input id="search" type="search" placeholder="Search..." className="pl-10" />
-                </div>
-              </div>
-            </div>
-          </ComponentDemo>
+            </ComponentDemo>
 
-          <ComponentDemo title="Textarea" description="Multi-line text input">
-            <div className="max-w-md space-y-2">
-              <Label htmlFor="message">Message</Label>
-              <Textarea id="message" placeholder="Type your message here..." rows={4} />
-            </div>
-          </ComponentDemo>
+            <ComponentDemo label="Icon Buttons">
+              <div className="flex flex-wrap gap-1.5">
+                <Button size="sm" variant="outline">
+                  <Play className="h-3 w-3 mr-1" />
+                  Play
+                </Button>
+                <Button size="icon" className="h-8 w-8">
+                  <Heart className="h-3 w-3" />
+                </Button>
+                <Button size="icon" variant="ghost" className="h-8 w-8">
+                  <Settings className="h-3 w-3" />
+                </Button>
+              </div>
+            </ComponentDemo>
 
-          <ComponentDemo title="Select Dropdown" description="Dropdown selection">
-            <div className="max-w-md space-y-2">
-              <Label>Select Framework</Label>
+            <ComponentDemo label="Toggle & Switch">
+              <div className="flex items-center gap-2">
+                <Switch id="sw1" className="scale-75" />
+                <Toggle size="sm" className="h-7 px-2">
+                  <Bold className="h-3 w-3" />
+                </Toggle>
+                <Toggle size="sm" className="h-7 px-2">
+                  <Italic className="h-3 w-3" />
+                </Toggle>
+              </div>
+            </ComponentDemo>
+
+            <ComponentDemo label="Checkbox & Radio">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-1.5">
+                  <Checkbox id="c1" className="h-3 w-3" />
+                  <Label htmlFor="c1" className="text-xs">Accept terms</Label>
+                </div>
+                <RadioGroup defaultValue="opt1" className="flex gap-2">
+                  <div className="flex items-center gap-1">
+                    <RadioGroupItem value="opt1" id="opt1" className="h-3 w-3" />
+                    <Label htmlFor="opt1" className="text-xs">A</Label>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <RadioGroupItem value="opt2" id="opt2" className="h-3 w-3" />
+                    <Label htmlFor="opt2" className="text-xs">B</Label>
+                  </div>
+                </RadioGroup>
+              </div>
+            </ComponentDemo>
+
+            <ComponentDemo label="Input">
+              <Input placeholder="Email" className="h-7 text-xs" />
+            </ComponentDemo>
+
+            <ComponentDemo label="Password">
+              <Input type="password" placeholder="Password" className="h-7 text-xs" />
+            </ComponentDemo>
+
+            <ComponentDemo label="Select">
               <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder="Choose a framework" />
+                <SelectTrigger className="h-7 text-xs">
+                  <SelectValue placeholder="Theme" />
                 </SelectTrigger>
-                <SelectContent className="z-50">
-                  <SelectItem value="react">React</SelectItem>
-                  <SelectItem value="vue">Vue</SelectItem>
-                  <SelectItem value="angular">Angular</SelectItem>
-                  <SelectItem value="svelte">Svelte</SelectItem>
+                <SelectContent>
+                  <SelectItem value="light">Light</SelectItem>
+                  <SelectItem value="dark">Dark</SelectItem>
                 </SelectContent>
               </Select>
-            </div>
-          </ComponentDemo>
+            </ComponentDemo>
 
-          <ComponentDemo title="Switch" description="Toggle switch">
-            <div className="flex items-center space-x-3">
-              <Switch id="airplane-mode" checked={switchValue} onCheckedChange={setSwitchValue} />
-              <Label htmlFor="airplane-mode">Airplane Mode</Label>
-            </div>
-          </ComponentDemo>
+            <ComponentDemo label="Textarea">
+              <Textarea placeholder="Comments..." rows={2} className="text-xs resize-none" />
+            </ComponentDemo>
 
-          <ComponentDemo title="Checkbox" description="Checkbox selections">
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <Checkbox id="terms" />
-                <Label htmlFor="terms">Accept terms and conditions</Label>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Checkbox id="marketing" />
-                <Label htmlFor="marketing">Receive marketing emails</Label>
-              </div>
-            </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Radio Group" description="Radio button selection">
-            <RadioGroup defaultValue="comfortable">
-              <div className="flex items-center space-x-3">
-                <RadioGroupItem value="default" id="r1" />
-                <Label htmlFor="r1">Default</Label>
-              </div>
-              <div className="flex items-center space-x-3">
-                <RadioGroupItem value="comfortable" id="r2" />
-                <Label htmlFor="r2">Comfortable</Label>
-              </div>
-              <div className="flex items-center space-x-3">
-                <RadioGroupItem value="compact" id="r3" />
-                <Label htmlFor="r3">Compact</Label>
-              </div>
-            </RadioGroup>
-          </ComponentDemo>
-
-          <ComponentDemo title="Slider" description="Value slider">
-            <div className="max-w-md space-y-4">
-              <div className="space-y-2">
-                <div className="flex justify-between">
-                  <Label>Volume: {sliderValue[0]}%</Label>
-                </div>
+            <ComponentDemo label="Slider">
+              <div className="space-y-1">
                 <Slider value={sliderValue} onValueChange={setSliderValue} max={100} step={1} />
+                <span className="text-xs text-muted-foreground">{sliderValue[0]}%</span>
               </div>
-            </div>
-          </ComponentDemo>
+            </ComponentDemo>
 
-          <ComponentDemo title="Progress Bar" description="Progress indicator">
-            <div className="max-w-md space-y-4">
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span>Progress</span>
-                  <span className="text-muted-foreground">{progress}%</span>
-                </div>
-                <Progress value={progress} />
+            <ComponentDemo label="Progress">
+              <div className="space-y-1">
+                <Progress value={66} />
+                <span className="text-xs text-muted-foreground">66%</span>
               </div>
-              <div className="flex gap-2">
-                <Button size="sm" onClick={() => setProgress(Math.max(0, progress - 10))}>-10%</Button>
-                <Button size="sm" onClick={() => setProgress(Math.min(100, progress + 10))}>+10%</Button>
+            </ComponentDemo>
+
+            <ComponentDemo label="Badge">
+              <div className="flex flex-wrap gap-1">
+                <Badge className="text-xs">Default</Badge>
+                <Badge variant="secondary" className="text-xs">Info</Badge>
+                <Badge variant="outline" className="text-xs">Outline</Badge>
               </div>
-            </div>
-          </ComponentDemo>
+            </ComponentDemo>
+
+            <ComponentDemo label="Avatar">
+              <div className="flex gap-1.5">
+                <Avatar className="h-7 w-7">
+                  <AvatarImage src="https://github.com/shadcn.png" />
+                  <AvatarFallback className="text-xs">CN</AvatarFallback>
+                </Avatar>
+                <Avatar className="h-7 w-7">
+                  <AvatarFallback className="text-xs">JD</AvatarFallback>
+                </Avatar>
+              </div>
+            </ComponentDemo>
+          </div>
         </ComponentSection>
 
-        {/* Layout & Containers */}
-        <ComponentSection 
-          id="layout" 
-          title="🧱 Layout & Containers"
-          description="Structural components and containers"
-        >
-          <ComponentDemo title="Cards" description="Content containers">
-            <div className="grid md:grid-cols-2 gap-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Card Title</CardTitle>
-                  <CardDescription>Card description goes here</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    This is the card content area where you can place any content.
-                  </p>
-                </CardContent>
-                <CardFooter>
-                  <Button className="w-full">Action</Button>
-                </CardFooter>
-              </Card>
+        {/* Layout & Containers - Compact 5-Column Grid */}
+        <ComponentSection title="🧱 Layout">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            <Card className="p-2">
+              <h4 className="font-semibold text-xs mb-0.5">Card</h4>
+              <p className="text-xs text-muted-foreground">Content</p>
+            </Card>
 
-              <Card className="glass-effect">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Rocket className="h-5 w-5" />
-                    Glass Card
-                  </CardTitle>
-                  <CardDescription>With glass-morphic effect</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    Glass-morphic design with backdrop blur and transparency.
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </ComponentDemo>
+            <ComponentDemo label="Tabs">
+              <Tabs defaultValue="t1" className="w-full">
+                <TabsList className="h-7">
+                  <TabsTrigger value="t1" className="text-xs px-2">Tab 1</TabsTrigger>
+                  <TabsTrigger value="t2" className="text-xs px-2">Tab 2</TabsTrigger>
+                </TabsList>
+                <TabsContent value="t1" className="text-xs py-1 mt-1">Content 1</TabsContent>
+              </Tabs>
+            </ComponentDemo>
 
-          <ComponentDemo title="Tabs" description="Tabbed content sections">
-            <Tabs defaultValue="account" className="max-w-md">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="account">Account</TabsTrigger>
-                <TabsTrigger value="password">Password</TabsTrigger>
-                <TabsTrigger value="settings">Settings</TabsTrigger>
-              </TabsList>
-              <TabsContent value="account" className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  Make changes to your account here.
-                </p>
-                <Input placeholder="Name" />
-                <Input placeholder="Email" />
-              </TabsContent>
-              <TabsContent value="password" className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  Change your password here.
-                </p>
-                <Input type="password" placeholder="Current password" />
-                <Input type="password" placeholder="New password" />
-              </TabsContent>
-              <TabsContent value="settings" className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  Adjust your settings here.
-                </p>
-                <div className="flex items-center justify-between">
-                  <Label>Notifications</Label>
-                  <Switch />
-                </div>
-              </TabsContent>
-            </Tabs>
-          </ComponentDemo>
+            <ComponentDemo label="Accordion">
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1" className="border-0">
+                  <AccordionTrigger className="text-xs py-1.5">Section</AccordionTrigger>
+                  <AccordionContent className="text-xs pb-1">Content here</AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </ComponentDemo>
 
-          <ComponentDemo title="Accordion" description="Collapsible content sections">
-            <Accordion type="single" collapsible className="max-w-md">
-              <AccordionItem value="item-1">
-                <AccordionTrigger>What is this component library?</AccordionTrigger>
-                <AccordionContent>
-                  A comprehensive collection of reusable UI components built with React, TypeScript, and Tailwind CSS.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2">
-                <AccordionTrigger>How do I use these components?</AccordionTrigger>
-                <AccordionContent>
-                  Simply import the components you need and use them in your React application. All components are fully typed and documented.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3">
-                <AccordionTrigger>Can I customize the styling?</AccordionTrigger>
-                <AccordionContent>
-                  Yes! All components use CSS variables and Tailwind classes, making them easy to customize to match your brand.
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </ComponentDemo>
-
-          <ComponentDemo title="Separator" description="Visual dividers">
-            <div className="space-y-4">
-              <div>
-                <p className="text-sm">Content above</p>
-                <Separator className="my-4" />
-                <p className="text-sm">Content below</p>
+            <ComponentDemo label="Separator">
+              <div className="space-y-1">
+                <p className="text-xs">Above</p>
+                <Separator />
+                <p className="text-xs">Below</p>
               </div>
-            </div>
-          </ComponentDemo>
+            </ComponentDemo>
 
-          <ComponentDemo title="Dialog / Modal" description="Modal dialog windows">
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button>Open Dialog</Button>
-              </DialogTrigger>
-              <DialogContent className="glass-effect">
-                <DialogHeader>
-                  <DialogTitle>Are you absolutely sure?</DialogTitle>
-                  <DialogDescription>
-                    This action cannot be undone. This will permanently delete your account
-                    and remove your data from our servers.
-                  </DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                  <Button variant="outline">Cancel</Button>
-                  <Button variant="destructive">Delete Account</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          </ComponentDemo>
+            <ComponentDemo label="Scroll Area">
+              <ScrollArea className="h-[60px] w-full rounded border p-1.5">
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <div key={i} className="text-xs py-0.5">Item {i + 1}</div>
+                ))}
+              </ScrollArea>
+            </ComponentDemo>
+          </div>
+        </ComponentSection>
 
-          <ComponentDemo title="Dropdown Menu" description="Contextual menu">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline">
-                  Open Menu
-                  <ChevronRight className="ml-2 h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="glass-effect z-50">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <User className="mr-2 h-4 w-4" />
-                  Profile
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Settings className="mr-2 h-4 w-4" />
-                  Settings
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem className="text-destructive">
-                  Log out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </ComponentDemo>
-
-          <ComponentDemo title="Tooltip" description="Hover tooltips">
-            <TooltipProvider>
-              <div className="flex gap-4">
+        {/* Data Display - Compact Grid */}
+        <ComponentSection title="📊 Data Display">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+            <ComponentDemo label="Tooltip">
+              <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline">Hover me</Button>
+                    <Button variant="outline" size="sm" className="text-xs">Hover</Button>
                   </TooltipTrigger>
-                  <TooltipContent className="glass-effect">
-                    <p>This is a tooltip</p>
+                  <TooltipContent>
+                    <p className="text-xs">Info here</p>
                   </TooltipContent>
                 </Tooltip>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button size="icon" variant="outline">
-                      <Info className="h-4 w-4" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent className="glass-effect">
-                    <p>More information</p>
-                  </TooltipContent>
-                </Tooltip>
+              </TooltipProvider>
+            </ComponentDemo>
+
+            <ComponentDemo label="Dropdown">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" className="text-xs">Open</Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuLabel className="text-xs">Actions</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="text-xs">Profile</DropdownMenuItem>
+                  <DropdownMenuItem className="text-xs">Settings</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </ComponentDemo>
+
+            <ComponentDemo label="Popover">
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" size="sm" className="text-xs">Open</Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-48">
+                  <p className="text-xs">Popover content</p>
+                </PopoverContent>
+              </Popover>
+            </ComponentDemo>
+
+            <ComponentDemo label="Skeleton">
+              <div className="space-y-1.5">
+                <Skeleton className="h-2 w-full" />
+                <Skeleton className="h-2 w-3/4" />
+                <Skeleton className="h-2 w-1/2" />
               </div>
-            </TooltipProvider>
+            </ComponentDemo>
+          </div>
+
+          <ComponentDemo label="Table">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="text-xs py-1.5">Name</TableHead>
+                  <TableHead className="text-xs py-1.5">Status</TableHead>
+                  <TableHead className="text-xs py-1.5">Role</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow>
+                  <TableCell className="text-xs py-1.5">John Doe</TableCell>
+                  <TableCell className="py-1.5"><Badge className="text-xs">Active</Badge></TableCell>
+                  <TableCell className="text-xs py-1.5">Admin</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell className="text-xs py-1.5">Jane Smith</TableCell>
+                  <TableCell className="py-1.5"><Badge variant="secondary" className="text-xs">Pending</Badge></TableCell>
+                  <TableCell className="text-xs py-1.5">User</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
           </ComponentDemo>
         </ComponentSection>
 
-        {/* Data Display */}
-        <ComponentSection 
-          id="data" 
-          title="📊 Data Display"
-          description="Components for displaying data and content"
-        >
-          <ComponentDemo title="Badges" description="Status indicators and labels">
-            <div className="flex flex-wrap gap-2">
-              <Badge>Default</Badge>
-              <Badge variant="secondary">Secondary</Badge>
-              <Badge variant="outline">Outline</Badge>
-              <Badge variant="destructive">Destructive</Badge>
-              <Badge className="bg-success text-success-foreground">Success</Badge>
-              <Badge className="bg-warning text-warning-foreground">Warning</Badge>
-              <Badge className="bg-info text-info-foreground">Info</Badge>
-            </div>
-          </ComponentDemo>
+        {/* Feedback - Compact Grid */}
+        <ComponentSection title="⚙️ Feedback">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+            <ComponentDemo label="Alert">
+              <Alert className="py-2">
+                <AlertTitle className="text-xs mb-0.5">Note</AlertTitle>
+                <AlertDescription className="text-xs">Info message here</AlertDescription>
+              </Alert>
+            </ComponentDemo>
 
-          <ComponentDemo title="Avatars" description="User profile pictures">
-            <div className="flex gap-4 items-center">
-              <Avatar>
-                <AvatarImage src="https://github.com/shadcn.png" />
-                <AvatarFallback>CN</AvatarFallback>
-              </Avatar>
-              <Avatar>
-                <AvatarFallback>JD</AvatarFallback>
-              </Avatar>
-              <Avatar>
-                <AvatarFallback className="bg-primary text-primary-foreground">AB</AvatarFallback>
-              </Avatar>
-              <div className="flex -space-x-2">
-                <Avatar className="border-2 border-background">
-                  <AvatarFallback>A</AvatarFallback>
-                </Avatar>
-                <Avatar className="border-2 border-background">
-                  <AvatarFallback>B</AvatarFallback>
-                </Avatar>
-                <Avatar className="border-2 border-background">
-                  <AvatarFallback>C</AvatarFallback>
-                </Avatar>
-                <Avatar className="border-2 border-background">
-                  <AvatarFallback>+5</AvatarFallback>
-                </Avatar>
-              </div>
-            </div>
-          </ComponentDemo>
+            <ComponentDemo label="Alert Error">
+              <Alert variant="destructive" className="py-2">
+                <AlertTitle className="text-xs mb-0.5">Error</AlertTitle>
+                <AlertDescription className="text-xs">Something wrong</AlertDescription>
+              </Alert>
+            </ComponentDemo>
 
-          <ComponentDemo title="Table" description="Data tables">
-            <div className="rounded-lg border">
-              <Table>
-                <TableCaption>A list of recent transactions</TableCaption>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Email</TableHead>
-                    <TableHead>Amount</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>
-                      <Badge className="bg-success text-success-foreground">Success</Badge>
-                    </TableCell>
-                    <TableCell>user@example.com</TableCell>
-                    <TableCell>$250.00</TableCell>
-                    <TableCell className="text-right">
-                      <Button size="sm" variant="ghost">View</Button>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Badge className="bg-warning text-warning-foreground">Pending</Badge>
-                    </TableCell>
-                    <TableCell>admin@example.com</TableCell>
-                    <TableCell>$150.00</TableCell>
-                    <TableCell className="text-right">
-                      <Button size="sm" variant="ghost">View</Button>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>
-                      <Badge variant="destructive">Failed</Badge>
-                    </TableCell>
-                    <TableCell>test@example.com</TableCell>
-                    <TableCell>$350.00</TableCell>
-                    <TableCell className="text-right">
-                      <Button size="sm" variant="ghost">View</Button>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </div>
-          </ComponentDemo>
+            <ComponentDemo label="Toast">
+              <Button
+                size="sm"
+                className="text-xs"
+                onClick={() => {
+                  toast("Notification", {
+                    description: "Toast message here",
+                  });
+                }}
+              >
+                Show Toast
+              </Button>
+            </ComponentDemo>
 
-          <ComponentDemo title="Statistic Cards" description="KPI metric displays">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-                  <Zap className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">$45,231.89</div>
-                  <p className="text-xs text-success">+20.1% from last month</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Active Users</CardTitle>
-                  <User className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">+2,350</div>
-                  <p className="text-xs text-success">+18.1% from last month</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium">Sales</CardTitle>
-                  <Rocket className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">+12,234</div>
-                  <p className="text-xs text-success">+19% from last month</p>
-                </CardContent>
-              </Card>
-            </div>
-          </ComponentDemo>
+            <ComponentDemo label="Dialog">
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="outline" size="sm" className="text-xs">Open Dialog</Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle className="text-sm">Dialog Title</DialogTitle>
+                    <DialogDescription className="text-xs">Dialog content here.</DialogDescription>
+                  </DialogHeader>
+                </DialogContent>
+              </Dialog>
+            </ComponentDemo>
+
+            <ComponentDemo label="Alert Dialog">
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="outline" size="sm" className="text-xs">Confirm</Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle className="text-sm">Are you sure?</AlertDialogTitle>
+                    <AlertDialogDescription className="text-xs">
+                      This action cannot be undone.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel className="text-xs">Cancel</AlertDialogCancel>
+                    <AlertDialogAction className="text-xs">Continue</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </ComponentDemo>
+          </div>
         </ComponentSection>
 
-        {/* Feedback */}
-        <ComponentSection 
-          id="feedback" 
-          title="⚙️ Feedback"
-          description="User feedback and status indicators"
-        >
-          <ComponentDemo title="Alerts" description="Status messages and notifications">
-            <div className="space-y-4 max-w-2xl">
-              <Alert>
-                <Info className="h-4 w-4" />
-                <AlertTitle>Information</AlertTitle>
-                <AlertDescription>
-                  This is an informational alert with default styling.
-                </AlertDescription>
-              </Alert>
-              <Alert className="border-success text-success">
-                <CheckCircle2 className="h-4 w-4" />
-                <AlertTitle>Success</AlertTitle>
-                <AlertDescription>
-                  Your changes have been saved successfully.
-                </AlertDescription>
-              </Alert>
-              <Alert className="border-warning text-warning">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Warning</AlertTitle>
-                <AlertDescription>
-                  Please review your settings before continuing.
-                </AlertDescription>
-              </Alert>
-              <Alert variant="destructive">
-                <XCircle className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
-                <AlertDescription>
-                  There was an error processing your request.
-                </AlertDescription>
-              </Alert>
+        {/* Typography - Compact */}
+        <ComponentSection title="💬 Typography">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="space-y-1.5 p-2 border rounded-lg bg-card/50">
+              <h1 className="text-xl font-bold">Heading 1</h1>
+              <h2 className="text-lg font-bold">Heading 2</h2>
+              <h3 className="text-base font-semibold">Heading 3</h3>
+              <p className="text-sm">Body text paragraph.</p>
+              <p className="text-xs text-muted-foreground">Muted secondary text.</p>
             </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Toast Notifications" description="Temporary notification messages">
-            <div className="flex flex-wrap gap-3">
-              <Button onClick={() => toast("Event has been created")}>
-                Default Toast
-              </Button>
-              <Button onClick={() => toast.success("Changes saved successfully!")}>
-                Success Toast
-              </Button>
-              <Button onClick={() => toast.error("Something went wrong!")}>
-                Error Toast
-              </Button>
-              <Button onClick={() => toast.info("New updates available")}>
-                Info Toast
-              </Button>
-            </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Loading States" description="Loading indicators">
-            <div className="flex flex-wrap gap-6 items-center">
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <div className="space-y-2">
-                <div className="h-4 w-40 bg-muted rounded animate-pulse"></div>
-                <div className="h-4 w-32 bg-muted rounded animate-pulse"></div>
-                <div className="h-4 w-36 bg-muted rounded animate-pulse"></div>
-              </div>
-            </div>
-          </ComponentDemo>
-        </ComponentSection>
-
-        {/* Typography */}
-        <ComponentSection 
-          id="typography" 
-          title="💬 Typography"
-          description="Text styles and formatting"
-        >
-          <ComponentDemo title="Headings" description="Heading hierarchy">
-            <div className="space-y-4">
-              <h1>Heading 1</h1>
-              <h2>Heading 2</h2>
-              <h3>Heading 3</h3>
-              <h4>Heading 4</h4>
-              <h5>Heading 5</h5>
-              <h6>Heading 6</h6>
-            </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Body Text" description="Paragraph and body text">
-            <div className="space-y-4 max-w-2xl">
-              <p className="text-base">
-                This is a regular paragraph with normal text. It demonstrates the default body text styling used throughout the application.
-              </p>
-              <p className="text-sm text-muted-foreground">
-                This is muted text, often used for secondary information or descriptions.
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Small text for captions or fine print.
-              </p>
-              <blockquote className="border-l-4 border-primary pl-4 italic">
-                "This is a blockquote. It's used for quotations or highlighted text."
+            <div className="space-y-1.5 p-2 border rounded-lg bg-card/50">
+              <blockquote className="border-l-2 border-primary pl-2 italic text-xs">
+                "Blockquote example text"
               </blockquote>
-              <code className="px-2 py-1 bg-muted rounded text-sm font-mono">
-                inline-code-example
-              </code>
+              <code className="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">inline code</code>
+              <a href="#" className="text-xs text-primary hover:underline block">Link example</a>
             </div>
-          </ComponentDemo>
-
-          <ComponentDemo title="Links" description="Text links">
-            <div className="space-y-2">
-              <p>
-                <a href="#" className="text-primary hover:underline">This is a text link</a>
-              </p>
-              <Button variant="link" className="p-0 h-auto">Button styled as link</Button>
-            </div>
-          </ComponentDemo>
+          </div>
         </ComponentSection>
 
-        {/* Icon Showcase */}
-        <ComponentSection 
-          id="icons" 
-          title="✨ Icons"
-          description="Lucide icon examples"
-        >
-          <ComponentDemo title="Common Icons" description="Frequently used icons">
-            <div className="grid grid-cols-4 md:grid-cols-8 gap-6">
-              {[
-                { icon: Play, label: "Play" },
-                { icon: Pause, label: "Pause" },
-                { icon: Heart, label: "Heart" },
-                { icon: Star, label: "Star" },
-                { icon: Bell, label: "Bell" },
-                { icon: Settings, label: "Settings" },
-                { icon: User, label: "User" },
-                { icon: Mail, label: "Mail" },
-                { icon: Lock, label: "Lock" },
-                { icon: Search, label: "Search" },
-                { icon: Download, label: "Download" },
-                { icon: Upload, label: "Upload" },
-                { icon: Zap, label: "Zap" },
-                { icon: Rocket, label: "Rocket" },
-                { icon: Sparkles, label: "Sparkles" },
-                { icon: Menu, label: "Menu" },
-              ].map(({ icon: Icon, label }) => (
-                <div key={label} className="flex flex-col items-center gap-2">
-                  <div className="h-12 w-12 rounded-lg bg-muted flex items-center justify-center">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <span className="text-xs text-muted-foreground">{label}</span>
-                </div>
-              ))}
-            </div>
-          </ComponentDemo>
+        {/* Icons - Compact Grid */}
+        <ComponentSection title="🧠 Icons">
+          <div className="grid grid-cols-8 md:grid-cols-12 lg:grid-cols-16 gap-1.5">
+            {[Home, Settings, User, Mail, Calendar, Bell, Search, Heart, Star, Zap, Lock, Trash2, Edit, ChevronRight, Download, Upload].map((Icon, i) => (
+              <div key={i} className="flex items-center justify-center p-2 rounded border bg-card/50 hover:bg-accent/10 transition-colors">
+                <Icon className="w-3.5 h-3.5" />
+              </div>
+            ))}
+          </div>
         </ComponentSection>
       </div>
 
-      {/* Config Drawer */}
+      {/* Design Config Panel - Right Drawer */}
       <DesignConfigPanel />
     </div>
   );
