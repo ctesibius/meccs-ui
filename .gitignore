@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Environment and secrets
+.npmrc
+.env
+.env.local
+*.token
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

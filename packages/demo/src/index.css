@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Demo-specific styles only - all typography and color definitions come from @meccs-ui/core */
+/* The library styles are imported in main.tsx via: import "@meccs-ui/core/styles"; */
+/* Library already provides responsive typography (h1-h6) with proper sizing */
+
+@layer base {
+  /* Background pattern variants using library color variables */
+  body.bg-solid {
+    background: var(--background);
+  }
+
+  body.bg-gradient {
+    background-image: radial-gradient(
+      circle at 20% 20%,
+      color-mix(in oklch, var(--muted) 10%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      color-mix(in oklch, var(--accent) 8%, transparent),
+      transparent 70%
+    );
+    background-color: var(--background);
+    background-attachment: fixed;
+  }
+
+  body.bg-mesh {
+    background-image:
+      linear-gradient(135deg, color-mix(in oklch, var(--muted) 5%, transparent) 25%, transparent 25%),
+      linear-gradient(225deg, color-mix(in oklch, var(--muted) 5%, transparent) 25%, transparent 25%),
+      linear-gradient(45deg, color-mix(in oklch, var(--muted) 5%, transparent) 25%, transparent 25%),
+      linear-gradient(315deg, color-mix(in oklch, var(--muted) 5%, transparent) 25%, var(--background) 25%);
+    background-size: 80px 80px;
+    background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
+    background-color: var(--background);
+  }
+
+  body.bg-dots {
+    background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-color: var(--background);
+  }
+
+  /* Typography fully comes from library - including responsive sizing and spacing */
+  /* Library provides h1-h6 with responsive breakpoints automatically */
+  /* Only apply tracking-tight letter spacing - library handles the rest */
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+  }
+
+  /* Override to ensure library font sizes take precedence */
+  /* This removes any potential Tailwind defaults */
+}
+
+@layer utilities {
+  .main-content {
+    margin-right: var(--config-panel-width, 400px);
+    transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Enhanced Button Effects - Demo specific */
+  .btn-enhanced {
+    transition: all var(--animation-duration-override, 0.2s) var(--animation-easing-override, ease) !important;
+    box-shadow: 0 0 var(--shadow-blur-override, 8px) var(--shadow-spread-override, 0px) var(--shadow-color-override, rgba(0, 0, 0, 0.1)) !important;
+  }
+
+  .btn-enhanced:hover {
+    transform: scale(var(--hover-scale-override, 1.05)) rotate(var(--hover-rotate-override, 0deg)) !important;
+  }
+
+  .btn-3d {
+    transform: perspective(var(--perspective-override, 1000px)) rotateX(var(--rotate-x-override, 0deg)) rotateY(var(--rotate-y-override, 0deg)) rotateZ(var(--rotate-z-override, 0deg)) !important;
+  }
+
+  .btn-flowing {
+    animation: flowing var(--flowing-speed-override, 1s) ease-in-out infinite !important;
+  }
+
+  @keyframes flowing {
+    0%, 100% {
+      transform: translateY(0px) scale(calc(1 + var(--flowing-intensity-override, 0) * 0.01));
+    }
+    50% {
+      transform: translateY(calc(-1 * var(--flowing-intensity-override, 0) * 1px)) scale(calc(1 + var(--flowing-intensity-override, 0) * 0.02));
+    }
+  }
+}

@@ -1,0 +1,65 @@
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+
+import { cn } from "@/lib/utils";
+
+const toggleVariants = cva(
+  "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-[color,box-shadow] outline-none hover:bg-muted hover:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        default: "bg-transparent",
+        outline: "border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground",
+      },
+      size: {
+        default: "h-9 px-3",
+        sm: "h-8 px-2",
+        lg: "h-10 px-3",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+);
+
+interface ToggleProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof toggleVariants> {
+  pressed?: boolean;
+  defaultPressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
+}
+
+const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
+  ({ className, variant, size, pressed, defaultPressed = false, onPressedChange, onClick, ...props }, ref) => {
+    const [internalPressed, setInternalPressed] = React.useState(defaultPressed);
+    const isControlled = pressed !== undefined;
+    const isPressed = isControlled ? pressed : internalPressed;
+
+    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+      const newPressed = !isPressed;
+      if (!isControlled) {
+        setInternalPressed(newPressed);
+      }
+      onPressedChange?.(newPressed);
+      onClick?.(event);
+    };
+
+    return (
+      <button
+        ref={ref}
+        type="button"
+        aria-pressed={isPressed}
+        data-state={isPressed ? "on" : "off"}
+        className={cn(toggleVariants({ variant, size, className }))}
+        onClick={handleClick}
+        {...props}
+      />
+    );
+  }
+);
+Toggle.displayName = "Toggle";
+
+export { Toggle, toggleVariants };

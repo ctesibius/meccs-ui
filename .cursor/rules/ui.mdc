@@ -1,0 +1,130 @@
+---
+alwaysApply: true
+---
+
+# UI Package Rules - Design Token Consistency
+
+All UI components MUST use design tokens from `packages/ui/src/styles/index.css`.
+
+## Core Principle
+
+**ALL styling MUST use CSS variables and Tailwind classes defined in `index.css`**
+
+## Required Practices
+
+### Colors
+
+- ALWAYS use CSS variable-based Tailwind classes
+- Colors: `bg-primary`, `text-primary-foreground`, `border-border`, `bg-card`, `bg-accent`, etc.
+- Semantic colors: `bg-destructive`, `bg-success`, `bg-warning`, `bg-info`, etc.
+- Muted colors: `text-muted-foreground`, `bg-muted`
+- NEVER hardcode colors like `bg-[#ff0000]` or use custom hex values
+
+### Typography
+
+- Font sizes: Use Tailwind classes like `text-sm`, `text-base`, `text-lg`, etc.
+- Font weights: `font-normal`, `font-medium`, `font-semibold`, `font-bold`
+- Line heights: `leading-tight`, `leading-normal`, `leading-relaxed`
+- Letter spacing: Use design system defaults (letter-spacing-tight, etc.)
+
+### Spacing
+
+- Padding/margins: Use `p-*`, `m-*`, `px-*`, `py-*`, `gap-*` classes
+- NEVER hardcode spacing values in inline styles
+
+### Border Radius
+
+- Use `rounded-sm`, `rounded-md`, `rounded-lg` classes (based on `--radius`)
+- NEVER hardcode border radius values
+
+### Shadows
+
+- Use `shadow-sm`, `shadow`, `shadow-md`, `shadow-lg`, `shadow-xl`
+- NEVER create custom shadow values
+
+### Border
+
+- Use `border`, `border-2`, etc. with border colors from design tokens
+- Border colors: `border-border`, `border-input`
+
+## Component Structure Requirements
+
+1. **Import utilities**: All components must import `cn` from `@/lib/utils`
+2. **Use cn for className**: Merge classNames using `cn()` function
+3. **CSS variables only**: Use Tailwind classes that map to CSS variables
+4. **Reference index.css**: Check `packages/ui/src/styles/index.css` for available tokens
+
+## Forbidden Practices
+
+### DO NOT
+
+1. Hardcode any color values (hex, rgb, hsl)
+2. Use arbitrary values like `bg-[#fff]` or `text-[14px]`
+3. Override CSS variables directly in components
+4. Create custom Tailwind classes without design tokens
+5. Use inline styles for colors, spacing, or sizing
+6. Import styles from external sources
+7. Use CSS-in-JS libraries that bypass the design system
+
+### DO
+
+1. Always check `index.css` for available design tokens
+2. Use Tailwind classes that map to CSS variables
+3. Reference `design-tokens.ts` for understanding default values
+4. Use the `cn()` utility for className merging
+5. Follow existing component patterns
+6. Use semantic color names from the design system
+
+## Example Pattern
+
+```tsx
+// ✅ CORRECT - Uses design tokens from index.css
+import { cn } from "@/lib/utils";
+
+const Card = ({ className, ...props }) => (
+  <div
+    className={cn(
+      "rounded-lg border border-border bg-card text-card-foreground shadow-sm",
+      className
+    )}
+    {...props}
+  />
+);
+
+// ✅ CORRECT - Uses semantic colors from index.css
+const Button = ({ variant = "default" }) => (
+  <button
+    className={cn(
+      "px-4 py-2 rounded-md font-medium transition-colors",
+      variant === "destructive" && "bg-destructive text-destructive-foreground",
+      variant === "success" && "bg-success text-success-foreground"
+    )}
+  />
+);
+
+// ❌ WRONG - Hardcoded colors
+const BadCard = () => (
+  <div className="bg-[#ffffff] text-[#000000] rounded-[8px]" />
+);
+
+// ❌ WRONG - Inline styles
+const BadButton = () => (
+  <button style={{ backgroundColor: "#fff", padding: "10px" }} />
+);
+```
+
+## CSS Variables Reference
+
+Common CSS variables to use via Tailwind classes:
+
+- Colors: `--primary`, `--accent`, `--secondary`, `--background`, `--foreground`
+- Border: `--border`, `--input`, `--ring`
+- Card: `--card`, `--card-foreground`
+- Muted: `--muted`, `--muted-foreground`
+- Radius: `--radius`
+- Shadows: `--shadow-sm`, `--shadow`, `--shadow-md`, `--shadow-lg`, `--shadow-xl`
+- Typography: `--font-size-*`, `--font-weight-*`, `--line-height-*`
+
+## Purpose
+
+Consistency across all components relies on using the same design tokens. The `index.css` file is the single source of truth for all design decisions.

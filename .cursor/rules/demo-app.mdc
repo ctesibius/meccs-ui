@@ -1,0 +1,94 @@
+---
+alwaysApply: true
+---
+
+# Demo App Rules - Showcase meccs-ui Library
+
+The demo app exists to showcase the meccs-ui library in its pure, unmodified form.
+
+## Core Principle
+
+All design elements MUST use meccs-ui raw (unmodified design tokens and components).
+
+## Design Elements That Must Use meccs-ui Raw
+
+### Colors
+
+- Background colors (primary, secondary, accent, card, sidebar, muted, etc.)
+- Foreground colors (text, headings, etc.)
+- Border colors
+- Semantic colors (destructive, warning, success, info)
+- Use: CSS variables from `@meccs-ui/core` (e.g., `bg-primary`, `text-foreground`, `border-border`)
+
+### Typography
+
+- Font families (use design tokens from meccs-ui)
+- Font sizes (text-base, text-sm, text-lg, etc.)
+- Font weights (font-normal, font-semibold, etc.)
+- Line heights
+- Use: Tailwind classes based on meccs-ui design tokens
+
+### Spacing
+
+- Padding and margins
+- Gap spacing
+- Use: `p-*`, `m-*`, `gap-*` classes or `spacing` tokens
+
+### Border Radius
+
+- Component corner rounding
+- Use: `rounded-lg`, `rounded-md`, `rounded-sm` (based on `--radius`)
+
+### Shadows & Effects
+
+- Box shadows
+- Border glow
+- Glass effects
+- Use: meccs-ui shadow system
+
+### Components
+
+- Import ALL components from `@meccs-ui/core` package
+- NEVER create custom styled versions of existing components
+- Use components exactly as exported from the library
+
+## Forbidden Practices
+
+### DO NOT
+
+1. Add custom Tailwind colors or extend color palette
+2. Override CSS variables with custom values
+3. Create duplicate/comparable components
+4. Add custom theme modifications
+5. Modify design tokens in the demo app
+6. Import components from `packages/ui/src` directly (use `@meccs-ui/core` package)
+
+### DO
+
+1. Import components from `@meccs-ui/core` package
+2. Use design system tokens via Tailwind classes
+3. Showcase the library's default appearance
+4. Demonstrate all available components and variants
+5. Use the `useDesignSystem` hook if you need to access tokens programmatically
+
+## Example Pattern
+
+```tsx
+// ✅ CORRECT - Import from package
+import { Button, Card, Input } from "@meccs-ui/core";
+
+// ✅ CORRECT - Use Tailwind classes based on meccs-ui tokens
+<div className="bg-primary text-primary-foreground p-4 rounded-lg">
+  Content
+</div>
+
+// ❌ WRONG - Custom colors
+<div className="bg-[#ff0000] text-[#ffffff]">
+
+// ❌ WRONG - Import from source
+import { Button } from "../../../ui/src/components/ui/button";
+```
+
+## Purpose
+
+The demo app is a **showcase**, not a custom implementation. Users should see exactly what they'll get when they install `@meccs-ui/core` in their own projects. Any deviation from this defeats the purpose of the demo.

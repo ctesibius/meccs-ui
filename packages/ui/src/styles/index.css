@@ -1,0 +1,462 @@
+/* MECCS UI Base Styles - CSS Variables and Component Utilities */
+/* Note: This file registers CSS variables and utility classes used by the component library.
+   Tailwind directives are processed during the build so consumers only need to import the
+   generated stylesheet from @meccs-ui/core/styles. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Typography */
+    --font-family-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    --font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+
+    /* Font Sizes - Based on Tailwind scale */
+    --font-size-xs: 0.75rem;      /* 12px */
+    --font-size-sm: 0.875rem;    /* 14px */
+    --font-size-base: 1rem;      /* 16px */
+    --font-size-lg: 1.125rem;     /* 18px - Tailwind lg */
+    --font-size-xl: 1.25rem;      /* 20px - Tailwind xl */
+    --font-size-2xl: 1.5rem;      /* 24px - Tailwind 2xl */
+    --font-size-3xl: 1.875rem;    /* 30px - Tailwind 3xl */
+    --font-size-4xl: 2.25rem;     /* 36px - Tailwind 4xl */
+    --font-size-5xl: 3rem;         /* 48px - Tailwind 5xl */
+    --font-size-6xl: 3.75rem;      /* 60px - Tailwind 6xl */
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-none: 1;
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+
+    --letter-spacing-tighter: -0.05em;
+    --letter-spacing-tight: -0.025em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.025em;
+    --letter-spacing-wider: 0.05em;
+
+    /* Primary Colors - OKLCH - OpenAI Theme (Light Green) */
+    --primary: oklch(0.94 0.127 158.1);
+    --primary-foreground: oklch(0.13 0 0);
+    --primary-hover: oklch(0.90 0.127 158.1);
+
+    /* Accent Colors - OKLCH */
+    --accent: oklch(0.94 0.127 158.1);
+    --accent-foreground: oklch(0.13 0 0);
+    --accent-hover: oklch(0.90 0.127 158.1);
+
+    /* Secondary Colors - OKLCH */
+    --secondary: oklch(0.96 0 0);
+    --secondary-foreground: oklch(0.13 0 0);
+    --secondary-hover: oklch(0.86 0 0);
+
+    /* Success Colors - OKLCH */
+    --success: oklch(0.5 0.15 142);
+    --success-foreground: oklch(0.98 0 0);
+
+    /* Warning Colors - OKLCH */
+    --warning: oklch(0.7 0.15 65);
+    --warning-foreground: oklch(0.98 0 0);
+
+    /* Destructive Colors - OKLCH */
+    --destructive: oklch(0.6 0.15 25);
+    --destructive-foreground: oklch(0.98 0 0);
+
+    /* Info Colors - OKLCH */
+    --info: oklch(0.6 0.15 200);
+    --info-foreground: oklch(0.98 0 0);
+
+    /* Background Colors - OKLCH - OpenAI Theme */
+    --background: oklch(0.94 0 0);
+    --foreground: oklch(0.13 0 0);
+
+    /* Card Colors - OKLCH */
+    --card: oklch(1.00 0.000 158.2);
+    --card-foreground: oklch(0.13 0 0);
+
+    /* Popover Colors - OKLCH */
+    --popover: oklch(1.00 0.000 158.2);
+    --popover-foreground: oklch(0.13 0 0);
+
+    /* Muted Colors - OKLCH */
+    --muted: oklch(0.96 0 0);
+    --muted-foreground: oklch(0.45 0 0);
+
+    /* Border Colors - OKLCH - Subtle, slightly darker than card background */
+    --border: oklch(0.92 0 0);
+    --input: oklch(0.92 0 0);
+    --ring: oklch(0.94 0.127 158.1);
+
+    /* Glass Effect - OKLCH */
+    --glass: oklch(1.00 0.000 158.2 / 0.8);
+    --glass-border: oklch(1.00 0.000 158.2 / 0.2);
+
+    /* Sidebar Colors - OKLCH - OpenAI Theme (Light Panel) */
+    --sidebar-background: oklch(1 0 0);
+    --sidebar-foreground: oklch(0.13 0 0);
+    --sidebar-primary: oklch(0.94 0.127 158.1);
+    --sidebar-primary-foreground: oklch(0.13 0 0);
+    --sidebar-accent: oklch(0.96 0 0);
+    --sidebar-accent-foreground: oklch(0.13 0 0);
+    --sidebar-border: oklch(0.9 0 0);
+    --sidebar-ring: oklch(0.94 0.127 158.1);
+
+    /* Radius */
+    --radius: 0.5rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+
+    /* Shadows - OKLCH */
+    --shadow-sm: 0 1px 2px 0 oklch(0.15 0 0 / 0.05);
+    --shadow: 0 1px 3px 0 oklch(0.15 0 0 / 0.1), 0 1px 2px -1px oklch(0.15 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px oklch(0.15 0 0 / 0.1), 0 2px 4px -2px oklch(0.15 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px oklch(0.15 0 0 / 0.1), 0 4px 6px -4px oklch(0.15 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px oklch(0.15 0 0 / 0.1), 0 8px 10px -6px oklch(0.15 0 0 / 0.1);
+
+    /* Spacing Scale */
+    --spacing-scale: 1;
+
+    /* Border Properties */
+    --border-width: 1px;
+    --border-style: solid;
+    --border-glow-intensity: 0;
+  }
+
+  .dark {
+    /* Primary Colors - OKLCH - OpenAI Theme (Green) */
+    --primary: oklch(0.49 0.598 145.4);
+    --primary-foreground: oklch(0.98 0 0);
+    --primary-hover: oklch(0.55 0.598 145.4);
+
+    --accent: oklch(0.49 0.598 145.4);
+    --accent-foreground: oklch(0.98 0 0);
+    --accent-hover: oklch(0.55 0.598 145.4);
+
+    --secondary: oklch(0.25 0 0);
+    --secondary-foreground: oklch(0.98 0 0);
+    --secondary-hover: oklch(0.35 0 0);
+
+    --success: oklch(0.55 0.15 142);
+    --success-foreground: oklch(0.98 0 0);
+
+    --warning: oklch(0.75 0.15 65);
+    --warning-foreground: oklch(0.98 0 0);
+
+    --destructive: oklch(0.65 0.15 25);
+    --destructive-foreground: oklch(0.98 0 0);
+
+    --info: oklch(0.65 0.15 200);
+    --info-foreground: oklch(0.98 0 0);
+
+    /* Background Colors - OKLCH - OpenAI Theme (Dark) */
+    --background: oklch(0.20 0 0);
+    --foreground: oklch(0.98 0 0);
+
+    --card: oklch(0.25 0 0);
+    --card-foreground: oklch(0.98 0 0);
+
+    --popover: oklch(0.25 0 0);
+    --popover-foreground: oklch(0.98 0 0);
+
+    --muted: oklch(0.28 0 0);
+    --muted-foreground: oklch(0.64 0 0);
+
+    --border: oklch(0.30 0 0);
+    --input: oklch(0.25 0 0);
+    --ring: oklch(0.49 0.598 145.4);
+
+    --glass: oklch(0.20 0.000 158.2 / 0.8);
+    --glass-border: oklch(0.25 0 0 / 0.3);
+
+    /* Sidebar Colors - OKLCH - OpenAI Theme (Dark Panel) */
+    --sidebar-background: oklch(0.08 0 0);
+    --sidebar-foreground: oklch(0.98 0 0);
+    --sidebar-primary: oklch(0.49 0.598 145.4);
+    --sidebar-primary-foreground: oklch(0.98 0 0);
+    --sidebar-accent: oklch(0.15 0 0);
+    --sidebar-accent-foreground: oklch(0.98 0 0);
+    --sidebar-border: oklch(0.15 0 0);
+    --sidebar-ring: oklch(0.49 0.598 145.4);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--foreground);
+  }
+
+  h1 {
+    font-size: var(--font-size-4xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-3xl);
+  }
+
+  h3 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h4 {
+    font-size: var(--font-size-xl);
+  }
+
+  h5 {
+    font-size: var(--font-size-lg);
+  }
+
+  h6 {
+    font-size: var(--font-size-base);
+  }
+
+  /* Responsive typography - large screens get bigger headings */
+  @media (min-width: 768px) {
+    h1 {
+      font-size: var(--font-size-5xl);
+    }
+
+    h2 {
+      font-size: var(--font-size-4xl);
+    }
+
+    h3 {
+      font-size: var(--font-size-3xl);
+    }
+
+    h4 {
+      font-size: var(--font-size-2xl);
+    }
+
+    h5 {
+      font-size: var(--font-size-xl);
+    }
+
+    h6 {
+      font-size: var(--font-size-lg);
+    }
+  }
+
+  /* Extra large screens get even bigger h1 */
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: var(--font-size-6xl);
+    }
+  }
+
+  p {
+    margin-block-start: 0;
+    margin-block-end: 1rem;
+    line-height: var(--line-height-normal);
+  }
+
+  code, pre {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-border {
+    border-color: var(--glass-border);
+  }
+
+  @supports (selector(:has(*))) {
+    .has-focus-visible:has(:focus-visible) {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .has-disabled:has(:disabled) {
+      opacity: 0.64;
+      pointer-events: none;
+    }
+
+    .has-aria-invalid:has([aria-invalid="true"]) {
+      border-color: var(--destructive);
+    }
+
+    .not-has-disabled:not(:has(:disabled)) {
+      /* Styles for elements without disabled children */
+    }
+
+    .has-not-focus-visible:not(:has(:focus-visible)) {
+      /* Styles for elements without focus-visible children */
+    }
+  }
+
+  .color-mix-primary {
+    background-color: color-mix(in oklch, var(--primary) 80%, transparent);
+  }
+
+  .color-mix-accent {
+    background-color: color-mix(in oklch, var(--accent) 60%, var(--background));
+  }
+
+  .color-mix-border {
+    border-color: color-mix(in oklch, var(--border) 50%, var(--primary));
+  }
+
+  .shadow-theme-sm {
+    box-shadow: 0 1px 2px color-mix(in oklch, var(--foreground) 4%, transparent);
+  }
+
+  .shadow-theme-md {
+    box-shadow: 0 4px 6px -1px color-mix(in oklch, var(--foreground) 8%, transparent);
+  }
+
+  .shadow-theme-lg {
+    box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--foreground) 10%, transparent);
+  }
+
+  .shadow-theme-xl {
+    box-shadow: 0 20px 25px -5px color-mix(in oklch, var(--foreground) 12%, transparent);
+  }
+
+  .dark .shadow-theme-sm {
+    box-shadow: 0 1px 2px color-mix(in oklch, var(--foreground) 8%, transparent);
+  }
+
+  .dark .shadow-theme-md {
+    box-shadow: 0 4px 6px -1px color-mix(in oklch, var(--foreground) 12%, transparent);
+  }
+
+  .dark .shadow-theme-lg {
+    box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--foreground) 15%, transparent);
+  }
+
+  .dark .shadow-theme-xl {
+    box-shadow: 0 20px 25px -5px color-mix(in oklch, var(--foreground) 18%, transparent);
+  }
+
+  /* Common utility classes for quick implementation */
+  .card-container {
+    @apply rounded-lg border bg-card text-card-foreground shadow-sm p-6;
+  }
+
+  .btn-primary-custom {
+    @apply bg-primary text-primary-foreground hover:bg-primary-hover px-4 py-2 rounded-md font-medium transition-colors;
+  }
+
+  .btn-secondary-custom {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary-hover px-4 py-2 rounded-md font-medium transition-colors;
+  }
+
+  .input-custom {
+    @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .glass-effect {
+    @apply bg-background/80 backdrop-blur-sm border;
+  }
+
+  @container (min-width: 320px) {
+    .container-responsive {
+      padding: 1rem;
+    }
+  }
+
+  @container (min-width: 768px) {
+    .container-responsive {
+      padding: 2rem;
+    }
+  }
+
+  .focus-ring {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .focus-ring-inset {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+
+  .border-glow {
+    box-shadow: 0 0 0 1px var(--border), 0 0 8px color-mix(in oklch, var(--primary) 20%, transparent);
+  }
+
+  .border-glow-intense {
+    box-shadow: 0 0 0 1px var(--border), 0 0 16px color-mix(in oklch, var(--primary) 40%, transparent);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .transition-all-smooth {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-colors-smooth {
+    transition:
+      color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .before-shadow {
+    position: relative;
+  }
+
+  .before-shadow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 1px 2px color-mix(in oklch, var(--foreground) 4%, transparent);
+    pointer-events: none;
+  }
+
+  .dark .before-shadow::before {
+    box-shadow: 0 -1px 2px color-mix(in oklch, var(--foreground) 8%, transparent);
+  }
+}
+
