@@ -244,3 +244,4 @@ From `sonner`:
 - Make sure the code modal works correctly
 - Test responsive behavior (grid should stack on mobile)
 
+
