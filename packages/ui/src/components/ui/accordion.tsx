@@ -85,11 +85,12 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
     const isTreeVariant = context?.variant === "tree";
     const isNested = treeContext !== undefined && treeContext.level > 0;
 
+    // No default borders - users can add borders via className if needed
+    // For example: className="border-b border-border" for separators
     return (
       <div
         ref={ref}
         className={cn(
-          isTreeVariant ? "" : "border-b border-border",
           className
         )}
         {...props}
@@ -176,7 +177,8 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
       : 0;
 
     // Child items get dynamic indentation via inline style for infinite levels
-    const treeChildStyle = isTreeVariant && isNestedItem
+    // Apply to all nested items regardless of variant
+    const treeChildStyle = isNestedItem
       ? { paddingLeft: `${paddingLeft}px` }
       : {};
 
@@ -284,21 +286,27 @@ const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>
     const isTreeVariant = context.variant === "tree";
     const nextLevel = treeContext ? treeContext.level + 1 : 1;
 
+    // Calculate indentation for content to match item level (same as trigger)
+    const currentLevel = treeContext?.level || 0;
+    const contentPaddingLeft = currentLevel > 0
+      ? TREE_INDENT_BASE + (currentLevel - 1) * TREE_INDENT_INCREMENT
+      : 0;
+
     const content = (
       <div
         ref={ref}
         className={cn(
-          "overflow-hidden text-sm text-foreground transition-all",
+          "overflow-hidden text-sm transition-all",
           isOpen && "animate-in slide-in-from-top-2"
         )}
+        style={{ paddingLeft: `${contentPaddingLeft}px` }}
         {...props}
       >
-        <div className={cn("pb-2 pt-0", className)}>
-          {isTreeVariant ? (
+        <div className={cn("pb-2 pt-0 px-4 py-2 text-muted-foreground", className)}>
             <TreeContext.Provider value={{ level: nextLevel, parentValue: value, isParentExpanded: isOpen }}>
-              {/* Vertical connector line for tree variant - positioned absolutely to span all children */}
+            {/* Vertical connector line for tree variant only - positioned absolutely to span all children */}
               {/* Position adjusts dynamically for infinite levels */}
-              {isOpen && (
+            {isTreeVariant && isOpen ? (
                 <div className="relative">
                   {(() => {
                     // Calculate connector line position dynamically for infinite levels
@@ -317,12 +325,10 @@ const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>
                     {children}
                   </div>
                 </div>
-              )}
-              {!isOpen && children}
-            </TreeContext.Provider>
           ) : (
             children
           )}
+          </TreeContext.Provider>
         </div>
       </div>
     );

@@ -8,7 +8,6 @@ import { DesignSystemProvider } from "@meccs-ui/core";
 import { DemoDesignSystemProvider } from "./contexts/DemoDesignSystemContext";
 import Index from "./pages/Index";
 import Components from "./pages/Components";
-import Export from "./pages/Export";
 import Blocks from "./pages/Blocks";
 import NotFound from "./pages/NotFound";
 
@@ -26,7 +25,6 @@ const App = () => (
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/components" element={<Components />} />
-                <Route path="/export" element={<Export />} />
                 <Route path="/blocks" element={<Blocks />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

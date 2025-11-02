@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Separator, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea } from "@meccs-ui/core";
+import { Button, Separator, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea, Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
 import { Code, Copy, ChevronRight, Settings, Bell, MoreHorizontal, Mail, Printer, Share, Download, Upload, Save, Plus } from "lucide-react";
 import { toast } from "sonner";
 
@@ -13,9 +13,10 @@ export const ButtonShowcase = () => {
         {/* Column 1 */}
         <div className="space-y-8">
           {/* Primary Actions */}
-          <div className="space-y-4">
+          <Card className="glass">
+            <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Primary Actions</h2>
+                <CardTitle>Primary Actions</CardTitle>
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Primary Actions",
@@ -31,6 +32,8 @@ export const ButtonShowcase = () => {
                 View Code
               </Button>
             </div>
+            </CardHeader>
+            <CardContent>
             <div className="flex flex-wrap gap-3">
               <Button>Default</Button>
               <Button variant="destructive">Destructive</Button>
@@ -38,14 +41,16 @@ export const ButtonShowcase = () => {
               <Button variant="warning">Warning</Button>
               <Button variant="info">Info</Button>
             </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          <Separator />
+          <Separator variant="thick" />
 
           {/* Icon Buttons */}
-          <div className="space-y-4">
+          <Card className="glass">
+            <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Icon Buttons</h2>
+                <CardTitle>Icon Buttons</CardTitle>
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Icon Buttons",
@@ -61,6 +66,8 @@ export const ButtonShowcase = () => {
                 View Code
               </Button>
             </div>
+            </CardHeader>
+            <CardContent>
             <div className="flex flex-wrap gap-3 items-center">
               <Button leftIcon={<Plus className="h-4 w-4" />}>Add Item</Button>
               <Button rightIcon={<ChevronRight className="h-4 w-4" />}>Next</Button>
@@ -68,14 +75,16 @@ export const ButtonShowcase = () => {
               <Button variant="secondary" size="icon"><Bell className="h-4 w-4" /></Button>
               <Button variant="ghost" size="icon"><MoreHorizontal className="h-4 w-4" /></Button>
             </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          <Separator />
+          <Separator variant="thick" />
 
           {/* Sizes */}
-          <div className="space-y-4">
+          <Card className="glass">
+            <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Sizes</h2>
+                <CardTitle>Sizes</CardTitle>
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Button Sizes",
@@ -89,19 +98,23 @@ export const ButtonShowcase = () => {
                 View Code
               </Button>
             </div>
+            </CardHeader>
+            <CardContent>
             <div className="flex flex-wrap items-center gap-3">
               <Button size="sm">Small</Button>
               <Button size="default">Default</Button>
               <Button size="lg">Large</Button>
             </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          <Separator />
+          <Separator variant="thick" />
 
           {/* Specialized */}
-          <div className="space-y-4">
+          <Card className="glass">
+            <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Specialized</h2>
+                <CardTitle>Specialized</CardTitle>
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Specialized Actions",
@@ -118,6 +131,8 @@ export const ButtonShowcase = () => {
                 View Code
               </Button>
             </div>
+            </CardHeader>
+            <CardContent>
             <div className="grid grid-cols-2 gap-3">
               <Button leftIcon={<Mail className="h-4 w-4" />}>Email</Button>
               <Button leftIcon={<Printer className="h-4 w-4" />}>Print</Button>
@@ -126,20 +141,22 @@ export const ButtonShowcase = () => {
               <Button leftIcon={<Upload className="h-4 w-4" />}>Upload</Button>
               <Button leftIcon={<Save className="h-4 w-4" />}>Save</Button>
             </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Vertical Separator */}
         <div className="hidden lg:flex items-center justify-center">
-          <Separator orientation="vertical" className="h-full" />
+          <Separator orientation="vertical" variant="thick" className="h-full" />
         </div>
 
         {/* Column 2 */}
         <div className="space-y-8">
           {/* Secondary Actions */}
-          <div className="space-y-4">
+          <Card className="glass">
+            <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Secondary Actions</h2>
+                <CardTitle>Secondary Actions</CardTitle>
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Secondary Actions",
@@ -154,20 +171,24 @@ export const ButtonShowcase = () => {
                 View Code
               </Button>
             </div>
+            </CardHeader>
+            <CardContent>
             <div className="flex flex-wrap gap-3">
               <Button variant="secondary">Secondary</Button>
               <Button variant="outline">Outline</Button>
               <Button variant="ghost">Ghost</Button>
               <Button variant="link">Link</Button>
             </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          <Separator />
+          <Separator variant="thick" />
 
           {/* Round Buttons */}
-          <div className="space-y-4">
+          <Card className="glass">
+            <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Round Buttons</h2>
+                <CardTitle>Round Buttons</CardTitle>
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Round Buttons",
@@ -183,6 +204,8 @@ export const ButtonShowcase = () => {
                 View Code
               </Button>
             </div>
+            </CardHeader>
+            <CardContent>
             <div className="flex flex-wrap gap-3">
               <Button className="rounded-full">Round Default</Button>
               <Button variant="secondary" className="rounded-full">Round Secondary</Button>
@@ -190,14 +213,16 @@ export const ButtonShowcase = () => {
               <Button variant="ghost" className="rounded-full">Round Ghost</Button>
               <Button size="icon" className="rounded-full"><Settings className="h-4 w-4" /></Button>
             </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          <Separator />
+          <Separator variant="thick" />
 
           {/* Loading States */}
-          <div className="space-y-4">
+          <Card className="glass">
+            <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Loading States</h2>
+                <CardTitle>Loading States</CardTitle>
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Loading States",
@@ -211,19 +236,23 @@ export const ButtonShowcase = () => {
                 View Code
               </Button>
             </div>
+            </CardHeader>
+            <CardContent>
             <div className="flex flex-wrap gap-3">
               <Button isLoading>Loading...</Button>
               <Button variant="secondary" isLoading>Processing</Button>
               <Button variant="outline" isLoading>Submitting</Button>
             </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          <Separator />
+          <Separator variant="thick" />
 
           {/* Social/Auth */}
-          <div className="space-y-4">
+          <Card className="glass">
+            <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Social & Auth</h2>
+                <CardTitle>Social & Auth</CardTitle>
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Social & Auth",
@@ -238,20 +267,24 @@ export const ButtonShowcase = () => {
                 View Code
               </Button>
             </div>
+            </CardHeader>
+            <CardContent>
             <div className="flex flex-wrap gap-3">
               <Button variant="secondary" leftIcon={<span className="text-sm font-bold">G</span>}>Login with Google</Button>
               <Button variant="secondary" leftIcon={<span className="text-sm font-bold">f</span>}>Login with Facebook</Button>
               <Button variant="secondary" leftIcon={<span className="text-sm font-bold">X</span>}>Login with X</Button>
               <Button variant="secondary" leftIcon={<span className="text-sm font-bold">O</span>}>Login with GitHub</Button>
             </div>
-          </div>
+            </CardContent>
+          </Card>
 
-          <Separator />
+          <Separator variant="thick" />
 
           {/* Segmented Control */}
-          <div className="space-y-4">
+          <Card className="glass">
+            <CardHeader>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold">Segmented Control</h2>
+                <CardTitle>Segmented Control</CardTitle>
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Segmented Control",
@@ -271,12 +304,15 @@ export const ButtonShowcase = () => {
                 View Code
               </Button>
             </div>
+            </CardHeader>
+            <CardContent>
             <div className="inline-flex gap-0.5 p-0.5 bg-muted rounded-lg">
               <Button size="sm" active activeVariant="primary">Left</Button>
               <Button size="sm">Center</Button>
               <Button size="sm">Right</Button>
             </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
 

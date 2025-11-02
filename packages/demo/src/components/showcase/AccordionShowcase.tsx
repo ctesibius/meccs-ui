@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Accordion, AccordionContent, AccordionItem, AccordionTrigger, Separator, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea } from "@meccs-ui/core";
+import { Button, Accordion, AccordionContent, AccordionItem, AccordionTrigger, Separator, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea, Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
 import { Code } from "lucide-react";
 import { Settings, Shield, FileText, Package } from "lucide-react";
 import { toast } from "sonner";
@@ -15,9 +15,10 @@ export const AccordionShowcase = () => {
         {/* Column 1 */}
         <div className="space-y-8">
           {/* Chevron Right */}
-          <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">With Chevron</h2>
+                <CardTitle>With Chevron</CardTitle>
             <Button
               variant="ghost"
               size="sm"
@@ -41,27 +42,44 @@ export const AccordionShowcase = () => {
               <Code className="h-4 w-4" />
             </Button>
           </div>
-          <Separator />
+            </CardHeader>
+            <CardContent>
           <Accordion type="single" collapsible indicatorPosition="right">
-            <AccordionItem value="item-1">
+            <AccordionItem value="item-1" className="border-b border-border">
               <AccordionTrigger value="item-1">Is it accessible?</AccordionTrigger>
               <AccordionContent value="item-1">
-                <p className="text-sm">Yes. It adheres to the WAI-ARIA design pattern.</p>
+                Yes. It adheres to the WAI-ARIA design pattern.
+                <Accordion type="single" collapsible indicatorPosition="right" defaultValue="nested-1">
+                  <AccordionItem value="nested-1">
+                    <AccordionTrigger value="nested-1">What standards?</AccordionTrigger>
+                    <AccordionContent value="nested-1">
+                      Follows ARIA 1.1 guidelines for accordion patterns.
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="nested-2">
+                    <AccordionTrigger value="nested-2">Keyboard navigation?</AccordionTrigger>
+                    <AccordionContent value="nested-2">
+                      Full keyboard support with arrow keys and Enter/Space.
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               </AccordionContent>
             </AccordionItem>
-            <AccordionItem value="item-2">
+            <AccordionItem value="item-2" className="border-b border-border">
               <AccordionTrigger value="item-2">Is it styled?</AccordionTrigger>
               <AccordionContent value="item-2">
-                <p className="text-sm">Yes. It comes with default styles that matches the other components.</p>
+                Yes. It comes with default styles that matches the other components.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
-        </div>
+            </CardContent>
+          </Card>
 
         {/* Chevron Left */}
-        <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">With Left Chevron</h2>
+                <CardTitle>With Left Chevron</CardTitle>
             <Button
               variant="ghost"
               size="sm"
@@ -85,27 +103,30 @@ export const AccordionShowcase = () => {
               <Code className="h-4 w-4" />
             </Button>
           </div>
-          <Separator />
-          <Accordion type="single" collapsible indicatorPosition="left">
-            <AccordionItem value="left-1">
-              <AccordionTrigger value="left-1">How can I customize?</AccordionTrigger>
-              <AccordionContent value="left-1">
-                You can customize themes, colors, and layouts.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="left-2">
-              <AccordionTrigger value="left-2">Is it responsive?</AccordionTrigger>
-              <AccordionContent value="left-2">
-                Yes. It works perfectly on all screen sizes.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible indicatorPosition="left">
+                <AccordionItem value="left-1" className="border-b border-border">
+                  <AccordionTrigger value="left-1">How can I customize?</AccordionTrigger>
+                  <AccordionContent value="left-1">
+                    You can customize themes, colors, and layouts.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="left-2" className="border-b border-border">
+                  <AccordionTrigger value="left-2">Is it responsive?</AccordionTrigger>
+                  <AccordionContent value="left-2">
+                    Yes. It works perfectly on all screen sizes.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
 
         {/* Plus-Minus Right */}
-        <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">With Plus-Minus</h2>
+                <CardTitle>With Plus-Minus</CardTitle>
             <Button
               variant="ghost"
               size="sm"
@@ -129,26 +150,30 @@ export const AccordionShowcase = () => {
               <Code className="h-4 w-4" />
             </Button>
           </div>
-          <Accordion type="single" collapsible indicatorType="plus-minus">
-            <AccordionItem value="plus-1">
-              <AccordionTrigger value="plus-1">What's included?</AccordionTrigger>
-              <AccordionContent value="plus-1">
-                A complete set of accessible components.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="plus-2">
-              <AccordionTrigger value="plus-2">Can I use it for free?</AccordionTrigger>
-              <AccordionContent value="plus-2">
-                Yes. It's open source and free to use.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible indicatorType="plus-minus">
+                <AccordionItem value="plus-1" className="border-b border-border">
+                  <AccordionTrigger value="plus-1">What's included?</AccordionTrigger>
+                  <AccordionContent value="plus-1">
+                    A complete set of accessible components.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="plus-2" className="border-b border-border">
+                  <AccordionTrigger value="plus-2">Can I use it for free?</AccordionTrigger>
+                  <AccordionContent value="plus-2">
+                    Yes. It's open source and free to use.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
 
         {/* Plus-Minus Left */}
-        <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">With Left Plus-Minus</h2>
+                <CardTitle>With Left Plus-Minus</CardTitle>
             <Button
               variant="ghost"
               size="sm"
@@ -172,21 +197,24 @@ export const AccordionShowcase = () => {
               <Code className="h-4 w-4" />
             </Button>
           </div>
-          <Accordion type="single" collapsible indicatorType="plus-minus" indicatorPosition="left">
-            <AccordionItem value="pm-left-1">
-              <AccordionTrigger value="pm-left-1">Setup steps</AccordionTrigger>
-              <AccordionContent value="pm-left-1">
-                Simple installation process.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="pm-left-2">
-              <AccordionTrigger value="pm-left-2">Documentation</AccordionTrigger>
-              <AccordionContent value="pm-left-2">
-                Comprehensive guides and examples.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible indicatorType="plus-minus" indicatorPosition="left">
+                <AccordionItem value="pm-left-1" className="border-b border-border">
+                  <AccordionTrigger value="pm-left-1">Setup steps</AccordionTrigger>
+                  <AccordionContent value="pm-left-1">
+                    Simple installation process.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="pm-left-2" className="border-b border-border">
+                  <AccordionTrigger value="pm-left-2">Documentation</AccordionTrigger>
+                  <AccordionContent value="pm-left-2">
+                    Comprehensive guides and examples.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Vertical Separator */}
@@ -197,9 +225,10 @@ export const AccordionShowcase = () => {
         {/* Column 2 */}
         <div className="space-y-8">
           {/* With Icon */}
-          <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">With Icon</h2>
+                <CardTitle>With Icon</CardTitle>
             <Button
               variant="ghost"
               size="sm"
@@ -222,26 +251,30 @@ import { Settings, Shield } from "lucide-react";
               <Code className="h-4 w-4" />
             </Button>
           </div>
-          <Accordion type="single" collapsible showIcon>
-            <AccordionItem value="icon-1">
-              <AccordionTrigger value="icon-1" icon={Settings}>Settings</AccordionTrigger>
-              <AccordionContent value="icon-1">
-                Configure your application preferences.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="icon-2">
-              <AccordionTrigger value="icon-2" icon={Shield}>Security</AccordionTrigger>
-              <AccordionContent value="icon-2">
-                Manage security and privacy settings.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible showIcon>
+                <AccordionItem value="icon-1" className="border-b border-border">
+                  <AccordionTrigger value="icon-1" icon={Settings}>Settings</AccordionTrigger>
+                  <AccordionContent value="icon-1">
+                    Configure your application preferences.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="icon-2" className="border-b border-border">
+                  <AccordionTrigger value="icon-2" icon={Shield}>Security</AccordionTrigger>
+                  <AccordionContent value="icon-2">
+                    Manage security and privacy settings.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
 
         {/* With Sub-header */}
-        <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">With Sub-header</h2>
+                <CardTitle>With Sub-header</CardTitle>
             <Button
               variant="ghost"
               size="sm"
@@ -267,26 +300,30 @@ import { Settings, Shield } from "lucide-react";
               <Code className="h-4 w-4" />
             </Button>
           </div>
-          <Accordion type="single" collapsible>
-            <AccordionItem value="sub-1">
-              <AccordionTrigger value="sub-1" subHeader="Manage your linked accounts">Connected Accounts</AccordionTrigger>
-              <AccordionContent value="sub-1">
-                Link and manage your social and work accounts.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="sub-2">
-              <AccordionTrigger value="sub-2" subHeader="Configure alerts and updates">Notifications</AccordionTrigger>
-              <AccordionContent value="sub-2">
-                Set up your notification preferences.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible>
+                <AccordionItem value="sub-1" className="border-b border-border">
+                  <AccordionTrigger value="sub-1" subHeader="Manage your linked accounts">Connected Accounts</AccordionTrigger>
+                  <AccordionContent value="sub-1">
+                    Link and manage your social and work accounts.
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="sub-2" className="border-b border-border">
+                  <AccordionTrigger value="sub-2" subHeader="Configure alerts and updates">Notifications</AccordionTrigger>
+                  <AccordionContent value="sub-2">
+                    Set up your notification preferences.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
 
         {/* Ghost Variant */}
-        <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">Ghost Variant</h2>
+                <CardTitle>Ghost Variant</CardTitle>
             <Button
               variant="ghost"
               size="sm"
@@ -310,26 +347,44 @@ import { Settings, Shield } from "lucide-react";
               <Code className="h-4 w-4" />
             </Button>
           </div>
-          <Accordion type="single" collapsible variant="ghost">
-            <AccordionItem value="ghost-1">
-              <AccordionTrigger value="ghost-1">Minimal appearance</AccordionTrigger>
-              <AccordionContent value="ghost-1">
-                The ghost variant has no hover background for a clean look.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="ghost-2">
-              <AccordionTrigger value="ghost-2">Perfect for subtle UI</AccordionTrigger>
-              <AccordionContent value="ghost-2">
-                Great for sidebars and compact spaces.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible variant="ghost">
+                <AccordionItem value="ghost-1">
+                  <AccordionTrigger value="ghost-1">Minimal appearance</AccordionTrigger>
+                  <AccordionContent value="ghost-1">
+                    The ghost variant has no hover background for a clean look.
+                    <Accordion type="single" collapsible variant="ghost" defaultValue="ghost-nested-1">
+                      <AccordionItem value="ghost-nested-1">
+                        <AccordionTrigger value="ghost-nested-1">Nested item</AccordionTrigger>
+                        <AccordionContent value="ghost-nested-1">
+                          Nested items indent automatically to show hierarchy.
+                        </AccordionContent>
+                      </AccordionItem>
+                      <AccordionItem value="ghost-nested-2">
+                        <AccordionTrigger value="ghost-nested-2">Another nested</AccordionTrigger>
+                        <AccordionContent value="ghost-nested-2">
+                          Indentation matches the trigger level.
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="ghost-2">
+                  <AccordionTrigger value="ghost-2">Perfect for subtle UI</AccordionTrigger>
+                  <AccordionContent value="ghost-2">
+                    Great for sidebars and compact spaces.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
 
         {/* Divider Variant */}
-        <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">Divider Variant</h2>
+                <CardTitle>Divider Variant</CardTitle>
             <Button
               variant="ghost"
               size="sm"
@@ -353,26 +408,38 @@ import { Settings, Shield } from "lucide-react";
               <Code className="h-4 w-4" />
             </Button>
           </div>
-          <Accordion type="single" collapsible variant="divider">
-            <AccordionItem value="div-1">
-              <AccordionTrigger value="div-1">Primary color accent</AccordionTrigger>
-              <AccordionContent value="div-1">
-                Features a left border in your brand color for emphasis.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="div-2">
-              <AccordionTrigger value="div-2">Great for key content</AccordionTrigger>
-              <AccordionContent value="div-2">
-                Highlights important sections and calls attention.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
+            </CardHeader>
+            <CardContent>
+              <Accordion type="single" collapsible variant="divider">
+                <AccordionItem value="div-1">
+                  <AccordionTrigger value="div-1">Primary color accent</AccordionTrigger>
+                  <AccordionContent value="div-1">
+                    Features a left border in your brand color for emphasis.
+                    <Accordion type="single" collapsible variant="divider" defaultValue="div-nested-1">
+                      <AccordionItem value="div-nested-1">
+                        <AccordionTrigger value="div-nested-1">Nested with divider</AccordionTrigger>
+                        <AccordionContent value="div-nested-1">
+                          Nested items inherit the divider variant and indent properly.
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  </AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="div-2">
+                  <AccordionTrigger value="div-2">Great for key content</AccordionTrigger>
+                  <AccordionContent value="div-2">
+                    Highlights important sections and calls attention.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
 
         {/* Tree Variant */}
-        <div className="space-y-4">
+          <Card className="shadow-md">
+            <CardHeader>
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">Tree Variant</h2>
+                <CardTitle>Tree Variant</CardTitle>
             <Button
               variant="ghost"
               size="sm"
@@ -432,6 +499,8 @@ import { Settings, Shield } from "lucide-react";
               <Code className="h-4 w-4" />
             </Button>
           </div>
+            </CardHeader>
+            <CardContent>
           <Accordion type="single" collapsible variant="tree" indicatorPosition="right" showIcon defaultValue="tree-sales">
             <AccordionItem value="tree-sales">
               <AccordionTrigger value="tree-sales" icon={FileText}>Sales</AccordionTrigger>
@@ -576,7 +645,8 @@ import { Settings, Shield } from "lucide-react";
               </AccordionContent>
             </AccordionItem>
           </Accordion>
-        </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
 

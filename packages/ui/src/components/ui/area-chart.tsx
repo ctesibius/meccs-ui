@@ -103,6 +103,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
     const [activeLegend, setActiveLegend] = React.useState<string | undefined>(
       undefined
     );
+    const [hoveredCategory, setHoveredCategory] = React.useState<string | undefined>(undefined);
     // Validate props
     if (!data || !Array.isArray(data) || data.length === 0) {
       console.warn('[AreaChart] No data provided or data is empty');
@@ -376,13 +377,13 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
             />
             {showLegend && (
               <div className="flex items-center justify-center gap-4 pt-3 pb-2">
-                {categories.map((category, index) => {
+                {categories.map((category) => {
                   const color = categoryColors.get(category);
                   const isActive =
                     !activeLegend || activeLegend === category || !hasOnValueChange;
                   return (
                     <div
-                      key={index}
+                      key={category}
                       className={cn(
                         "flex items-center gap-1.5 cursor-pointer transition-opacity",
                         !isActive && "opacity-30"
@@ -390,6 +391,8 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                       onClick={() =>
                         hasOnValueChange && onCategoryClick(category)
                       }
+                      onMouseEnter={() => setHoveredCategory(category)}
+                      onMouseLeave={() => setHoveredCategory(undefined)}
                     >
                       <div
                         className="h-2 w-2 rounded-full"
@@ -433,7 +436,9 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                   connectNulls={connectNulls}
                   strokeOpacity={isActive ? 1 : 0.3}
                   stackId={stack ? "stack" : undefined}
-                  filter={`url(#${glowFilterId})`}
+                  filter={hoveredCategory === category ? `url(#${glowFilterId})` : undefined}
+                  onMouseEnter={() => setHoveredCategory(category)}
+                  onMouseLeave={() => setHoveredCategory(undefined)}
                   dot={(props: any) => {
                     const {
                       stroke,
@@ -463,7 +468,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                           fill={computedColor || stroke}
                           strokeWidth={strokeWidth}
                           className={hasOnValueChange ? "cursor-pointer" : ""}
-                          filter={`url(#${glowFilterId})`}
+                          filter={hoveredCategory === category ? `url(#${glowFilterId})` : undefined}
                           onClick={(_, event) => onDotClick(props, event)}
                         />
                       );
@@ -486,7 +491,7 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
                         fill={colorValue || stroke}
                         strokeWidth={strokeWidth}
                         className={hasOnValueChange ? "cursor-pointer" : ""}
-                        filter={`url(#${glowFilterId})`}
+                        filter={hoveredCategory === activeDot?.dataKey ? `url(#${glowFilterId})` : undefined}
                         onClick={(_, event) => onDotClick(props, event)}
                       />
                     );

@@ -17,6 +17,7 @@ import { SeparatorShowcase } from "../components/showcase/SeparatorShowcase";
 import { AvatarShowcase } from "../components/showcase/AvatarShowcase";
 import { TooltipShowcase } from "../components/showcase/TooltipShowcase";
 import { TableShowcase } from "../components/showcase/TableShowcase";
+import { OverlaysShowcase } from "../components/showcase/OverlaysShowcase";
 import { Button } from "@meccs-ui/core";
 import { Settings, Package, ChevronRight, Home, HomeIcon } from "lucide-react";
 import { useDesignSystem } from "@meccs-ui/core";
@@ -47,10 +48,6 @@ import { Skeleton } from "@meccs-ui/core";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@meccs-ui/core";
 import { Popover, PopoverContent, PopoverTrigger } from "@meccs-ui/core";
 import { Textarea } from "@meccs-ui/core";
-import { Field, FieldLabel, FieldControl, FieldDescription, FieldError } from "@meccs-ui/core";
-import { Fieldset, FieldsetLegend } from "@meccs-ui/core";
-import { Group, GroupItem, GroupSeparator } from "@meccs-ui/core";
-import { NumberField, NumberFieldGroup, NumberFieldInput, NumberFieldIncrement, NumberFieldDecrement } from "@meccs-ui/core";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -87,8 +84,7 @@ const componentCategories: ComponentCategory[] = [
     icon: Package,
     components: [
       { id: "button", name: "Button", description: "Primary action buttons" },
-      { id: "toggle", name: "Toggle", description: "Toggle buttons and switches" },
-      { id: "icon-button", name: "Icon Button", description: "Buttons with icons only" }
+      { id: "toggle", name: "Toggle", description: "Toggle buttons and switches" }
     ]
   },
   {
@@ -102,11 +98,7 @@ const componentCategories: ComponentCategory[] = [
       { id: "checkbox", name: "Checkbox", description: "Checkbox inputs" },
       { id: "radio", name: "Radio Group", description: "Radio button groups" },
       { id: "switch", name: "Switch", description: "Toggle switches" },
-      { id: "slider", name: "Slider", description: "Range sliders" },
-      { id: "number-field", name: "NumberField", description: "Number input with controls" },
-      { id: "field", name: "Field", description: "Structured form fields" },
-      { id: "fieldset", name: "Fieldset", description: "Grouped form fields" },
-      { id: "group", name: "Group", description: "Connected form elements" }
+      { id: "slider", name: "Slider", description: "Range sliders" }
     ]
   },
   {
@@ -696,29 +688,13 @@ ${flowingIntensity > 0 ? `
         );
 
       case "dialog":
-        return (
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-2">Dialog</h3>
-              <Dialog>
-                <DialogTrigger asChild>
-                  <Button>Open Dialog</Button>
-                </DialogTrigger>
-                <DialogContent>
-                  <DialogHeader>
-                    <DialogTitle>Dialog Title</DialogTitle>
-                    <DialogDescription>
-                      This is a dialog description. It provides context for the dialog content.
-                    </DialogDescription>
-                  </DialogHeader>
-                  <div className="py-4">
-                    <p>Dialog content goes here.</p>
-                  </div>
-                </DialogContent>
-              </Dialog>
-            </div>
-          </div>
-        );
+        return <OverlaysShowcase />;
+
+      case "popover":
+        return <OverlaysShowcase />;
+
+      case "alert-dialog":
+        return <OverlaysShowcase />;
 
       case "tooltip":
         return <TooltipShowcase />;
@@ -753,161 +729,6 @@ ${flowingIntensity > 0 ? `
                     <Skeleton className="h-4 w-[200px]" />
                     <Skeleton className="h-4 w-[160px]" />
                   </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-
-      case "number-field":
-        return (
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-2">NumberField Component</h3>
-              <div className="space-y-4 max-w-md">
-                <NumberField>
-                  <FieldLabel>Quantity</FieldLabel>
-                  <NumberFieldGroup>
-                    <NumberFieldDecrement />
-                    <NumberFieldInput placeholder="0" />
-                    <NumberFieldIncrement />
-                  </NumberFieldGroup>
-                  <FieldDescription>Enter the quantity you want to order</FieldDescription>
-                </NumberField>
-
-                <NumberField>
-                  <FieldLabel>Price</FieldLabel>
-                  <NumberFieldGroup>
-                    <NumberFieldDecrement />
-                    <NumberFieldInput placeholder="0.00" step="0.01" />
-                    <NumberFieldIncrement />
-                  </NumberFieldGroup>
-                </NumberField>
-              </div>
-            </div>
-          </div>
-        );
-
-      case "field":
-        return (
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-2">Field Component</h3>
-              <div className="space-y-4 max-w-md">
-                <Field>
-                  <FieldLabel htmlFor="email">Email</FieldLabel>
-                  <FieldControl>
-                    <Input id="email" type="email" placeholder="Enter your email" />
-                  </FieldControl>
-                  <FieldDescription>We'll never share your email with anyone else</FieldDescription>
-                </Field>
-
-                <Field>
-                  <FieldLabel htmlFor="password">Password</FieldLabel>
-                  <FieldControl>
-                    <Input id="password" type="password" placeholder="Enter your password" />
-                  </FieldControl>
-                  <FieldError>Password must be at least 8 characters long</FieldError>
-                </Field>
-
-                <Field>
-                  <FieldLabel htmlFor="bio">Bio</FieldLabel>
-                  <FieldControl>
-                    <Textarea id="bio" placeholder="Tell us about yourself" />
-                  </FieldControl>
-                  <FieldDescription>Optional: A brief description of yourself</FieldDescription>
-                </Field>
-              </div>
-            </div>
-          </div>
-        );
-
-      case "fieldset":
-        return (
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-2">Fieldset Component</h3>
-              <div className="space-y-4 max-w-md">
-                <Fieldset>
-                  <FieldsetLegend>Personal Information</FieldsetLegend>
-                  <Field>
-                    <FieldLabel htmlFor="first-name">First Name</FieldLabel>
-                    <FieldControl>
-                      <Input id="first-name" placeholder="Enter your first name" />
-                    </FieldControl>
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="last-name">Last Name</FieldLabel>
-                    <FieldControl>
-                      <Input id="last-name" placeholder="Enter your last name" />
-                    </FieldControl>
-                  </Field>
-                </Fieldset>
-
-                <Fieldset>
-                  <FieldsetLegend>Contact Details</FieldsetLegend>
-                  <Field>
-                    <FieldLabel htmlFor="phone">Phone Number</FieldLabel>
-                    <FieldControl>
-                      <Input id="phone" type="tel" placeholder="Enter your phone number" />
-                    </FieldControl>
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="address">Address</FieldLabel>
-                    <FieldControl>
-                      <Textarea id="address" placeholder="Enter your address" />
-                    </FieldControl>
-                  </Field>
-                </Fieldset>
-              </div>
-            </div>
-          </div>
-        );
-
-      case "group":
-        return (
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-2">Group Component</h3>
-              <div className="space-y-4">
-                <div>
-                  <h4 className="text-sm font-medium mb-2">Connected Inputs</h4>
-                  <Group>
-                    <GroupItem>
-                      <Input placeholder="First name" />
-                    </GroupItem>
-                    <GroupItem>
-                      <Input placeholder="Last name" />
-                    </GroupItem>
-                  </Group>
-                </div>
-
-                <div>
-                  <h4 className="text-sm font-medium mb-2">Connected Buttons</h4>
-                  <Group>
-                    <GroupItem>
-                      <Button variant="outline">Previous</Button>
-                    </GroupItem>
-                    <GroupItem>
-                      <Button>Next</Button>
-                    </GroupItem>
-                  </Group>
-                </div>
-
-                <div>
-                  <h4 className="text-sm font-medium mb-2">With Separators</h4>
-                  <Group>
-                    <GroupItem>
-                      <Button variant="outline">Save</Button>
-                    </GroupItem>
-                    <GroupSeparator />
-                    <GroupItem>
-                      <Button variant="outline">Cancel</Button>
-                    </GroupItem>
-                    <GroupItem>
-                      <Button>Submit</Button>
-                    </GroupItem>
-                  </Group>
                 </div>
               </div>
             </div>
@@ -1044,7 +865,6 @@ ${flowingIntensity > 0 ? `
         {/* Main Content */}
         <div className="flex-1 overflow-auto bg-sidebar">
           <div className="p-6">
-            <div className="bg-background rounded-lg p-6">
               <div className="mb-6">
                 <Breadcrumb className="mb-4">
                   <BreadcrumbList className="rounded-md border border-border bg-background px-3 py-2 shadow-sm">
@@ -1068,6 +888,7 @@ ${flowingIntensity > 0 ? `
                 <p className="text-muted-foreground mt-2">{selectedComponentData?.description}</p>
               </div>
 
+            <div className="bg-background rounded-lg p-6">
               <div className="space-y-6">
                 {renderComponent(selectedComponent)}
               </div>

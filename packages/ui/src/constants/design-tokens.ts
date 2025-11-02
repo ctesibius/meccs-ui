@@ -127,8 +127,8 @@ export const DEFAULT_DARK_BORDER_C = 0;
 export const DEFAULT_DARK_BORDER_H = 0;
 
 // Sidebar colors - OpenAI Theme
-// Light mode: Brighter than background (white)
-export const DEFAULT_LIGHT_SIDEBAR_L = 1.0;
+// Light mode: Same as card (lighter than background)
+export const DEFAULT_LIGHT_SIDEBAR_L = 0.98;
 export const DEFAULT_LIGHT_SIDEBAR_C = 0;
 export const DEFAULT_LIGHT_SIDEBAR_H = 0;
 

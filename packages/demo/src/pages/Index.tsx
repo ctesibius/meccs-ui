@@ -17,7 +17,7 @@ import { RadioGroup, RadioGroupItem } from "@meccs-ui/core";
 import { Slider } from "@meccs-ui/core";
 import { Progress } from "@meccs-ui/core";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@meccs-ui/core";
-import { Card } from "@meccs-ui/core";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@meccs-ui/core";
 import { Badge } from "@meccs-ui/core";
 import { Avatar, AvatarFallback, AvatarImage } from "@meccs-ui/core";
 import { Separator } from "@meccs-ui/core";
@@ -83,6 +83,9 @@ const Index = () => {
   // Table state management
   const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({});
   const [sorting, setSorting] = useState<SortingState>([]);
+
+  // Memoize the table data to prevent infinite loops when panels open/close
+  const tableData = useMemo(() => allProjects.slice(0, 10), []);
 
   // Table column definitions
   const columns = useMemo<ColumnDef<Project>[]>(
@@ -219,9 +222,10 @@ const Index = () => {
 
   // Initialize table
   const table = useReactTable({
-    data: allProjects.slice(0, 10), // Show first 10 projects
+    data: tableData, // Use memoized data to prevent infinite loops
     columns,
     enableRowSelection: true,
+    autoResetPageIndex: false, // Prevent auto-reset on data changes
     onRowSelectionChange: setRowSelection,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -286,7 +290,11 @@ const Index = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Combined Theme Toggle Demo */}
           <ComponentSection title="✨ Theme Toggle">
-            <CombinedThemeToggle />
+            <Card className="glass">
+              <CardContent className="p-0">
+                <CombinedThemeToggle />
+              </CardContent>
+            </Card>
           </ComponentSection>
 
           {/* Color Palette - Compact */}
@@ -358,48 +366,53 @@ const Index = () => {
         <ComponentSection title="👤 User Profile & Account Settings">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Personal Information Card */}
-            <Card className="p-6 bg-card">
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <Avatar className="h-12 w-12">
-                    <AvatarImage src="/placeholder.svg" />
-                    <AvatarFallback>JD</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <h3 className="font-semibold">John Doe</h3>
-                    <p className="text-sm text-muted-foreground">john.doe@example.com</p>
-              </div>
-                </div>
-
-                <Separator />
-
-                <div className="space-y-3">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input id="name" defaultValue="John Doe" />
+            <Card>
+              <CardContent className="p-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <Avatar className="h-12 w-12">
+                      <AvatarImage src="/placeholder.svg" />
+                      <AvatarFallback>JD</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <h3 className="font-semibold">John Doe</h3>
+                      <p className="text-sm text-muted-foreground">john.doe@example.com</p>
+                    </div>
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email Address</Label>
-                    <Input id="email" type="email" defaultValue="john.doe@example.com" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number</Label>
-                    <Input id="phone" defaultValue="+1 (555) 123-4567" />
-                  </div>
-                </div>
 
-                <div className="flex gap-2 pt-2">
-                  <Button size="sm">Save Changes</Button>
-                  <Button size="sm" variant="outline">Cancel</Button>
+                  <Separator />
+
+                  <div className="space-y-3">
+                    <div className="space-y-2">
+                      <Label htmlFor="name">Full Name</Label>
+                      <Input id="name" defaultValue="John Doe" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email Address</Label>
+                      <Input id="email" type="email" defaultValue="john.doe@example.com" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input id="phone" defaultValue="+1 (555) 123-4567" />
+                    </div>
+                  </div>
+
+                  <CardFooter className="p-0 pt-2">
+                    <div className="flex gap-2">
+                      <Button size="sm">Save Changes</Button>
+                      <Button size="sm" variant="outline">Cancel</Button>
+                    </div>
+                  </CardFooter>
                 </div>
-              </div>
+              </CardContent>
             </Card>
 
             {/* Security Settings Card */}
-            <Card className="p-6 bg-card">
-              <div className="space-y-4">
-                <h3 className="font-semibold">Security Settings</h3>
-
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Security Settings</CardTitle>
+              </CardHeader>
+              <CardContent>
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
@@ -434,10 +447,10 @@ const Index = () => {
                     <div className="flex items-center justify-between">
                       <Label htmlFor="security-alerts">Security Alerts</Label>
                       <Switch id="security-alerts" defaultChecked />
-              </div>
-              </div>
-              </div>
-              </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
             </Card>
           </div>
         </ComponentSection>
@@ -446,12 +459,15 @@ const Index = () => {
         <ComponentSection title="👥 Team Collaboration Hub">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Team Members Card */}
-            <Card className="p-6 bg-card">
-              <div className="space-y-4">
+            <Card>
+              <CardHeader>
                 <div className="flex items-center justify-between">
-                  <h3 className="font-semibold">Team Members</h3>
+                  <CardTitle className="text-lg">Team Members</CardTitle>
                   <Badge variant="secondary">3 members</Badge>
                 </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
 
                 <div className="flex items-center gap-3">
                   <div className="flex -space-x-2">
@@ -492,20 +508,26 @@ const Index = () => {
                   </div>
                 </div>
 
-                <div className="flex gap-2 pt-2">
-                  <Button size="sm">
-                    <User className="h-4 w-4 mr-2" />
-                    Invite Members
-                  </Button>
-                  <Button size="sm" variant="outline">Manage Team</Button>
+                  <CardFooter className="p-0 pt-2">
+                    <div className="flex gap-2">
+                      <Button size="sm">
+                        <User className="h-4 w-4 mr-2" />
+                        Invite Members
+                      </Button>
+                      <Button size="sm" variant="outline">Manage Team</Button>
+                    </div>
+                  </CardFooter>
                 </div>
-              </div>
+              </CardContent>
             </Card>
 
             {/* Project Status Card */}
-            <Card className="p-6 bg-card">
-              <div className="space-y-4">
-                <h3 className="font-semibold">Project Status</h3>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Project Status</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
 
                 <div className="space-y-4">
                   <div className="space-y-2">
@@ -545,17 +567,20 @@ const Index = () => {
                   </div>
               </div>
 
-                <div className="flex gap-2 pt-2">
-                  <Button size="sm" variant="outline">
-                    <Calendar className="h-4 w-4 mr-2" />
-                    Schedule Meeting
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    <Upload className="h-4 w-4 mr-2" />
-                    Share Files
-                  </Button>
+                  <CardFooter className="p-0 pt-2">
+                    <div className="flex gap-2">
+                      <Button size="sm" variant="outline">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Schedule Meeting
+                      </Button>
+                      <Button size="sm" variant="outline">
+                        <Upload className="h-4 w-4 mr-2" />
+                        Share Files
+                      </Button>
+                    </div>
+                  </CardFooter>
                 </div>
-              </div>
+              </CardContent>
             </Card>
           </div>
         </ComponentSection>
@@ -569,9 +594,12 @@ const Index = () => {
 
               {/* Bar Charts */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Bar Chart (Vertical)</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Bar Chart (Vertical)</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <BarChart
                       data={revenueData}
                       index="month"
@@ -585,12 +613,16 @@ const Index = () => {
                       }}
                       className="h-[300px]"
                     />
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
 
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Bar Chart (Horizontal)</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Bar Chart (Horizontal)</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <BarChart
                       data={revenueData.slice(0, 6)}
                       index="month"
@@ -600,12 +632,16 @@ const Index = () => {
                       layout="horizontal"
                       className="h-[300px]"
                     />
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
 
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Stacked Bar Chart</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Stacked Bar Chart</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <BarChart
                       data={projectProgressOverTime.slice(0, 6)}
                       index="month"
@@ -615,12 +651,16 @@ const Index = () => {
                       valueFormatter={(value) => `${value} projects`}
                       className="h-[300px]"
                     />
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
 
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Bar List</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Bar List</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <BarList
                       data={barListData}
                       valueFormatter={(value) => `${value}%`}
@@ -630,15 +670,19 @@ const Index = () => {
                       }}
                       sortOrder="descending"
                     />
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
               </div>
 
               {/* Line and Area Charts */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Line Chart</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Line Chart</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <LineChart
                       data={projectProgressOverTime}
                       index="month"
@@ -652,12 +696,16 @@ const Index = () => {
                       }}
                       className="h-[300px]"
                     />
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
 
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Area Chart (Gradient)</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Area Chart (Gradient)</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <AreaChart
                       data={projectProgressOverTime}
                       index="month"
@@ -672,12 +720,16 @@ const Index = () => {
                       }}
                       className="h-[300px]"
                     />
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
 
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Stacked Area Chart</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Stacked Area Chart</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <AreaChart
                       data={projectProgressOverTime}
                       index="month"
@@ -688,12 +740,16 @@ const Index = () => {
                       fill="gradient"
                       className="h-[300px]"
                     />
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
 
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Revenue Trend</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Revenue Trend</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <AreaChart
                       data={revenueData}
                       index="month"
@@ -703,15 +759,19 @@ const Index = () => {
                       fill="gradient"
                       className="h-[300px]"
                     />
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
               </div>
 
               {/* Donut Charts */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Donut Chart</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Donut Chart</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <div className="flex justify-center">
                       <DonutChart
                         data={projectStatusDistribution}
@@ -730,12 +790,16 @@ const Index = () => {
                         className="h-[250px] w-[250px]"
                       />
                     </div>
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
 
-                <Card className="p-6 bg-card">
-                  <div className="space-y-4">
-                    <h4 className="text-sm font-semibold">Pie Chart</h4>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-sm">Pie Chart</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
                     <div className="flex justify-center">
                       <DonutChart
                         data={projectStatusDistribution}
@@ -752,7 +816,8 @@ const Index = () => {
                         className="h-[250px] w-[250px]"
                       />
                     </div>
-                  </div>
+                    </div>
+                  </CardContent>
                 </Card>
               </div>
             </div>
@@ -774,8 +839,8 @@ const Index = () => {
                 </div>
               </div>
 
-              <Card className="bg-card">
-                <div className="p-6">
+              <Card>
+                <CardContent className="p-6">
                   <TableRoot>
                     <Table>
                       <TableHeader>
@@ -858,7 +923,7 @@ const Index = () => {
                       </Button>
                     </div>
                   )}
-                </div>
+                </CardContent>
               </Card>
             </div>
           </div>
@@ -868,9 +933,12 @@ const Index = () => {
         <ComponentSection title="💬 Communication Interface">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Message Input Card */}
-            <Card className="p-6 bg-card">
-              <div className="space-y-4">
-                <h3 className="font-semibold">Send a message</h3>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Send a message</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
 
                 <div className="space-y-3">
                   <div className="space-y-2">
@@ -913,13 +981,17 @@ const Index = () => {
                     <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
-              </div>
+                </div>
+              </CardContent>
             </Card>
 
             {/* Action Center Card */}
-            <Card className="p-6 bg-card">
-              <div className="space-y-4">
-                <h3 className="font-semibold">Quick Actions</h3>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Quick Actions</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -959,17 +1031,20 @@ const Index = () => {
                   </div>
                 </div>
 
-                <div className="flex gap-2 pt-2">
-                  <Button size="sm" variant="outline">
-                    <Menu className="h-4 w-4 mr-2" />
-                    More Options
-                  </Button>
-                  <Button size="sm">
-                    <Rocket className="h-4 w-4 mr-2" />
-                    Send
-                  </Button>
+                  <CardFooter className="p-0 pt-2">
+                    <div className="flex gap-2">
+                      <Button size="sm" variant="outline">
+                        <Menu className="h-4 w-4 mr-2" />
+                        More Options
+                      </Button>
+                      <Button size="sm">
+                        <Rocket className="h-4 w-4 mr-2" />
+                        Send
+                      </Button>
+                    </div>
+                  </CardFooter>
                 </div>
-              </div>
+              </CardContent>
             </Card>
           </div>
         </ComponentSection>
@@ -978,12 +1053,13 @@ const Index = () => {
         <ComponentSection title="⚙️ System Configuration">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Compute Environment Card */}
-            <Card className="p-6 bg-card">
-              <div className="space-y-4">
-                <div>
-                  <h3 className="font-semibold">Compute Environment</h3>
-                  <p className="text-sm text-muted-foreground">Select the compute environment for your cluster</p>
-                </div>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Compute Environment</CardTitle>
+                <CardDescription>Select the compute environment for your cluster</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
 
                 <div className="space-y-3">
                   <div className="flex items-start space-x-3 p-3 border border-border rounded-lg">
@@ -1015,17 +1091,23 @@ const Index = () => {
                   </div>
                 </div>
 
-                <div className="flex gap-2 pt-2">
-                  <Button size="sm">Save Configuration</Button>
-                  <Button size="sm" variant="outline">Reset</Button>
+                  <CardFooter className="p-0 pt-2">
+                    <div className="flex gap-2">
+                      <Button size="sm">Save Configuration</Button>
+                      <Button size="sm" variant="outline">Reset</Button>
+                    </div>
+                  </CardFooter>
                 </div>
-              </div>
+              </CardContent>
             </Card>
 
             {/* Preferences Card */}
-            <Card className="p-6 bg-card">
-              <div className="space-y-4">
-                <h3 className="font-semibold">Preferences</h3>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Preferences</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
 
                 <div className="space-y-4">
                   <div className="space-y-3">
@@ -1084,17 +1166,20 @@ const Index = () => {
                   </div>
                 </div>
 
-                <div className="flex gap-2 pt-2">
-                  <Button size="sm" variant="outline">
-                    <Settings className="h-4 w-4 mr-2" />
-                    Advanced
-                  </Button>
-                  <Button size="sm">
-                    <CheckCircle2 className="h-4 w-4 mr-2" />
-                    Apply Changes
-                  </Button>
+                  <CardFooter className="p-0 pt-2">
+                    <div className="flex gap-2">
+                      <Button size="sm" variant="outline">
+                        <Settings className="h-4 w-4 mr-2" />
+                        Advanced
+                      </Button>
+                      <Button size="sm">
+                        <CheckCircle2 className="h-4 w-4 mr-2" />
+                        Apply Changes
+                      </Button>
+                    </div>
+                  </CardFooter>
                 </div>
-              </div>
+              </CardContent>
             </Card>
           </div>
         </ComponentSection>
@@ -1102,23 +1187,27 @@ const Index = () => {
         {/* Typography - Compact */}
         <ComponentSection title="💬 Typography">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <Card className="p-6 bg-card">
-              <div className="space-y-1.5">
+            <Card>
+              <CardContent className="p-6">
+                <div className="space-y-1.5">
                 <h1 className="text-xl font-bold">Heading 1</h1>
                 <h2 className="text-lg font-bold">Heading 2</h2>
                 <h3 className="text-base font-semibold">Heading 3</h3>
                 <p className="text-sm">Body text paragraph.</p>
                 <p className="text-xs text-muted-foreground">Muted secondary text.</p>
-              </div>
+                </div>
+              </CardContent>
             </Card>
-            <Card className="p-6 bg-card">
-              <div className="space-y-1.5">
+            <Card>
+              <CardContent className="p-6">
+                <div className="space-y-1.5">
                 <blockquote className="border-l-2 border-primary pl-2 italic text-xs">
                   "Blockquote example text"
                 </blockquote>
                 <code className="bg-muted px-1.5 py-0.5 rounded text-xs font-mono">inline code</code>
                 <a href="#" className="text-xs text-primary hover:underline block">Link example</a>
-              </div>
+                </div>
+              </CardContent>
             </Card>
           </div>
         </ComponentSection>

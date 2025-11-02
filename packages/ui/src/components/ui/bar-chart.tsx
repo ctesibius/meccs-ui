@@ -110,6 +110,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
     const valueDomain = getYAxisDomain(autoMinValue, minValue, maxValue);
     const hasOnValueChange = !!onValueChange;
     const [activeCategory, setActiveCategory] = React.useState<string | undefined>(undefined);
+    const [hoveredCategory, setHoveredCategory] = React.useState<string | undefined>(undefined);
     const [resolvedColors, setResolvedColors] = React.useState<Record<string, string>>({});
 
     // Resolve colors after mount to ensure CSS variables are available
@@ -170,9 +171,13 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
     const highlightRenderer = React.useCallback(
       (
         resolvedColor: string,
-        barRadius: [number, number, number, number]
+        barRadius: [number, number, number, number],
+        category: string
       ) => {
         const glowUrl = `url(#${glowFilterId})`;
+        const isHovered = hoveredCategory === category;
+        const shouldGlow = isHovered;
+
         if (stack) {
           return (barProps: any) => {
             const { width, height } = barProps;
@@ -188,7 +193,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 stroke={resolvedColor}
                 strokeOpacity={1}
                 strokeWidth={1}
-                filter={glowUrl}
+                filter={shouldGlow ? glowUrl : undefined}
               />
             );
           };
@@ -231,7 +236,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 stroke={resolvedColor}
                 strokeOpacity={1}
                 strokeWidth={1}
-                filter={glowUrl}
+                filter={shouldGlow ? glowUrl : undefined}
               />
               <Rectangle
                 {...barProps}
@@ -240,13 +245,13 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 fill={resolvedColor}
                 stroke={resolvedColor}
                 strokeWidth={0}
-                filter={glowUrl}
+                filter={shouldGlow ? glowUrl : undefined}
               />
             </g>
           );
         };
       },
-      [glowFilterId, isVerticalChart, stack]
+      [glowFilterId, isVerticalChart, stack, hoveredCategory]
     );
 
     return (
@@ -452,7 +457,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
               const resolvedColor = resolvedColors[category] || getComputedColor(colorValue);
               const isActive = activeCategory === category;
               const barRadius = getBarRadiusForIndex(categoryIndex);
-              const renderShape = highlightRenderer(resolvedColor, barRadius);
+              const renderShape = highlightRenderer(resolvedColor, barRadius, category);
 
               return (
                 <Bar
@@ -463,6 +468,8 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                   radius={barRadius}
                   shape={renderShape}
                   onClick={hasOnValueChange ? handleBarClick(category) : undefined}
+                  onMouseEnter={() => setHoveredCategory(category)}
+                  onMouseLeave={() => setHoveredCategory(undefined)}
                   style={{
                     cursor: hasOnValueChange ? "pointer" : "default",
                     opacity: activeCategory && !isActive ? 0.3 : 1,

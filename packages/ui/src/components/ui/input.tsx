@@ -15,7 +15,7 @@ function Input({
       className={cn(
         "relative inline-flex w-full rounded-lg border border-input bg-background bg-clip-padding",
         // 3D Raised Effect: Enhanced outer shadow for raised container appearance
-        "shadow-md",
+        "shadow-sm",
         "not-has-disabled:has-not-[:focus]:has-not-[:focus-visible]:not-has-aria-invalid:shadow-[0_2px_4px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.04)]",
         // Focus state: More raised with enhanced shadow and border glow (matching icon glow)
         // Use both :focus and :focus-visible to ensure it works when typing
@@ -48,10 +48,10 @@ function Input({
         data-slot="input"
         className={cn(
           "w-full min-w-0 rounded-[inherit] outline-none placeholder:text-muted-foreground/64 text-sm relative z-10",
-          // Depth effect: Inset shadow on the typing area
+          // Depth effect: Inset shadow on the typing area (matching shadow-sm subtlety)
           "bg-background/50",
-          "shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(0,0,0,0.04)]",
-          "dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.3),inset_0_1px_2px_rgba(0,0,0,0.2)]",
+          "shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)]",
+          "dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.15)]",
           // Focus state: Enhanced depth when active
           "focus-visible:shadow-[inset_0_2px_4px_rgba(0,0,0,0.08),inset_0_1px_2px_rgba(0,0,0,0.06),inset_0_0_8px_color-mix(in_oklch,var(--primary)_10%,transparent)]",
           "px-3 py-1.5",

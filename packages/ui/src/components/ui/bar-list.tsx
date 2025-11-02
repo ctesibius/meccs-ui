@@ -93,13 +93,12 @@ function BarListInner<T>(
               onValueChange?.(item);
             }}
             className={cn(
-              "group w-full rounded transition-all",
+              "chart-group w-full rounded transition-all",
               onValueChange
                 ? [
-                    "cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
-                    "hover:opacity-90",
+                    "chart-interactive focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
                   ]
-                : ""
+                : "chart-static"
             )}
             style={
               showAnimation
@@ -124,15 +123,15 @@ function BarListInner<T>(
               }}
             >
               <div
-                className="absolute inset-0 rounded border"
+                className="absolute inset-0 rounded border chart-border chart-glow chart-element"
                 style={{
                   backgroundColor: colorValue || "var(--primary)",
-                  opacity: 0.6,
                   borderColor: colorValue || "var(--primary)",
                   borderWidth: "1px",
                   borderStyle: "solid",
-                  boxShadow: `0 0 8px ${colorValue || "var(--primary)"}`,
+                  color: colorValue || "var(--primary)",
                   pointerEvents: "none",
+                  // Ensure base opacity is applied (chart-element sets it to 0.55)
                 }}
               />
               <div className="relative flex items-center justify-between w-full px-2 text-xs">

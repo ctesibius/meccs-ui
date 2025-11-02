@@ -101,6 +101,7 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
     const [activeLegend, setActiveLegend] = React.useState<string | undefined>(
       undefined
     );
+    const [hoveredCategory, setHoveredCategory] = React.useState<string | undefined>(undefined);
     const chartUniqueId = React.useId();
     const glowFilterId = `${chartUniqueId}-line-glow`;
     // Validate props
@@ -356,6 +357,8 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                               hasOnValueChange &&
                               onCategoryClick(entry.value || entry.dataKey)
                             }
+                            onMouseEnter={() => setHoveredCategory(entry.value || entry.dataKey)}
+                            onMouseLeave={() => setHoveredCategory(undefined)}
                           >
                             <div
                               className="h-2 w-2 rounded-full"
@@ -395,7 +398,9 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                   isAnimationActive={false}
                   connectNulls={connectNulls}
                   strokeOpacity={isActive ? 1 : 0.3}
-                  filter={`url(#${glowFilterId})`}
+                  filter={hoveredCategory === category ? `url(#${glowFilterId})` : undefined}
+                  onMouseEnter={() => setHoveredCategory(category)}
+                  onMouseLeave={() => setHoveredCategory(undefined)}
                   dot={(props: any) => {
                     const {
                       stroke,
@@ -425,7 +430,7 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                           fill={computedColor || stroke}
                           strokeWidth={strokeWidth}
                           className={hasOnValueChange ? "cursor-pointer" : ""}
-                          filter={`url(#${glowFilterId})`}
+                          filter={hoveredCategory === category ? `url(#${glowFilterId})` : undefined}
                           onClick={(_, event) => onDotClick(props, event)}
                         />
                       );
@@ -448,7 +453,7 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                         fill={colorValue || stroke}
                         strokeWidth={strokeWidth}
                         className={hasOnValueChange ? "cursor-pointer" : ""}
-                        filter={`url(#${glowFilterId})`}
+                        filter={hoveredCategory === activeDot?.dataKey ? `url(#${glowFilterId})` : undefined}
                         onClick={(_, event) => onDotClick(props, event)}
                       />
                     );

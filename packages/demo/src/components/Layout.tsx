@@ -17,7 +17,6 @@ export function Layout({ children, configuratorType, onBrandingClick, onAdvanced
   // Get current tab value from pathname
   const getCurrentTab = () => {
     if (location.pathname === "/components") return "components";
-    if (location.pathname === "/export") return "export";
     if (location.pathname === "/blocks") return "blocks";
     return "home";
   };
@@ -29,9 +28,6 @@ export function Layout({ children, configuratorType, onBrandingClick, onAdvanced
         break;
       case "components":
         navigate("/components");
-        break;
-      case "export":
-        navigate("/export");
         break;
       case "blocks":
         navigate("/blocks");
@@ -55,9 +51,6 @@ export function Layout({ children, configuratorType, onBrandingClick, onAdvanced
                   </TabsTrigger>
                   <TabsTrigger value="components" variant="line" className="text-xs">
                     Components
-                  </TabsTrigger>
-                  <TabsTrigger value="export" variant="line" className="text-xs">
-                    Export
                   </TabsTrigger>
                   <TabsTrigger value="blocks" variant="line" className="text-xs">
                     Blocks

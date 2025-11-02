@@ -87,11 +87,11 @@
     --foreground: oklch(0.13 0 0);
 
     /* Card Colors - OKLCH */
-    --card: oklch(1.00 0.000 158.2);
+    --card: oklch(0.98 0 0);
     --card-foreground: oklch(0.13 0 0);
 
     /* Popover Colors - OKLCH */
-    --popover: oklch(1.00 0.000 158.2);
+    --popover: oklch(0.98 0 0);
     --popover-foreground: oklch(0.13 0 0);
 
     /* Muted Colors - OKLCH */
@@ -104,11 +104,11 @@
     --ring: oklch(0.75 0.15 240);
 
     /* Glass Effect - OKLCH */
-    --glass: oklch(1.00 0.000 158.2 / 0.8);
-    --glass-border: oklch(1.00 0.000 158.2 / 0.2);
+    --glass: oklch(0.98 0 0 / 0.8);
+    --glass-border: oklch(0.98 0 0 / 0.2);
 
     /* Sidebar Colors - OKLCH - OpenAI Theme (Light Panel) */
-    --sidebar-background: oklch(1 0 0);
+    --sidebar-background: oklch(0.98 0 0);
     --sidebar-foreground: oklch(0.13 0 0);
     --sidebar-primary: oklch(0.75 0.15 240);
     --sidebar-primary-foreground: oklch(0.13 0 0);
@@ -138,6 +138,26 @@
     --border-width: 1px;
     --border-style: solid;
     --border-glow-intensity: 0;
+
+    /* Chart Element Styles - Generic for all chart types */
+    --chart-opacity-base: 0.55;
+    --chart-opacity-hover: 0.90;
+    --chart-opacity-active: 1;
+    --chart-opacity-inactive: 0.3;
+
+    /* Chart border/stroke opacity */
+    --chart-border-opacity: 1;
+    --chart-border-opacity-hover: 1;
+
+    /* Chart glow effects */
+    --chart-glow-opacity: 0;
+    --chart-glow-opacity-hover: 0.4;
+    --chart-glow-blur: 8px;
+    --chart-glow-blur-hover: 12px;
+
+    /* Chart SVG filter glow intensity (for SVG-based charts) */
+    --chart-svg-glow-opacity: 0;
+    --chart-svg-glow-opacity-hover: 1;
   }
 
   .dark {
@@ -451,6 +471,93 @@
 
   .border-glow-intense {
     box-shadow: 0 0 0 1px var(--border), 0 0 16px color-mix(in oklch, var(--primary) 40%, transparent);
+  }
+
+  /* ============================================
+     Chart Element Utilities
+     Generic classes for all chart types
+     ============================================ */
+
+  /* Chart element base state */
+  .chart-element {
+    opacity: var(--chart-opacity-base);
+    transition: opacity 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  /* Chart element hover state */
+  .chart-element:hover,
+  .chart-group:hover .chart-element {
+    opacity: var(--chart-opacity-hover);
+  }
+
+  /* Chart element active state */
+  .chart-element-active,
+  .chart-element[data-active="true"] {
+    opacity: var(--chart-opacity-active);
+  }
+
+  /* Chart element inactive state */
+  .chart-element-inactive,
+  .chart-element[data-active="false"] {
+    opacity: var(--chart-opacity-inactive);
+  }
+
+  /* Chart border/stroke - always visible (only affects border, not element) */
+  .chart-border {
+    border-opacity: var(--chart-border-opacity) !important;
+    stroke-opacity: var(--chart-border-opacity) !important;
+  }
+
+  /* Chart border on hover */
+  .chart-element:hover .chart-border,
+  .chart-group:hover .chart-border {
+    border-opacity: var(--chart-border-opacity-hover) !important;
+    stroke-opacity: var(--chart-border-opacity-hover) !important;
+  }
+
+  /* Chart glow effect - base state (no glow)
+     Use a separate pseudo-element approach for glow that doesn't affect element opacity
+     The glow is created via box-shadow with opacity in the shadow color itself
+  */
+  .chart-glow {
+    position: relative;
+  }
+
+  .chart-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 var(--chart-glow-blur) currentColor;
+    opacity: var(--chart-glow-opacity);
+    pointer-events: none;
+    transition: opacity 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  /* Chart glow - hover state */
+  .chart-element:hover .chart-glow::before,
+  .chart-group:hover .chart-glow::before {
+    opacity: var(--chart-glow-opacity-hover);
+    box-shadow: 0 0 var(--chart-glow-blur-hover) currentColor;
+  }
+
+  /* Chart group wrapper for hover effects */
+  .chart-group {
+    cursor: pointer;
+  }
+
+  /* Chart group - non-interactive */
+  .chart-group-static {
+    cursor: default;
+  }
+
+  /* Chart cursor states */
+  .chart-interactive {
+    cursor: pointer;
+  }
+
+  .chart-static {
+    cursor: default;
   }
 
   .no-scrollbar {

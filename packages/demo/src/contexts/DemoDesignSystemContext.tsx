@@ -44,14 +44,14 @@ interface DemoDesignSystemContextType {
 // Default extended tokens
 const defaultExtendedTokens: ExtendedDesignTokens = {
   // Background colors - OpenAI inspired (OKLCH)
-  lightBgL: 0.94,  // Updated: darker than sidebar in light mode
+  lightBgL: 0.94,  // Light gray background
   lightBgC: 0.0,
   lightBgH: 0,
   darkBgL: 0.20,  // Lighter than sidebar in dark mode
   darkBgC: 0.0,
   darkBgH: 0,
   // Card colors - OpenAI inspired (OKLCH)
-  lightCardL: 0.98,
+  lightCardL: 0.98,  // Lighter than background in light mode (same direction as dark mode)
   lightCardC: 0.0,
   lightCardH: 0,
   darkCardL: 0.25,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Tabs, TabsList, TabsTrigger, TabsContent, Card, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea, Separator } from "@meccs-ui/core";
+import { Button, Tabs, TabsList, TabsTrigger, TabsContent, Card, CardHeader, CardTitle, CardContent, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea, Separator } from "@meccs-ui/core";
 import { Code, Copy } from "lucide-react";
 import { toast } from "sonner";
 
@@ -10,13 +10,14 @@ export const TabsShowcase = () => {
   return (
     <div className="space-y-8">
       {/* Tabs Component */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold">Tabs Component</h2>
-          <Button size="sm" variant="outline" onClick={() => {
-            setCurrentCodeModal({
-              title: "Tabs Component",
-              code: `<Tabs defaultValue="tab1" className="w-full">
+      <Card className="shadow-md">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle>Tabs Component</CardTitle>
+            <Button size="sm" variant="outline" onClick={() => {
+              setCurrentCodeModal({
+                title: "Tabs Component",
+                code: `<Tabs defaultValue="tab1" className="w-full">
   <TabsList className="grid w-full grid-cols-3">
     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -26,49 +27,53 @@ export const TabsShowcase = () => {
   <TabsContent value="tab2">Content 2</TabsContent>
   <TabsContent value="tab3">Content 3</TabsContent>
 </Tabs>`
-            });
-            setCodeModalOpen(true);
-          }}>
-            <Code className="h-4 w-4 mr-2" />
-            View Code
-          </Button>
-        </div>
-        <Tabs defaultValue="tab1" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-            <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-            <TabsTrigger value="tab3">Tab 3</TabsTrigger>
-          </TabsList>
-          <TabsContent value="tab1" className="mt-4">
-            <Card className="p-4">
-              <p>Content for Tab 1</p>
-            </Card>
-          </TabsContent>
-          <TabsContent value="tab2" className="mt-4">
-            <Card className="p-4">
-              <p>Content for Tab 2</p>
-            </Card>
-          </TabsContent>
-          <TabsContent value="tab3" className="mt-4">
-            <Card className="p-4">
-              <p>Content for Tab 3</p>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </div>
+              });
+              setCodeModalOpen(true);
+            }}>
+              <Code className="h-4 w-4 mr-2" />
+              View Code
+            </Button>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Tabs defaultValue="tab1" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+              <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+              <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+            </TabsList>
+            <TabsContent value="tab1" className="mt-4">
+              <Card className="p-4">
+                <p>Content for Tab 1</p>
+              </Card>
+            </TabsContent>
+            <TabsContent value="tab2" className="mt-4">
+              <Card className="p-4">
+                <p>Content for Tab 2</p>
+              </Card>
+            </TabsContent>
+            <TabsContent value="tab3" className="mt-4">
+              <Card className="p-4">
+                <p>Content for Tab 3</p>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
+      </Card>
 
       {/* Tab Variants */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-8 items-stretch">
         {/* Column 1 */}
         <div className="space-y-6">
           {/* Default Variant */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-muted-foreground">Default</p>
-              <Button size="sm" variant="ghost" onClick={() => {
-                setCurrentCodeModal({
-                  title: "Default Variant",
-                  code: `<Tabs defaultValue="tab1" variant="default">
+          <Card className="shadow-md">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Default</CardTitle>
+                <Button size="sm" variant="ghost" onClick={() => {
+                  setCurrentCodeModal({
+                    title: "Default Variant",
+                    code: `<Tabs defaultValue="tab1" variant="default">
   <TabsList>
     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -78,30 +83,34 @@ export const TabsShowcase = () => {
   <TabsContent value="tab2">Content 2</TabsContent>
   <TabsContent value="tab3">Content 3</TabsContent>
 </Tabs>`
-                });
-                setCodeModalOpen(true);
-              }}>
-                <Code className="h-3 w-3 mr-1" />
-                Code
-              </Button>
-            </div>
-            <Tabs defaultValue="tab1" variant="default">
-              <TabsList>
-                <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                <TabsTrigger value="tab3">Tab 3</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+                  });
+                  setCodeModalOpen(true);
+                }}>
+                  <Code className="h-3 w-3 mr-1" />
+                  Code
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="tab1" variant="default">
+                <TabsList>
+                  <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+                  <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+                  <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </CardContent>
+          </Card>
 
           {/* Underline Variant */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-muted-foreground">Underline</p>
-              <Button size="sm" variant="ghost" onClick={() => {
-                setCurrentCodeModal({
-                  title: "Underline Variant",
-                  code: `<Tabs defaultValue="tab1" variant="underline">
+          <Card className="shadow-md">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Underline</CardTitle>
+                <Button size="sm" variant="ghost" onClick={() => {
+                  setCurrentCodeModal({
+                    title: "Underline Variant",
+                    code: `<Tabs defaultValue="tab1" variant="underline">
   <TabsList>
     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -111,30 +120,34 @@ export const TabsShowcase = () => {
   <TabsContent value="tab2">Content 2</TabsContent>
   <TabsContent value="tab3">Content 3</TabsContent>
 </Tabs>`
-                });
-                setCodeModalOpen(true);
-              }}>
-                <Code className="h-3 w-3 mr-1" />
-                Code
-              </Button>
-            </div>
-            <Tabs defaultValue="tab1" variant="underline">
-              <TabsList>
-                <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                <TabsTrigger value="tab3">Tab 3</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+                  });
+                  setCodeModalOpen(true);
+                }}>
+                  <Code className="h-3 w-3 mr-1" />
+                  Code
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="tab1" variant="underline">
+                <TabsList>
+                  <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+                  <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+                  <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </CardContent>
+          </Card>
 
           {/* Enclosed Variant */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-muted-foreground">Enclosed</p>
-              <Button size="sm" variant="ghost" onClick={() => {
-                setCurrentCodeModal({
-                  title: "Enclosed Variant",
-                  code: `<Tabs defaultValue="tab1" variant="enclosed">
+          <Card className="shadow-md">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Enclosed</CardTitle>
+                <Button size="sm" variant="ghost" onClick={() => {
+                  setCurrentCodeModal({
+                    title: "Enclosed Variant",
+                    code: `<Tabs defaultValue="tab1" variant="enclosed">
   <TabsList>
     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -144,30 +157,34 @@ export const TabsShowcase = () => {
   <TabsContent value="tab2">Content 2</TabsContent>
   <TabsContent value="tab3">Content 3</TabsContent>
 </Tabs>`
-                });
-                setCodeModalOpen(true);
-              }}>
-                <Code className="h-3 w-3 mr-1" />
-                Code
-              </Button>
-            </div>
-            <Tabs defaultValue="tab1" variant="enclosed">
-              <TabsList>
-                <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                <TabsTrigger value="tab3">Tab 3</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+                  });
+                  setCodeModalOpen(true);
+                }}>
+                  <Code className="h-3 w-3 mr-1" />
+                  Code
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="tab1" variant="enclosed">
+                <TabsList>
+                  <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+                  <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+                  <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </CardContent>
+          </Card>
 
           {/* Soft Variant */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-muted-foreground">Soft</p>
-              <Button size="sm" variant="ghost" onClick={() => {
-                setCurrentCodeModal({
-                  title: "Soft Variant",
-                  code: `<Tabs defaultValue="tab1" variant="soft">
+          <Card className="shadow-md">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Soft</CardTitle>
+                <Button size="sm" variant="ghost" onClick={() => {
+                  setCurrentCodeModal({
+                    title: "Soft Variant",
+                    code: `<Tabs defaultValue="tab1" variant="soft">
   <TabsList>
     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -177,30 +194,34 @@ export const TabsShowcase = () => {
   <TabsContent value="tab2">Content 2</TabsContent>
   <TabsContent value="tab3">Content 3</TabsContent>
 </Tabs>`
-                });
-                setCodeModalOpen(true);
-              }}>
-                <Code className="h-3 w-3 mr-1" />
-                Code
-              </Button>
-            </div>
-            <Tabs defaultValue="tab1" variant="soft">
-              <TabsList>
-                <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                <TabsTrigger value="tab3">Tab 3</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+                  });
+                  setCodeModalOpen(true);
+                }}>
+                  <Code className="h-3 w-3 mr-1" />
+                  Code
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="tab1" variant="soft">
+                <TabsList>
+                  <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+                  <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+                  <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </CardContent>
+          </Card>
 
           {/* Solid Variant */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-muted-foreground">Solid</p>
-              <Button size="sm" variant="ghost" onClick={() => {
-                setCurrentCodeModal({
-                  title: "Solid Variant",
-                  code: `<Tabs defaultValue="tab1" variant="solid">
+          <Card className="shadow-md">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Solid</CardTitle>
+                <Button size="sm" variant="ghost" onClick={() => {
+                  setCurrentCodeModal({
+                    title: "Solid Variant",
+                    code: `<Tabs defaultValue="tab1" variant="solid">
   <TabsList>
     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -210,21 +231,24 @@ export const TabsShowcase = () => {
   <TabsContent value="tab2">Content 2</TabsContent>
   <TabsContent value="tab3">Content 3</TabsContent>
 </Tabs>`
-                });
-                setCodeModalOpen(true);
-              }}>
-                <Code className="h-3 w-3 mr-1" />
-                Code
-              </Button>
-            </div>
-            <Tabs defaultValue="tab1" variant="solid">
-              <TabsList>
-                <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                <TabsTrigger value="tab3">Tab 3</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+                  });
+                  setCodeModalOpen(true);
+                }}>
+                  <Code className="h-3 w-3 mr-1" />
+                  Code
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="tab1" variant="solid">
+                <TabsList>
+                  <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+                  <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+                  <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Vertical Separator */}
@@ -235,13 +259,14 @@ export const TabsShowcase = () => {
         {/* Column 2 */}
         <div className="space-y-6">
           {/* Line Variant */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-muted-foreground">Line</p>
-              <Button size="sm" variant="ghost" onClick={() => {
-                setCurrentCodeModal({
-                  title: "Line Variant",
-                  code: `<Tabs defaultValue="tab1" variant="line">
+          <Card className="shadow-md">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Line</CardTitle>
+                <Button size="sm" variant="ghost" onClick={() => {
+                  setCurrentCodeModal({
+                    title: "Line Variant",
+                    code: `<Tabs defaultValue="tab1" variant="line">
   <TabsList>
     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -251,30 +276,34 @@ export const TabsShowcase = () => {
   <TabsContent value="tab2">Content 2</TabsContent>
   <TabsContent value="tab3">Content 3</TabsContent>
 </Tabs>`
-                });
-                setCodeModalOpen(true);
-              }}>
-                <Code className="h-3 w-3 mr-1" />
-                Code
-              </Button>
-            </div>
-            <Tabs defaultValue="tab1" variant="line">
-              <TabsList>
-                <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                <TabsTrigger value="tab3">Tab 3</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+                  });
+                  setCodeModalOpen(true);
+                }}>
+                  <Code className="h-3 w-3 mr-1" />
+                  Code
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="tab1" variant="line">
+                <TabsList>
+                  <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+                  <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+                  <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </CardContent>
+          </Card>
 
           {/* Boxed Variant */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-muted-foreground">Boxed</p>
-              <Button size="sm" variant="ghost" onClick={() => {
-                setCurrentCodeModal({
-                  title: "Boxed Variant",
-                  code: `<Tabs defaultValue="tab1" variant="boxed">
+          <Card className="shadow-md">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Boxed</CardTitle>
+                <Button size="sm" variant="ghost" onClick={() => {
+                  setCurrentCodeModal({
+                    title: "Boxed Variant",
+                    code: `<Tabs defaultValue="tab1" variant="boxed">
   <TabsList>
     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -284,30 +313,34 @@ export const TabsShowcase = () => {
   <TabsContent value="tab2">Content 2</TabsContent>
   <TabsContent value="tab3">Content 3</TabsContent>
 </Tabs>`
-                });
-                setCodeModalOpen(true);
-              }}>
-                <Code className="h-3 w-3 mr-1" />
-                Code
-              </Button>
-            </div>
-            <Tabs defaultValue="tab1" variant="boxed">
-              <TabsList>
-                <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                <TabsTrigger value="tab3">Tab 3</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+                  });
+                  setCodeModalOpen(true);
+                }}>
+                  <Code className="h-3 w-3 mr-1" />
+                  Code
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="tab1" variant="boxed">
+                <TabsList>
+                  <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+                  <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+                  <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </CardContent>
+          </Card>
 
           {/* Segmented Variant */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-muted-foreground">Segmented</p>
-              <Button size="sm" variant="ghost" onClick={() => {
-                setCurrentCodeModal({
-                  title: "Segmented Variant",
-                  code: `<Tabs defaultValue="tab1" variant="segmented">
+          <Card className="shadow-md">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Segmented</CardTitle>
+                <Button size="sm" variant="ghost" onClick={() => {
+                  setCurrentCodeModal({
+                    title: "Segmented Variant",
+                    code: `<Tabs defaultValue="tab1" variant="segmented">
   <TabsList>
     <TabsTrigger value="tab1">Tab 1</TabsTrigger>
     <TabsTrigger value="tab2">Tab 2</TabsTrigger>
@@ -317,21 +350,24 @@ export const TabsShowcase = () => {
   <TabsContent value="tab2">Content 2</TabsContent>
   <TabsContent value="tab3">Content 3</TabsContent>
 </Tabs>`
-                });
-                setCodeModalOpen(true);
-              }}>
-                <Code className="h-3 w-3 mr-1" />
-                Code
-              </Button>
-            </div>
-            <Tabs defaultValue="tab1" variant="segmented">
-              <TabsList>
-                <TabsTrigger value="tab1">Tab 1</TabsTrigger>
-                <TabsTrigger value="tab2">Tab 2</TabsTrigger>
-                <TabsTrigger value="tab3">Tab 3</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+                  });
+                  setCodeModalOpen(true);
+                }}>
+                  <Code className="h-3 w-3 mr-1" />
+                  Code
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <Tabs defaultValue="tab1" variant="segmented">
+                <TabsList>
+                  <TabsTrigger value="tab1">Tab 1</TabsTrigger>
+                  <TabsTrigger value="tab2">Tab 2</TabsTrigger>
+                  <TabsTrigger value="tab3">Tab 3</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </CardContent>
+          </Card>
         </div>
       </div>
 

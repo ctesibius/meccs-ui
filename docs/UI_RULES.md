@@ -280,12 +280,12 @@ recalculateDerivedColors();
 
 #### Card from Background
 ```typescript
-// Light mode: Slightly darker than background
-cardL = max(backgroundL - 0.02, 0);
+// Light mode: Slightly lighter than background (same direction as dark mode)
+cardL = min(backgroundL + 0.04, 1);
 cardC = max(backgroundC - 0.01, 0);
 
 // Dark mode: Slightly lighter than background
-cardL = min(backgroundL + 0.02, 1);
+cardL = min(backgroundL + 0.05, 1);
 cardC = min(backgroundC + 0.01, 0.1);
 ```
 
