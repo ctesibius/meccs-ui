@@ -13,7 +13,6 @@ dist-ssr
 *.local
 
 # Environment and secrets
-.npmrc
 .env
 .env.local
 *.token

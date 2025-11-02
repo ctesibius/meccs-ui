@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, Accordion, AccordionContent, AccordionItem, AccordionTrigger, Separator, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea } from "@meccs-ui/core";
 import { Code } from "lucide-react";
-import { Settings, Shield } from "lucide-react";
+import { Settings, Shield, FileText, Package } from "lucide-react";
 import { toast } from "sonner";
 
 export const AccordionShowcase = () => {
@@ -368,6 +368,215 @@ import { Settings, Shield } from "lucide-react";
             </AccordionItem>
           </Accordion>
         </div>
+
+        {/* Tree Variant */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-semibold">Tree Variant</h2>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setCurrentCodeModal({
+                  title: "Tree Accordion - Automatic Indentation",
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+
+// Tree variant automatically handles indentation for infinite nesting levels
+// Just nest AccordionItem components - indentation and selected-state styling are built in!
+
+<Accordion type="single" collapsible variant="tree" indicatorPosition="right" showIcon defaultValue="sales">
+  <AccordionItem value="sales">
+    <AccordionTrigger value="sales" icon={FileText}>Sales</AccordionTrigger>
+    <AccordionContent value="sales">
+      {/* Level 1 - automatically indented */}
+      <Accordion type="single" collapsible variant="tree" defaultValue="quotes">
+        <AccordionItem value="quotes">
+          <AccordionTrigger value="quotes">Quotes</AccordionTrigger>
+          <AccordionContent value="quotes">
+            {/* Level 2 - automatically indented further */}
+            <Accordion type="single" collapsible variant="tree" defaultValue="draft-quotes">
+              <AccordionItem value="draft-quotes">
+                <AccordionTrigger value="draft-quotes">Draft Quotes</AccordionTrigger>
+                <AccordionContent value="draft-quotes">
+                  {/* Level 3 - automatically indented even further */}
+                  <Accordion type="single" collapsible variant="tree" defaultValue="new-drafts">
+                    <AccordionItem value="new-drafts">
+                      <AccordionTrigger value="new-drafts">New Drafts</AccordionTrigger>
+                      <AccordionContent value="new-drafts">
+                        <p>Content here - indentation handled automatically!</p>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="orders">
+          <AccordionTrigger value="orders">Orders</AccordionTrigger>
+          <AccordionContent value="orders">
+            <p>View and manage orders.</p>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+
+// Indentation formula: 36px base + (level - 1) × 24px
+// Works for infinite nesting levels!`
+                });
+                setCodeModalOpen(true);
+              }}
+            >
+              <Code className="h-4 w-4" />
+            </Button>
+          </div>
+          <Accordion type="single" collapsible variant="tree" indicatorPosition="right" showIcon defaultValue="tree-sales">
+            <AccordionItem value="tree-sales">
+              <AccordionTrigger value="tree-sales" icon={FileText}>Sales</AccordionTrigger>
+              <AccordionContent value="tree-sales">
+                <Accordion type="single" collapsible variant="tree" indicatorPosition="right" defaultValue="tree-quotes">
+                  <AccordionItem value="tree-quotes">
+                    <AccordionTrigger value="tree-quotes">Quotes</AccordionTrigger>
+                    <AccordionContent value="tree-quotes">
+                      <Accordion type="single" collapsible variant="tree" indicatorPosition="right" defaultValue="tree-quotes-draft">
+                        <AccordionItem value="tree-quotes-draft">
+                          <AccordionTrigger value="tree-quotes-draft">Draft Quotes</AccordionTrigger>
+                          <AccordionContent value="tree-quotes-draft">
+                            <Accordion type="single" collapsible variant="tree" indicatorPosition="right" defaultValue="tree-quotes-draft-new">
+                              <AccordionItem value="tree-quotes-draft-new">
+                                <AccordionTrigger value="tree-quotes-draft-new">New Drafts</AccordionTrigger>
+                                <AccordionContent value="tree-quotes-draft-new">
+                                  <p className="text-sm">Recently created draft quotes.</p>
+                                </AccordionContent>
+                              </AccordionItem>
+                              <AccordionItem value="tree-quotes-draft-in-progress">
+                                <AccordionTrigger value="tree-quotes-draft-in-progress">In Progress</AccordionTrigger>
+                                <AccordionContent value="tree-quotes-draft-in-progress">
+                                  <p className="text-sm">Draft quotes currently being edited.</p>
+                                </AccordionContent>
+                              </AccordionItem>
+                            </Accordion>
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="tree-quotes-sent">
+                          <AccordionTrigger value="tree-quotes-sent">Sent Quotes</AccordionTrigger>
+                          <AccordionContent value="tree-quotes-sent">
+                            <Accordion type="single" collapsible variant="tree" indicatorPosition="right">
+                              <AccordionItem value="tree-quotes-sent-pending">
+                                <AccordionTrigger value="tree-quotes-sent-pending">Pending Response</AccordionTrigger>
+                                <AccordionContent value="tree-quotes-sent-pending">
+                                  <p className="text-sm">Quotes awaiting customer response.</p>
+                                </AccordionContent>
+                              </AccordionItem>
+                              <AccordionItem value="tree-quotes-sent-followup">
+                                <AccordionTrigger value="tree-quotes-sent-followup">Follow-up Required</AccordionTrigger>
+                                <AccordionContent value="tree-quotes-sent-followup">
+                                  <p className="text-sm">Quotes that need follow-up action.</p>
+                                </AccordionContent>
+                              </AccordionItem>
+                            </Accordion>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="tree-orders">
+                    <AccordionTrigger value="tree-orders">Orders</AccordionTrigger>
+                    <AccordionContent value="tree-orders">
+                      <Accordion type="single" collapsible variant="tree" indicatorPosition="right">
+                        <AccordionItem value="tree-orders-active">
+                          <AccordionTrigger value="tree-orders-active">Active Orders</AccordionTrigger>
+                          <AccordionContent value="tree-orders-active">
+                            <p className="text-sm">Orders currently in processing.</p>
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="tree-orders-completed">
+                          <AccordionTrigger value="tree-orders-completed">Completed Orders</AccordionTrigger>
+                          <AccordionContent value="tree-orders-completed">
+                            <p className="text-sm">Successfully fulfilled orders.</p>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="tree-products">
+              <AccordionTrigger value="tree-products" icon={Package}>Products</AccordionTrigger>
+              <AccordionContent value="tree-products">
+                <Accordion type="single" collapsible variant="tree" indicatorPosition="right">
+                  <AccordionItem value="tree-items">
+                    <AccordionTrigger value="tree-items">Items</AccordionTrigger>
+                    <AccordionContent value="tree-items">
+                      <Accordion type="single" collapsible variant="tree" indicatorPosition="right">
+                        <AccordionItem value="tree-items-active">
+                          <AccordionTrigger value="tree-items-active">Active Items</AccordionTrigger>
+                          <AccordionContent value="tree-items-active">
+                            <Accordion type="single" collapsible variant="tree" indicatorPosition="right">
+                              <AccordionItem value="tree-items-active-featured">
+                                <AccordionTrigger value="tree-items-active-featured">Featured Items</AccordionTrigger>
+                                <AccordionContent value="tree-items-active-featured">
+                                  <p className="text-sm">Prominently featured product items.</p>
+                                </AccordionContent>
+                              </AccordionItem>
+                              <AccordionItem value="tree-items-active-regular">
+                                <AccordionTrigger value="tree-items-active-regular">Regular Items</AccordionTrigger>
+                                <AccordionContent value="tree-items-active-regular">
+                                  <p className="text-sm">Standard active product items.</p>
+                                </AccordionContent>
+                              </AccordionItem>
+                            </Accordion>
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="tree-items-archived">
+                          <AccordionTrigger value="tree-items-archived">Archived Items</AccordionTrigger>
+                          <AccordionContent value="tree-items-archived">
+                            <Accordion type="single" collapsible variant="tree" indicatorPosition="right">
+                              <AccordionItem value="tree-items-archived-old">
+                                <AccordionTrigger value="tree-items-archived-old">Old Items</AccordionTrigger>
+                                <AccordionContent value="tree-items-archived-old">
+                                  <p className="text-sm">Items archived due to age.</p>
+                                </AccordionContent>
+                              </AccordionItem>
+                              <AccordionItem value="tree-items-archived-discontinued">
+                                <AccordionTrigger value="tree-items-archived-discontinued">Discontinued</AccordionTrigger>
+                                <AccordionContent value="tree-items-archived-discontinued">
+                                  <p className="text-sm">Items no longer in production.</p>
+                                </AccordionContent>
+                              </AccordionItem>
+                            </Accordion>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </AccordionContent>
+                  </AccordionItem>
+                  <AccordionItem value="tree-variants">
+                    <AccordionTrigger value="tree-variants">Variants</AccordionTrigger>
+                    <AccordionContent value="tree-variants">
+                      <Accordion type="single" collapsible variant="tree" indicatorPosition="right">
+                        <AccordionItem value="tree-variants-size">
+                          <AccordionTrigger value="tree-variants-size">Size Variants</AccordionTrigger>
+                          <AccordionContent value="tree-variants-size">
+                            <p className="text-sm">Product variants by size.</p>
+                          </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="tree-variants-color">
+                          <AccordionTrigger value="tree-variants-color">Color Variants</AccordionTrigger>
+                          <AccordionContent value="tree-variants-color">
+                            <p className="text-sm">Product variants by color.</p>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
         </div>
       </div>
 
@@ -406,4 +615,3 @@ import { Settings, Shield } from "lucide-react";
     </div>
   );
 };
-

@@ -103,7 +103,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
         ref={combinedRef}
         type="button"
         className={cn(
-          "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm text-foreground shadow-sm transition-[color,box-shadow] outline-none focus:border-ring focus:ring-2 focus:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-transparent px-3 py-2 text-sm text-foreground shadow-sm transition-[color,box-shadow] outline-none focus:border-ring focus:ring-2 focus:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}
         onClick={handleClick}
@@ -182,7 +182,7 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
         <div
           ref={contentRef}
           className={cn(
-            "z-50 max-h-96 min-w-[8rem] overflow-auto rounded-md border bg-popover text-popover-foreground shadow-lg",
+            "z-50 max-h-96 min-w-[8rem] overflow-auto rounded-md border border-border bg-popover text-popover-foreground shadow-lg",
             className
           )}
           style={{

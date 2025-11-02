@@ -7,6 +7,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Recharts ResponsiveContainer requires parent to have explicit dimensions */
+.recharts-wrapper,
+.recharts-responsive-container {
+  position: relative;
+}
+
+.recharts-wrapper svg {
+  display: block;
+}
+
 @layer base {
   :root {
     /* Typography */
@@ -41,10 +51,10 @@
     --letter-spacing-wide: 0.025em;
     --letter-spacing-wider: 0.05em;
 
-    /* Primary Colors - OKLCH - OpenAI Theme (Light Green) */
-    --primary: oklch(0.94 0.127 158.1);
+    /* Primary Colors - OKLCH - Blue Theme */
+    --primary: oklch(0.75 0.15 240);
     --primary-foreground: oklch(0.13 0 0);
-    --primary-hover: oklch(0.90 0.127 158.1);
+    --primary-hover: oklch(0.70 0.15 240);
 
     /* Accent Colors - OKLCH */
     --accent: oklch(0.94 0.127 158.1);
@@ -91,7 +101,7 @@
     /* Border Colors - OKLCH - Subtle, slightly darker than card background */
     --border: oklch(0.92 0 0);
     --input: oklch(0.92 0 0);
-    --ring: oklch(0.94 0.127 158.1);
+    --ring: oklch(0.75 0.15 240);
 
     /* Glass Effect - OKLCH */
     --glass: oklch(1.00 0.000 158.2 / 0.8);
@@ -100,12 +110,12 @@
     /* Sidebar Colors - OKLCH - OpenAI Theme (Light Panel) */
     --sidebar-background: oklch(1 0 0);
     --sidebar-foreground: oklch(0.13 0 0);
-    --sidebar-primary: oklch(0.94 0.127 158.1);
+    --sidebar-primary: oklch(0.75 0.15 240);
     --sidebar-primary-foreground: oklch(0.13 0 0);
     --sidebar-accent: oklch(0.96 0 0);
     --sidebar-accent-foreground: oklch(0.13 0 0);
     --sidebar-border: oklch(0.9 0 0);
-    --sidebar-ring: oklch(0.94 0.127 158.1);
+    --sidebar-ring: oklch(0.75 0.15 240);
 
     /* Radius */
     --radius: 0.5rem;
@@ -131,10 +141,10 @@
   }
 
   .dark {
-    /* Primary Colors - OKLCH - OpenAI Theme (Green) */
-    --primary: oklch(0.49 0.598 145.4);
+    /* Primary Colors - OKLCH - Blue Theme */
+    --primary: oklch(0.60 0.25 240);
     --primary-foreground: oklch(0.98 0 0);
-    --primary-hover: oklch(0.55 0.598 145.4);
+    --primary-hover: oklch(0.65 0.25 240);
 
     --accent: oklch(0.49 0.598 145.4);
     --accent-foreground: oklch(0.98 0 0);
@@ -167,7 +177,7 @@
     --popover-foreground: oklch(0.98 0 0);
 
     --muted: oklch(0.28 0 0);
-    --muted-foreground: oklch(0.64 0 0);
+    --muted-foreground: oklch(0.80 0 0);
 
     --border: oklch(0.30 0 0);
     --input: oklch(0.25 0 0);
@@ -179,12 +189,12 @@
     /* Sidebar Colors - OKLCH - OpenAI Theme (Dark Panel) */
     --sidebar-background: oklch(0.08 0 0);
     --sidebar-foreground: oklch(0.98 0 0);
-    --sidebar-primary: oklch(0.49 0.598 145.4);
+    --sidebar-primary: oklch(0.60 0.25 240);
     --sidebar-primary-foreground: oklch(0.98 0 0);
-    --sidebar-accent: oklch(0.15 0 0);
+    --sidebar-accent: oklch(0.20 0 0);
     --sidebar-accent-foreground: oklch(0.98 0 0);
     --sidebar-border: oklch(0.15 0 0);
-    --sidebar-ring: oklch(0.49 0.598 145.4);
+    --sidebar-ring: oklch(0.60 0.25 240);
   }
 
   * {
@@ -325,6 +335,27 @@
     .has-not-focus-visible:not(:has(:focus-visible)) {
       /* Styles for elements without focus-visible children */
     }
+
+    /* Ensure input border glow works when typing (:focus) and keyboard navigation (:focus-visible) */
+    [data-slot="input-control"]:has(input:focus),
+    [data-slot="input-control"]:has(input:focus-visible) {
+      box-shadow:
+        0 0 0 3px color-mix(in oklch, var(--primary) 40%, transparent),
+        0 0 12px color-mix(in oklch, var(--primary) 30%, transparent),
+        0 4px 12px color-mix(in oklch, var(--primary) 20%, transparent),
+        0 2px 6px rgba(0, 0, 0, 0.12);
+      border-color: color-mix(in oklch, var(--primary) 80%, transparent);
+    }
+
+    [data-slot="input-control"]:has(input[aria-invalid="true"]:focus),
+    [data-slot="input-control"]:has(input[aria-invalid="true"]:focus-visible) {
+      box-shadow:
+        0 0 0 3px color-mix(in oklch, var(--destructive) 40%, transparent),
+        0 0 12px color-mix(in oklch, var(--destructive) 30%, transparent),
+        0 4px 12px color-mix(in oklch, var(--destructive) 20%, transparent),
+        0 2px 6px rgba(0, 0, 0, 0.12);
+      border-color: color-mix(in oklch, var(--destructive) 80%, transparent);
+    }
   }
 
   .color-mix-primary {
@@ -458,5 +489,370 @@
   .dark .before-shadow::before {
     box-shadow: 0 -1px 2px color-mix(in oklch, var(--foreground) 8%, transparent);
   }
+
+  /* Separator Decorative Variants */
+  /* Base transparent gradient line for decorative variants */
+  .separator-transparent::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 5%;
+    right: 5%;
+    width: 90%;
+    height: 1px;
+    background-image: linear-gradient(to right, transparent, var(--border), transparent);
+  }
+
+  /* Arrow/Diamond Down - decorative arrow shape in center */
+  .separator-arrow-down::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -7px;
+    left: calc(50% - 7px);
+    width: 14px;
+    height: 14px;
+    transform: rotate(45deg);
+    background-color: var(--background);
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  /* Tab Down - rounded tab shape in center */
+  .separator-tab-down::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: calc(50% - 10px);
+    width: 20px;
+    height: 14px;
+    background-color: var(--background);
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  /* Stopper - rectangular stopper in center */
+  .separator-stopper::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -6px;
+    left: calc(50% - 7px);
+    width: 14px;
+    height: 12px;
+    background-color: var(--background);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  /* Dot - circular dot in center with shadow */
+  .separator-dot::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -9px;
+    left: calc(50% - 9px);
+    width: 18px;
+    height: 18px;
+    background-color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--background), 0 0 0 4px var(--background);
+  }
+
+  /* Text Decoration - text/character decoration in center */
+  .separator-text-decoration {
+    border-top: 1px solid var(--border);
+    background-color: transparent;
+  }
+
+  .separator-text-decoration::before {
+    content: var(--separator-text-content, "j");
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -65%);
+    background-color: var(--background);
+    color: var(--foreground);
+    display: inline-block;
+    font-size: 1rem;
+    line-height: 1rem;
+    padding: 0 0.5rem;
+    text-rendering: geometricPrecision;
+  }
+
+  /* Shiny Corner - lighting effect on 2 edges (left/right for horizontal, top/bottom for vertical) */
+  .separator-shiny-corner {
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--foreground) 60%, transparent) 0%,
+      transparent 8%,
+      var(--border) 20%,
+      var(--border) 80%,
+      transparent 92%,
+      color-mix(in oklch, var(--foreground) 60%, transparent) 100%
+    );
+    position: relative;
+  }
+
+  .separator-shiny-corner::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--foreground) 80%, transparent) 0%,
+      transparent 5%,
+      transparent 95%,
+      color-mix(in oklch, var(--foreground) 80%, transparent) 100%
+    );
+    filter: blur(1px);
+    opacity: 0.7;
+    z-index: -1;
+  }
+
+  /* Vertical orientation support for shiny corner */
+  [aria-orientation="vertical"].separator-shiny-corner {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--foreground) 60%, transparent) 0%,
+      transparent 8%,
+      var(--border) 20%,
+      var(--border) 80%,
+      transparent 92%,
+      color-mix(in oklch, var(--foreground) 60%, transparent) 100%
+    );
+  }
+
+  [aria-orientation="vertical"].separator-shiny-corner::before {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--foreground) 80%, transparent) 0%,
+      transparent 5%,
+      transparent 95%,
+      color-mix(in oklch, var(--foreground) 80%, transparent) 100%
+    );
+  }
+
+  /* Shiny Edge - softer gradient highlight on edges */
+  .separator-shiny-edge {
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--foreground) 40%, transparent) 0%,
+      transparent 10%,
+      var(--border) 30%,
+      var(--border) 70%,
+      transparent 90%,
+      color-mix(in oklch, var(--foreground) 40%, transparent) 100%
+    );
+    position: relative;
+  }
+
+  .separator-shiny-edge::before {
+    content: "";
+    position: absolute;
+    inset: -0.5px;
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklch, var(--primary) 50%, transparent) 0%,
+      transparent 8%,
+      transparent 92%,
+      color-mix(in oklch, var(--primary) 50%, transparent) 100%
+    );
+    filter: blur(0.5px);
+    opacity: 0.5;
+    z-index: -1;
+  }
+
+  /* Vertical orientation support for shiny edge */
+  [aria-orientation="vertical"].separator-shiny-edge {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--foreground) 40%, transparent) 0%,
+      transparent 10%,
+      var(--border) 30%,
+      var(--border) 70%,
+      transparent 90%,
+      color-mix(in oklch, var(--foreground) 40%, transparent) 100%
+    );
+  }
+
+  [aria-orientation="vertical"].separator-shiny-edge::before {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--primary) 50%, transparent) 0%,
+      transparent 8%,
+      transparent 92%,
+      color-mix(in oklch, var(--primary) 50%, transparent) 100%
+    );
+  }
+
+  /* Tooltip Variants - Adapted from TooltipStylesInspiration */
+  /* Base tooltip variant styles - animations work with data-state="open" */
+  [data-tooltip-variant] {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    position: relative;
+  }
+
+  [data-tooltip-variant][data-state="open"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Note: SVG pointers are now rendered directly in React component for better theme color control */
+
+  /* Classic Variants */
+  [data-tooltip-variant="classic-1"] {
+    transform: translate3d(0, -10px, 0);
+  }
+
+  [data-tooltip-variant="classic-1"][data-state="open"] {
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Classic arrows are rendered as SVG in React component */
+
+  [data-tooltip-variant="classic-2"] {
+    transform-origin: 50% calc(100% + 10px);
+    transform: perspective(1000px) rotate3d(1, 0, 0, 45deg);
+  }
+
+  [data-tooltip-variant="classic-2"][data-state="open"] {
+    transform: perspective(1000px) rotate3d(1, 0, 0, 0deg);
+  }
+
+  [data-tooltip-variant="classic-3"] {
+    transform: translate3d(0, 10px, 0) rotate3d(1, 1, 0, 25deg);
+  }
+
+  [data-tooltip-variant="classic-3"][data-state="open"] {
+    transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
+  }
+
+  [data-tooltip-variant="classic-4"] {
+    transform-origin: 50% 100%;
+    transform: scale3d(0.7, 0.3, 1);
+  }
+
+  [data-tooltip-variant="classic-4"][data-state="open"] {
+    transform: scale3d(1, 1, 1);
+  }
+
+  [data-tooltip-variant="classic-5"] {
+    transform-origin: 50% calc(100% + 6em);
+    transform: rotate3d(0, 0, 1, 15deg);
+    transition-timing-function: ease, cubic-bezier(0.17, 0.67, 0.4, 1.39);
+  }
+
+  [data-tooltip-variant="classic-5"][data-state="open"] {
+    transform: rotate3d(0, 0, 0, 0);
+  }
+
+  /* Round Variants */
+  [data-tooltip-variant="round"] {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    padding-top: 25px;
+    text-align: center;
+    transform: translate3d(0, 10px, 0) rotate3d(1, 1, 1, 45deg);
+    transform-origin: 50% 100%;
+  }
+
+  [data-tooltip-variant="round"][data-state="open"] {
+    transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
+  }
+
+  [data-tooltip-variant="round-2"] {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    padding-top: 25px;
+    text-align: center;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  [data-tooltip-variant="round-2"][data-state="open"] {
+    transform: translate3d(0, 0, 0);
+  }
+
+  [data-tooltip-variant="round-3"] {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    padding-top: 25px;
+    text-align: center;
+    transform: translate3d(0, 10px, 0) rotate3d(0, 1, 0, 90deg);
+    transform-origin: 50% 100%;
+  }
+
+  [data-tooltip-variant="round-3"][data-state="open"] {
+    transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
+  }
+
+  [data-tooltip-variant="round-4"] {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    padding-top: 25px;
+    text-align: center;
+    transform: translate3d(0, -20px, 0);
+  }
+
+  [data-tooltip-variant="round-4"][data-state="open"] {
+    transform: translate3d(0, 0, 0);
+  }
+
+  [data-tooltip-variant="round-5"] {
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    padding-top: 25px;
+    text-align: center;
+    transform: scale3d(0, 0, 1);
+    transform-origin: 50% 100%;
+  }
+
+  [data-tooltip-variant="round-5"][data-state="open"] {
+    transform: scale3d(1, 1, 1);
+  }
+
+  /* Round arrows are rendered as SVG in React component (tooltip1.svg) */
+
+  /* Curved Variant - Speech bubble with pointer extending from trigger (tooltip2.svg) */
+  /* Note: Curved variant typically appears on the side (west/east), not top */
+  [data-tooltip-variant="curved"] {
+    border-radius: 20px;
+    transform: translate3d(0, 50%, 0) rotate3d(1, 1, 1, 30deg);
+    transform-origin: -2em 50%;
+    position: relative;
+    width: 200px;
+    padding: 20px;
+  }
+
+  [data-tooltip-variant="curved"][data-state="open"] {
+    transform: translate3d(0, 50%, 0) rotate3d(0, 0, 0, 0);
+  }
+
+  /* Curved pointer is rendered as SVG in React component (tooltip2.svg) */
+
+  [data-tooltip-variant="curved"] .tooltip-text {
+    opacity: 0;
+    transform: translate3d(0, 1.5em, 0);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  [data-tooltip-variant="curved"][data-state="open"] .tooltip-text {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+
 }
 

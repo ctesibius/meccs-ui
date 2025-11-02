@@ -79,12 +79,10 @@ const TooltipTrigger = React.forwardRef<HTMLElement, TooltipTriggerProps>(
     }, [ref, context.triggerRef]);
 
     const handleMouseEnter = () => {
-      if (context.open !== undefined && !context.open) return; // Let controlled open prop handle it
       context.onOpenChange(true);
     };
 
     const handleMouseLeave = () => {
-      if (context.open !== undefined && context.open) return; // Let controlled open prop handle it
       context.onOpenChange(false);
     };
 
@@ -138,15 +136,30 @@ const TooltipTrigger = React.forwardRef<HTMLElement, TooltipTriggerProps>(
 );
 TooltipTrigger.displayName = "TooltipTrigger";
 
+type TooltipVariant =
+  | "default"
+  | "classic-1"
+  | "classic-2"
+  | "classic-3"
+  | "classic-4"
+  | "classic-5"
+  | "round"
+  | "round-2"
+  | "round-3"
+  | "round-4"
+  | "round-5"
+  | "curved";
+
 interface TooltipContentProps extends React.HTMLAttributes<HTMLDivElement> {
   side?: "top" | "right" | "bottom" | "left";
   align?: "start" | "center" | "end";
   sideOffset?: number;
   alignOffset?: number;
+  variant?: TooltipVariant;
 }
 
 const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
-  ({ className, side = "top", align = "center", sideOffset = 4, alignOffset = 0, ...props }, ref) => {
+  ({ className, side = "top", align = "center", sideOffset = 4, alignOffset = 0, variant = "default", ...props }, ref) => {
     const context = useContext(TooltipContext);
     if (!context) {
       throw new Error("TooltipContent must be used within a Tooltip");
@@ -167,9 +180,14 @@ const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
       [ref]
     );
 
+    // Adjust sideOffset for variants that need more spacing for their pointers
+    const adjustedSideOffset = variant?.startsWith("round")
+      ? Math.max(sideOffset, 10) // Round variants need space for pointer
+      : sideOffset;
+
     const position = usePosition(context.triggerRef, contentRef, {
       placement: `${side}${align !== "center" ? `-${align}` : ""}` as any,
-      offset: sideOffset,
+      offset: adjustedSideOffset,
       enabled: context.open,
     });
 
@@ -182,30 +200,117 @@ const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
       }
     }, [context.forceUpdate, context.open]);
 
-    useClickOutside({
-      ref: contentRef,
-      handler: () => context.onOpenChange(false),
-      enabled: context.open,
-    });
+    // Handle mouse enter/leave on tooltip content to keep it open when hovering over it
+    const handleContentMouseEnter = () => {
+      // Keep tooltip open when hovering over content
+    };
+
+    const handleContentMouseLeave = () => {
+      context.onOpenChange(false);
+    };
+
+    // Note: useClickOutside is disabled for hover-based tooltips
+    // Only use it if you want click-to-dismiss behavior
 
     if (!context.open) return null;
+
+    // Base classes - only apply default animation if variant is default
+    const getBaseClasses = () => {
+      if (variant === "default") {
+        return "z-50 overflow-hidden rounded-md border border-border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95";
+      }
+      return "z-50 overflow-visible border border-border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md";
+    };
+
+    const baseClasses = getBaseClasses();
+
+    // Render pointer based on variant
+    const renderPointer = () => {
+      const isOpen = context.open;
+
+      // Helper to get pointer classes for rotated square approach
+      const getPointerClasses = () => {
+        const pointerClasses = {
+          top: "bottom-0 left-1/2 -translate-x-1/2 w-2.5 translate-y-full",
+          bottom: "top-0 left-1/2 -translate-x-1/2 w-2.5 -translate-y-full",
+          left: "right-0 top-1/2 -translate-y-1/2 h-2.5 -mr-px translate-x-full",
+          right: "left-0 top-1/2 -translate-y-1/2 h-2.5 -ml-px -translate-x-full",
+        };
+
+        const rotateClasses = {
+          top: "origin-top-left -rotate-45",
+          bottom: "origin-bottom-left rotate-45",
+          left: "origin-top-left rotate-45",
+          right: "origin-top-right -rotate-45",
+        };
+
+        return {
+          container: pointerClasses[side],
+          rotate: rotateClasses[side],
+        };
+      };
+
+      const getAnimationTransform = () => {
+        if (!isOpen) {
+          return side === "top"
+            ? "translateY(-5px)"
+            : side === "bottom"
+            ? "translateY(5px)"
+            : side === "left"
+            ? "translateX(-5px)"
+            : "translateX(5px)";
+        }
+        return undefined;
+      };
+
+      // Classic, Round, and Curved variants - all use rotated square pointer
+      if (
+        variant?.startsWith("classic-") ||
+        variant?.startsWith("round") ||
+        variant === "curved"
+      ) {
+        const pointer = getPointerClasses();
+
+        return (
+          <div
+            className={`absolute pointer-events-none transition-all duration-300 overflow-hidden inline-flex justify-center items-center ${pointer.container}`}
+            style={{
+              opacity: isOpen ? 1 : 0,
+              transform: getAnimationTransform(),
+            }}
+          >
+            <div
+              className={`w-1.5 h-1.5 transform bg-popover border border-border ${pointer.rotate}`}
+            />
+          </div>
+        );
+      }
+
+
+      return null;
+    };
 
     return (
       <Portal>
         <div
           ref={mergedContentRef}
-          className={cn(
-            "z-50 overflow-hidden rounded-md border border-border bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95",
-            className
-          )}
+          className={cn(baseClasses, className)}
+          data-tooltip-variant={variant !== "default" ? variant : undefined}
+          data-state={context.open ? "open" : "closed"}
+          data-side={side}
           style={{
             position: 'fixed',
             top: position.top,
             left: position.left,
             transformOrigin: position.transformOrigin,
           }}
+          onMouseEnter={handleContentMouseEnter}
+          onMouseLeave={handleContentMouseLeave}
           {...props}
-        />
+        >
+          {props.children}
+          {renderPointer()}
+        </div>
       </Portal>
     );
   }
@@ -217,4 +322,5 @@ const TooltipProvider = ({ children, delayDuration }: { children: React.ReactNod
   return <>{children}</>;
 };
 
+export type { TooltipVariant };
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };

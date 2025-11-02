@@ -18,20 +18,22 @@ This guide covers publishing the MECCS UI library to GitHub Packages and managin
 **Update `packages/ui/package.json`:**
 ```json
 {
-  "name": "@your-org/meccs-ui",
+  "name": "@ctesibius/meccs-ui",
   "version": "1.0.0",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/meccs-ui.git",
+    "url": "https://github.com/ctesibius/meccs-ui.git",
     "directory": "packages/ui"
   }
 }
 ```
 
-**Replace `your-org` with your GitHub username or organization name.**
+**Current configuration:**
+- Package: `@ctesibius/meccs-ui`
+- Repository: `https://github.com/ctesibius/meccs-ui.git`
 
 ## 🔐 Authentication Setup
 
@@ -50,13 +52,13 @@ This guide covers publishing the MECCS UI library to GitHub Packages and managin
 **Create `.npmrc` file in project root:**
 ```bash
 # .npmrc
-@your-org:registry=https://npm.pkg.github.com
+@ctesibius:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=YOUR_TOKEN_HERE
 ```
 
 **Or configure globally:**
 ```bash
-npm config set @your-org:registry https://npm.pkg.github.com
+npm config set @ctesibius:registry https://npm.pkg.github.com
 npm config set //npm.pkg.github.com/:_authToken YOUR_TOKEN_HERE
 ```
 
@@ -104,51 +106,77 @@ npm publish --workspace=packages/ui
 
 ```bash
 # Check published package
-npm view @your-org/meccs-ui
+npm view @ctesibius/meccs-ui
 
 # Should show package details and version
 ```
 
 ## 👥 Customer Access Management
 
+### 🔒 How Access Control Works
+
+**Important:** GitHub does NOT notify you when someone tries to install your private package. They simply get a `401 Unauthorized` error.
+
+**You must proactively approve customers:**
+
 ### 1. Grant Access to Customers
 
-**Method 1: Repository Access**
-1. Go to your GitHub repository
-2. Settings → Manage access → Invite a collaborator
-3. Add customer's GitHub username
-4. Grant "Read" access
+**Method 1: Package-Only Access (Recommended)**
+🔒 **Recommended for protecting your source code**
 
-**Method 2: Organization Packages**
-1. Go to your GitHub organization
-2. Settings → Packages → Package name
-3. Manage access → Add people/teams
-4. Grant "Read" access
+⚠️ **Important:** If you get "Can't grant permissions to unknown collaborator", you must first add them as a repository collaborator (see Method 2, then return here).
+
+1. Customer contacts you requesting access
+2. Go to: `https://github.com/ctesibius/meccs-ui/packages`
+3. Click on `@ctesibius/meccs-ui` package
+4. Click "Package settings" (gear icon)
+5. Click "Manage access"
+6. Uncheck "Inherit access from source repository" (to prevent repository access)
+7. Click "Invite teams or people" (green button)
+8. Add customer's GitHub username or email
+9. Grant "Read" access
+10. Customer receives email notification
+11. Customer can now install the package
+
+**If step 8 fails** (unknown collaborator error), first complete Method 2 to add them to the repository, then return to package settings where they will now appear.
+
+**Method 2: Repository Access (Gives access to source code)**
+⚠️ **Only use if customers need source code access**
+
+1. Customer contacts you requesting access
+2. Go to: `https://github.com/ctesibius/meccs-ui/settings/access`
+3. Click "Invite a collaborator"
+4. Add customer's GitHub username
+5. Grant "Read" access
+6. Customer receives email invitation
+7. Customer accepts invitation
+8. This automatically grants package access too
 
 ### 2. Customer Authentication
 
 **Customers need to create `.npmrc` file:**
 ```bash
 # Customer's .npmrc file
-@your-org:registry=https://npm.pkg.github.com
+@ctesibius:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=CUSTOMER_TOKEN_HERE
 ```
 
 **Customer token requirements:**
 - `read:packages` - Download packages
-- `repo` - Access private repository (if needed)
+
+**Note:** Customers only need the `read:packages` scope - the `repo` scope is NOT required for package-only access.
 
 ### 3. Customer Installation
 
 **Customers install with:**
 ```bash
-npm install @your-org/meccs-ui
+npm install @ctesibius/meccs-ui
 ```
 
 **Usage in customer's app:**
 ```typescript
-import { Button, Card } from '@your-org/meccs-ui';
-import '@your-org/meccs-ui/styles';
+import { Button, Card } from '@ctesibius/meccs-ui';
+import '@ctesibius/meccs-ui/styles';
 ```
 
 ## 🔄 Update Workflow
@@ -175,7 +203,7 @@ npm publish --workspace=packages/ui
 
 ### How to Update
 ```bash
-npm install @your-org/meccs-ui@1.0.1
+npm install @ctesibius/meccs-ui@1.0.1
 ```
 
 ### Breaking Changes
@@ -246,22 +274,51 @@ npm install @your-org/meccs-ui@1.0.1
 
 ### Common Publishing Issues
 
-**1. Authentication Error**
+**1. "Can't grant permissions to unknown collaborator" Error**
+
+When trying to grant package access, you may see: `Can't grant permissions to unknown collaborator`
+
+**Solutions:**
+
+**Option A: Add as Repository Collaborator First (Recommended)**
+```bash
+# This adds them to the repository, which then enables package access
+1. Go to: https://github.com/ctesibius/meccs-ui/settings/access
+2. Click "Invite a collaborator"
+3. Add their GitHub username (must be exact)
+4. Grant "Read" access
+5. They accept invitation
+6. Now go to package settings and they should appear
+```
+
+**Option B: Verify Username**
+- Double-check the exact GitHub username (case-sensitive)
+- Ask customer to send you their profile URL: `https://github.com/USERNAME`
+- Try searching for them in the invite field to ensure they exist
+
+**Option C: Add via Email**
+- If username doesn't work, try their GitHub account email
+- GitHub will send invitation to that email
+- They accept to create the link
+
+**Note:** First-time GitHub users may need to create an account before being added.
+
+**2. Authentication Error**
 ```bash
 # Error: 401 Unauthorized
 # Solution: Check token permissions and .npmrc
-npm config get @your-org:registry
+npm config get @ctesibius:registry
 npm config get //npm.pkg.github.com/:_authToken
 ```
 
-**2. Package Already Exists**
+**3. Package Already Exists**
 ```bash
 # Error: Package already exists
 # Solution: Update version number
 npm version patch  # or minor/major
 ```
 
-**3. Build Errors**
+**4. Build Errors**
 ```bash
 # Error: Build failed
 # Solution: Check TypeScript and dependencies
@@ -269,7 +326,7 @@ npm run type-check
 npm run build:ui
 ```
 
-**4. Customer Installation Issues**
+**5. Customer Installation Issues**
 ```bash
 # Customer error: Package not found
 # Solution: Verify access permissions
@@ -283,13 +340,13 @@ npm run build:ui
 npm config get registry
 
 # Check scoped registry
-npm config get @your-org:registry
+npm config get @ctesibius:registry
 
 # Verify authentication
 npm whoami --registry=https://npm.pkg.github.com
 
 # Check package info
-npm view @your-org/meccs-ui
+npm view @ctesibius/meccs-ui
 ```
 
 ## 📋 Publishing Checklist

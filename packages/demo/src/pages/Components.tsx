@@ -12,6 +12,11 @@ import { BreadcrumbShowcase } from "../components/showcase/BreadcrumbShowcase";
 import { DropdownShowcase } from "../components/showcase/DropdownShowcase";
 import { SelectShowcase } from "../components/showcase/SelectShowcase";
 import { SliderShowcase } from "../components/showcase/SliderShowcase";
+import { CardShowcase } from "../components/showcase/CardShowcase";
+import { SeparatorShowcase } from "../components/showcase/SeparatorShowcase";
+import { AvatarShowcase } from "../components/showcase/AvatarShowcase";
+import { TooltipShowcase } from "../components/showcase/TooltipShowcase";
+import { TableShowcase } from "../components/showcase/TableShowcase";
 import { Button } from "@meccs-ui/core";
 import { Settings, Package, ChevronRight, Home, HomeIcon } from "lucide-react";
 import { useDesignSystem } from "@meccs-ui/core";
@@ -551,120 +556,10 @@ ${flowingIntensity > 0 ? `
         return <SelectShowcase />;
 
       case "card":
-        return (
-          <div className="space-y-6">
-            {/* Configuration Controls */}
-            <div className="bg-muted/50 p-4 rounded-lg">
-              <h3 className="text-lg font-semibold mb-4">Component Configuration</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="primary-hue">Primary Hue</Label>
-                  <Slider
-                    id="primary-hue"
-                    min={0}
-                    max={360}
-                    step={1}
-                    value={[localConfig.primaryH]}
-                    onValueChange={([value]) => setLocalConfig(prev => ({ ...prev, primaryH: value }))}
-                    className="w-full"
-                  />
-                    <div className="text-xs text-muted-foreground">{localConfig.primaryH}°</div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="primary-sat">Saturation</Label>
-                  <Slider
-                    id="primary-sat"
-                      min={0}
-                      max={0.3}
-                      step={0.01}
-                    value={[localConfig.primaryC]}
-                    onValueChange={([value]) => setLocalConfig(prev => ({ ...prev, primaryC: value }))}
-                    className="w-full"
-                  />
-                    <div className="text-xs text-muted-foreground">{localConfig.primaryC?.toFixed(2) || '0.00'}</div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="primary-light">Lightness</Label>
-                  <Slider
-                    id="primary-light"
-                      min={0}
-                      max={0.3}
-                      step={0.01}
-                    value={[localConfig.primaryL]}
-                    onValueChange={([value]) => setLocalConfig(prev => ({ ...prev, primaryL: value }))}
-                    className="w-full"
-                  />
-                    <div className="text-xs text-muted-foreground">{localConfig.primaryL?.toFixed(2) || '0.00'}</div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="radius">Border Radius</Label>
-                  <Slider
-                    id="radius"
-                    min={0}
-                    max={2}
-                    step={0.1}
-                    value={[localConfig.radius]}
-                    onValueChange={([value]) => setLocalConfig(prev => ({ ...prev, radius: value }))}
-                    className="w-full"
-                  />
-                  <div className="text-xs text-muted-foreground">{localConfig.radius}rem</div>
-                </div>
-              </div>
-              <div className="flex gap-2 mt-4">
-                <Button size="sm" onClick={resetToSystemConfig} variant="outline">
-                  Reset to System
-                </Button>
-                <div className="text-xs text-muted-foreground flex items-center">
-                  <Info className="h-3 w-3 mr-1" />
-                  Local preview only - doesn't affect system settings
-                </div>
-              </div>
-            </div>
+        return <CardShowcase />;
 
-            {/* Component Examples and CSS Code */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Left: Component Examples */}
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-lg font-semibold mb-2">Card Variants</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <Card className="p-6">
-                      <h3 className="font-semibold mb-2">Default Card</h3>
-                      <p className="text-sm text-muted-foreground">This is a default card with standard styling.</p>
-                    </Card>
-                    <Card className="p-6 border-dashed">
-                      <h3 className="font-semibold mb-2">Dashed Border</h3>
-                      <p className="text-sm text-muted-foreground">This card has a dashed border style.</p>
-                    </Card>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: CSS Code */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-semibold">Generated CSS</h3>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      navigator.clipboard.writeText(generateCardCSS());
-                      toast.success("CSS copied to clipboard!");
-                    }}
-                  >
-                    <Copy className="h-4 w-4 mr-2" />
-                    Copy CSS
-                  </Button>
-                </div>
-                <div className="bg-muted/30 rounded-lg p-4">
-                  <pre className="text-xs text-muted-foreground overflow-x-auto whitespace-pre-wrap font-mono">
-                    {generateCardCSS()}
-                  </pre>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
+      case "separator":
+        return <SeparatorShowcase />;
 
       case "badge":
         return (
@@ -777,30 +672,7 @@ ${flowingIntensity > 0 ? `
         return <TabsShowcase />;
 
       case "avatar":
-        return (
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-2">Avatar Variants</h3>
-              <div className="flex items-center gap-4">
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src="/placeholder.svg" />
-                  <AvatarFallback>JD</AvatarFallback>
-                </Avatar>
-                <Avatar className="h-10 w-10">
-                  <AvatarImage src="/placeholder.svg" />
-                  <AvatarFallback>SM</AvatarFallback>
-                </Avatar>
-                <Avatar className="h-12 w-12">
-                  <AvatarImage src="/placeholder.svg" />
-                  <AvatarFallback>AL</AvatarFallback>
-                </Avatar>
-                <Avatar className="h-16 w-16">
-                  <AvatarFallback>XL</AvatarFallback>
-                </Avatar>
-              </div>
-            </div>
-          </div>
-        );
+        return <AvatarShowcase />;
 
       case "alert":
         return (
@@ -849,60 +721,10 @@ ${flowingIntensity > 0 ? `
         );
 
       case "tooltip":
-        return (
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-2">Tooltip</h3>
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button variant="outline">Hover me</Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>This is a tooltip</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            </div>
-          </div>
-        );
+        return <TooltipShowcase />;
 
       case "table":
-        return (
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold mb-2">Data Table</h3>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Role</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  <TableRow>
-                    <TableCell className="font-medium">John Doe</TableCell>
-                    <TableCell><Badge>Active</Badge></TableCell>
-                    <TableCell>Admin</TableCell>
-                    <TableCell className="text-right">
-                      <Button size="sm" variant="ghost">Edit</Button>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell className="font-medium">Jane Smith</TableCell>
-                    <TableCell><Badge variant="secondary">Pending</Badge></TableCell>
-                    <TableCell>User</TableCell>
-                    <TableCell className="text-right">
-                      <Button size="sm" variant="ghost">Edit</Button>
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
-              </Table>
-            </div>
-          </div>
-        );
+        return <TableShowcase />;
 
       case "accordion":
         return <AccordionShowcase />;
@@ -1128,8 +950,8 @@ ${flowingIntensity > 0 ? `
 
       <div className="flex h-[calc(100vh-3rem)]">
         {/* Sidebar */}
-        <div className="w-64 border-r border-border bg-sidebar">
-          <div className="p-3">
+        <div className="w-64 border-r border-border bg-sidebar flex flex-col">
+          <div className="p-3 flex-shrink-0">
             <h2 className="text-sm font-semibold mb-3 text-foreground">Components</h2>
             <div className="relative mb-3">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-500 dark:text-gray-400 pointer-events-none z-10" />
@@ -1142,9 +964,9 @@ ${flowingIntensity > 0 ? `
             </div>
           </div>
 
-          <ScrollArea className="h-[calc(100vh-7rem)] px-3">
-            <div className="space-y-1">
-              <Accordion type="single" collapsible className="w-full">
+          <ScrollArea className="flex-1 min-h-0 px-2">
+            <div className="space-y-0.5">
+              <Accordion type="single" collapsible variant="tree" indicatorPosition="right" showIcon className="w-full">
               {componentCategories.map((category) => {
                 // Filter components based on search query
                 const filteredComponents = category.components.filter((component) =>
@@ -1166,40 +988,50 @@ ${flowingIntensity > 0 ? `
                   <AccordionItem key={category.id} value={category.id} className="border-none">
                     <AccordionTrigger
                       value={category.id}
-                    onClick={() => {
-                      setSelectedCategory(category.id);
-                      setSelectedComponent(filteredComponents[0]?.id || "");
-                    }}
-                    className={`w-full flex items-center justify-between p-2 rounded-md text-left transition-colors ${
-                      selectedCategory === category.id
-                        ? "bg-primary text-primary-foreground"
-                        : "hover:bg-accent/50"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <category.icon className="h-3 w-3" />
-                      <span className="text-sm font-medium">{category.name}</span>
-                    </div>
+                      icon={category.icon}
+                      onClick={() => {
+                        setSelectedCategory(category.id);
+                        setSelectedComponent(filteredComponents[0]?.id || "");
+                      }}
+                      className={`text-left ${
+                        selectedCategory === category.id
+                          ? "bg-accent/20"
+                          : ""
+                      }`}
+                    >
+                      {category.name}
                     </AccordionTrigger>
 
                     <AccordionContent value={category.id}>
-                    <div className="ml-4 mt-1 space-y-0.5">
-                      {filteredComponents.map((component) => (
-                        <Button
-                          key={component.id}
-                          onClick={() => setSelectedComponent(component.id)}
-                          variant="ghost"
-                          active={selectedComponent === component.id}
-                          activeVariant="muted"
-                          className="w-full text-left p-1.5 rounded text-xs h-auto"
-                        >
-                          <div className="w-full">
-                          <div className="font-medium">{component.name}</div>
-                          <div className="text-xs opacity-60 leading-tight">{component.description}</div>
-                          </div>
-                        </Button>
-                      ))}
-                    </div>
+                      <Accordion
+                        type="single"
+                        variant="tree"
+                        indicatorPosition="right"
+                        className="w-full"
+                        value={selectedComponent}
+                        onValueChange={(value) => {
+                          if (typeof value === 'string' && value) {
+                            setSelectedCategory(category.id);
+                            setSelectedComponent(value);
+                          }
+                        }}
+                      >
+                        {filteredComponents.map((component) => (
+                          <AccordionItem key={component.id} value={component.id} className="border-none">
+                            <AccordionTrigger
+                              value={component.id}
+                              className="text-left text-xs py-1"
+                              subHeader={component.description}
+                              hideIndicator={true}
+                            >
+                              {component.name}
+                            </AccordionTrigger>
+                            <AccordionContent value={component.id} className="pb-0">
+                              {/* Empty content - components don't need nested levels */}
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
                     </AccordionContent>
                   </AccordionItem>
                 );
@@ -1210,36 +1042,38 @@ ${flowingIntensity > 0 ? `
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 overflow-auto">
+        <div className="flex-1 overflow-auto bg-sidebar">
           <div className="p-6">
-            <div className="mb-6">
-              <Breadcrumb className="mb-4">
-                <BreadcrumbList className="rounded-md border border-border bg-background px-3 py-2 shadow-sm">
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="#">
-                      <HomeIcon size={16} aria-hidden="true" />
-                      <span className="sr-only">Home</span>
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="#">Components</BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{selectedComponentData?.name}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-              <h1 className="text-3xl font-bold">{selectedComponentData?.name}</h1>
-              <p className="text-muted-foreground mt-2">{selectedComponentData?.description}</p>
-            </div>
+            <div className="bg-background rounded-lg p-6">
+              <div className="mb-6">
+                <Breadcrumb className="mb-4">
+                  <BreadcrumbList className="rounded-md border border-border bg-background px-3 py-2 shadow-sm">
+                    <BreadcrumbItem>
+                      <BreadcrumbLink href="#">
+                        <HomeIcon size={16} aria-hidden="true" />
+                        <span className="sr-only">Home</span>
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbLink href="#">Components</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      <BreadcrumbPage>{selectedComponentData?.name}</BreadcrumbPage>
+                    </BreadcrumbItem>
+                  </BreadcrumbList>
+                </Breadcrumb>
+                <h1 className="text-3xl font-bold">{selectedComponentData?.name}</h1>
+                <p className="text-muted-foreground mt-2">{selectedComponentData?.description}</p>
+              </div>
 
-            <div className="space-y-6">
-              {renderComponent(selectedComponent)}
+              <div className="space-y-6">
+                {renderComponent(selectedComponent)}
+              </div>
+            </div>
           </div>
         </div>
-      </div>
       </div>
 
       {/* Code Dialog from Library */}

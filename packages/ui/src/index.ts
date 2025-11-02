@@ -13,6 +13,14 @@ export * from './components/ui/calendar';
 export * from './components/ui/card';
 export * from './components/ui/carousel';
 export * from './components/ui/chart';
+export * from './components/ui/line-chart';
+export * from './components/ui/bar-chart';
+export * from './components/ui/area-chart';
+export * from './components/ui/donut-chart';
+export * from './components/ui/bar-list';
+
+// Export chart utilities
+export * from './lib/chartUtils';
 export * from './components/ui/checkbox';
 export * from './components/ui/collapsible';
 export * from './components/ui/color-picker';
@@ -70,10 +78,12 @@ export * from './hooks/use-mobile';
 export * from './hooks/use-portal';
 export * from './hooks/use-position';
 export * from './hooks/use-slider-with-input';
+export * from './hooks/use-theme';
 export * from './hooks/use-toast';
 
 // Export utilities
 export * from './lib/utils';
+export * from './lib/colorThemeUtils';
 
 // Export design token constants
 export * from './constants/design-tokens';

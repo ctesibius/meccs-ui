@@ -8,9 +8,11 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  ScrollArea
+  ScrollArea,
+  Card,
+  CardContent
 } from "@meccs-ui/core";
-import { Code, Copy, Search, Mail, Lock } from "lucide-react";
+import { Code, Copy, Search, Mail, Lock, User, Phone, Calendar, MapPin, DollarSign, Eye } from "lucide-react";
 import { toast } from "sonner";
 
 export const InputShowcase = () => {
@@ -42,11 +44,13 @@ export const InputShowcase = () => {
                 View Code
               </Button>
             </div>
-            <div className="flex flex-col gap-3 max-w-md">
-              <Input placeholder="Small input" className="h-8 text-sm" />
-              <Input placeholder="Default input" />
-              <Input placeholder="Large input" className="h-11 text-base" />
-            </div>
+            <Card>
+              <CardContent className="flex flex-col gap-3 pt-6">
+                <Input placeholder="Small input" className="h-8 text-sm" />
+                <Input placeholder="Default input" />
+                <Input placeholder="Large input" className="h-11 text-base" />
+              </CardContent>
+            </Card>
           </div>
 
           <Separator />
@@ -72,13 +76,15 @@ export const InputShowcase = () => {
                 View Code
               </Button>
             </div>
-            <div className="flex flex-col gap-3 max-w-md">
-              <Input type="email" placeholder="Email" />
-              <Input type="password" placeholder="Password" />
-              <Input type="number" placeholder="Number" />
-              <Input type="url" placeholder="URL" />
-              <Input type="tel" placeholder="Phone" />
-            </div>
+            <Card>
+              <CardContent className="flex flex-col gap-3 pt-6">
+                <Input type="email" placeholder="Email" />
+                <Input type="password" placeholder="Password" />
+                <Input type="number" placeholder="Number" />
+                <Input type="url" placeholder="URL" />
+                <Input type="tel" placeholder="Phone" />
+              </CardContent>
+            </Card>
           </div>
 
           <Separator />
@@ -103,12 +109,14 @@ export const InputShowcase = () => {
                 View Code
               </Button>
             </div>
-            <div className="flex flex-col gap-3 max-w-md">
-              <Input placeholder="Normal state" />
-              <Input placeholder="Disabled" disabled />
-              <Input placeholder="With value" defaultValue="Some value" />
-              <Input placeholder="Read only" readOnly value="Read only" />
-            </div>
+            <Card>
+              <CardContent className="flex flex-col gap-3 pt-6">
+                <Input placeholder="Normal state" />
+                <Input placeholder="Disabled" disabled />
+                <Input placeholder="With value" defaultValue="Some value" />
+                <Input placeholder="Read only" readOnly value="Read only" />
+              </CardContent>
+            </Card>
           </div>
         </div>
 
@@ -144,16 +152,18 @@ export const InputShowcase = () => {
                 View Code
               </Button>
             </div>
-            <div className="flex flex-col gap-4 max-w-md">
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="email-demo">Email</Label>
-                <Input id="email-demo" type="email" placeholder="you@example.com" />
-              </div>
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="password-demo">Password</Label>
-                <Input id="password-demo" type="password" />
-              </div>
-            </div>
+            <Card>
+              <CardContent className="flex flex-col gap-4 pt-6">
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="email-demo">Email</Label>
+                  <Input id="email-demo" type="email" placeholder="you@example.com" />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <Label htmlFor="password-demo">Password</Label>
+                  <Input id="password-demo" type="password" />
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
           <Separator />
@@ -166,16 +176,31 @@ export const InputShowcase = () => {
                 setCurrentCodeModal({
                   title: "Input with Icons",
                   code: `import { Input } from "@meccs-ui/core";
-import { Search, Mail } from "lucide-react";
+import { Search, Mail, Lock, User, Phone } from "lucide-react";
 
+// Left icon
 <div className="relative">
-  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400 pointer-events-none z-10" />
+  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
   <Input placeholder="Search..." className="pl-10" />
 </div>
 
+// Left icon with email type
 <div className="relative">
-  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400 pointer-events-none z-10" />
+  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
   <Input type="email" placeholder="Email" className="pl-10" />
+</div>
+
+// Right icon (password toggle)
+<div className="relative">
+  <Input type="password" placeholder="Password" className="pr-10" />
+  <Lock className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
+</div>
+
+// Both left and right icons
+<div className="relative">
+  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
+  <Input placeholder="Username" className="pl-10 pr-10" />
+  <Phone className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10" />
 </div>`
                 });
                 setCodeModalOpen(true);
@@ -184,20 +209,52 @@ import { Search, Mail } from "lucide-react";
                 View Code
               </Button>
             </div>
-            <div className="flex flex-col gap-3 max-w-md">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400 pointer-events-none z-10" />
-                <Input placeholder="Search..." className="pl-10" />
-              </div>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400 pointer-events-none z-10" />
-                <Input type="email" placeholder="Email" className="pl-10" />
-              </div>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400 pointer-events-none z-10" />
-                <Input type="password" placeholder="Password" className="pl-10" />
-              </div>
-            </div>
+            <Card>
+              <CardContent className="flex flex-col gap-3 pt-6">
+                {/* Left Icons */}
+                <div className="relative group">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                  <Input placeholder="Search..." className="pl-10" />
+                </div>
+                <div className="relative group">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                  <Input type="email" placeholder="Email" className="pl-10" />
+                </div>
+                <div className="relative group">
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                  <Input type="password" placeholder="Password" className="pl-10" />
+                </div>
+                <div className="relative group">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                  <Input placeholder="Username" className="pl-10" />
+                </div>
+                <div className="relative group">
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                  <Input type="tel" placeholder="Phone number" className="pl-10" />
+                </div>
+                <div className="relative group">
+                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                  <Input placeholder="Address" className="pl-10" />
+                </div>
+                <div className="relative group">
+                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                  <Input type="number" placeholder="Amount" className="pl-10" />
+                </div>
+
+                {/* Right Icons */}
+                <div className="relative group">
+                  <Input type="password" placeholder="Password with toggle" className="pr-10" />
+                  <Eye className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                </div>
+
+                {/* Both Icons */}
+                <div className="relative group">
+                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                  <Input type="date" placeholder="Date" className="pl-10 pr-10" />
+                  <Calendar className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none z-10 transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.1)] group-has-[:focus-visible]:text-primary group-has-[:focus-visible]:drop-shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_40%,transparent),0_2px_4px_rgba(0,0,0,0.2)] group-has-[:focus-visible]:scale-110" />
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
           <Separator />
@@ -227,16 +284,18 @@ import { Search, Mail } from "lucide-react";
                 View Code
               </Button>
             </div>
-            <div className="flex flex-col gap-3 max-w-md">
-              <div className="flex gap-2">
-                <Input placeholder="Enter email" className="flex-1" />
-                <Button>Subscribe</Button>
-              </div>
-              <div className="flex gap-2">
-                <Input placeholder="Search..." className="flex-1" />
-                <Button variant="outline">Search</Button>
-              </div>
-            </div>
+            <Card>
+              <CardContent className="flex flex-col gap-3 pt-6">
+                <div className="flex gap-2">
+                  <Input placeholder="Enter email" className="flex-1" />
+                  <Button>Subscribe</Button>
+                </div>
+                <div className="flex gap-2">
+                  <Input placeholder="Search..." className="flex-1" />
+                  <Button variant="outline">Search</Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
@@ -263,11 +322,15 @@ import { Search, Mail } from "lucide-react";
               View Code
             </Button>
           </div>
-          <Input
-            type="search"
-            placeholder="Search..."
-            aria-label="Search"
-          />
+          <Card>
+            <CardContent className="pt-6">
+              <Input
+                type="search"
+                placeholder="Search..."
+                aria-label="Search"
+              />
+            </CardContent>
+          </Card>
         </div>
 
         <div className="space-y-4">
@@ -289,10 +352,14 @@ import { Search, Mail } from "lucide-react";
               View Code
             </Button>
           </div>
-          <Input
-            type="date"
-            aria-label="Date"
-          />
+          <Card>
+            <CardContent className="pt-6">
+              <Input
+                type="date"
+                aria-label="Date"
+              />
+            </CardContent>
+          </Card>
         </div>
       </div>
 
@@ -316,12 +383,14 @@ import { Search, Mail } from "lucide-react";
             View Code
           </Button>
         </div>
-        <div className="max-w-md">
-          <Input
-            type="file"
-            aria-label="Upload file"
-          />
-        </div>
+        <Card className="max-w-md">
+          <CardContent className="pt-6">
+            <Input
+              type="file"
+              aria-label="Upload file"
+            />
+          </CardContent>
+        </Card>
       </div>
 
       {/* Advanced Inputs */}
@@ -333,54 +402,62 @@ import { Search, Mail } from "lucide-react";
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Input with Error State */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label>Input with Error</Label>
-              <span className="text-xs text-destructive">Email is invalid</span>
-            </div>
-            <Input
-              type="email"
-              defaultValue="invalid@gmail.com"
-              aria-invalid="true"
-              className="border-destructive focus-visible:ring-destructive/20"
-            />
-          </div>
+          <Card>
+            <CardContent className="space-y-2 pt-6">
+              <div className="flex items-center justify-between">
+                <Label>Input with Error</Label>
+                <span className="text-xs text-destructive">Email is invalid</span>
+              </div>
+              <Input
+                type="email"
+                defaultValue="invalid@gmail.com"
+                aria-invalid="true"
+                className="border-destructive focus-visible:ring-destructive/20"
+              />
+            </CardContent>
+          </Card>
 
           {/* Input with Helper Text */}
-          <div className="space-y-2">
-            <Label>Input with Helper Text</Label>
-            <Input
-              type="email"
-              placeholder="Email"
-            />
-            <p className="text-xs text-muted-foreground">
-              We'll never share your email with anyone else.
-            </p>
-          </div>
+          <Card>
+            <CardContent className="space-y-2 pt-6">
+              <Label>Input with Helper Text</Label>
+              <Input
+                type="email"
+                placeholder="Email"
+              />
+              <p className="text-xs text-muted-foreground">
+                We'll never share your email with anyone else.
+              </p>
+            </CardContent>
+          </Card>
 
           {/* Input with Character Count */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label>Character Count</Label>
-              <span className="text-xs text-muted-foreground">0/50</span>
-            </div>
-            <Input
-              placeholder="Email"
-              maxLength={50}
-            />
-          </div>
+          <Card>
+            <CardContent className="space-y-2 pt-6">
+              <div className="flex items-center justify-between">
+                <Label>Character Count</Label>
+                <span className="text-xs text-muted-foreground">0/50</span>
+              </div>
+              <Input
+                placeholder="Email"
+                maxLength={50}
+              />
+            </CardContent>
+          </Card>
 
           {/* Required Input */}
-          <div className="space-y-2">
-            <Label>
-              Required Field <span className="text-destructive">*</span>
-            </Label>
-            <Input
-              type="email"
-              placeholder="Email"
-              required
-            />
-          </div>
+          <Card>
+            <CardContent className="space-y-2 pt-6">
+              <Label>
+                Required Field <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                type="email"
+                placeholder="Email"
+                required
+              />
+            </CardContent>
+          </Card>
         </div>
       </div>
 

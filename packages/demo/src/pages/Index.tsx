@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo, useRef, type ComponentProps } from "react";
 import { FloatingConfigPanel } from "../components/FloatingConfigPanel";
 import { BrandingConfigPanel } from "../components/BrandingConfigPanel";
 import { ThemeComparisonDemo } from "../components/ThemeComparisonDemo";
@@ -27,15 +27,51 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@meccs-ui/core";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@meccs-ui/core";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@meccs-ui/core";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRoot } from "@meccs-ui/core";
+import { BarChart, LineChart, AreaChart, DonutChart, BarList } from "@meccs-ui/core";
 import { toast } from "sonner";
 import { Toggle } from "@meccs-ui/core";
 import { ScrollArea } from "@meccs-ui/core";
 import { Skeleton } from "@meccs-ui/core";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@meccs-ui/core";
 import { Popover, PopoverContent, PopoverTrigger } from "@meccs-ui/core";
-import { Play, Pause, Heart, Star, Sparkles, Zap, Rocket, Bell, User, Mail, Lock, Search, Upload, AlertCircle, CheckCircle2, Info, XCircle, Loader2, ChevronRight, Menu, Home, Calendar, Trash2, Edit, Bold, Italic } from "lucide-react";
+import { Play, Pause, Heart, Star, Sparkles, Zap, Rocket, Bell, User, Mail, Lock, Search, Upload, AlertCircle, CheckCircle2, Info, XCircle, Loader2, ChevronRight, Menu, Home, Calendar, Trash2, Edit, Bold, Italic, ArrowUpDown } from "lucide-react";
 import { Layout } from "../components/Layout";
+import {
+  useReactTable,
+  getCoreRowModel,
+  getSortedRowModel,
+  flexRender,
+  type ColumnDef,
+  type SortingState,
+} from "@tanstack/react-table";
+import {
+  projectProgressOverTime,
+  revenueData,
+  projectStatusDistribution,
+  topProjectsByProgress,
+  allProjects,
+  type Project,
+} from "../data/mockData";
+
+// IndeterminateCheckbox component for table row selection
+const IndeterminateCheckbox = ({
+  indeterminate,
+  className = "",
+  ...rest
+}: {
+  indeterminate?: boolean;
+} & ComponentProps<typeof Checkbox>) => {
+  const ref = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (typeof indeterminate === "boolean" && ref.current) {
+      ref.current.indeterminate = !rest.checked && indeterminate;
+    }
+  }, [ref, indeterminate, rest.checked]);
+
+  return <Checkbox ref={ref} className={className} {...rest} />;
+};
 
 const Index = () => {
   const [sliderValue, setSliderValue] = useState([50]);
@@ -43,6 +79,165 @@ const Index = () => {
   const [isBrandingConfigOpen, setIsBrandingConfigOpen] = useState(false);
   const [configuratorType, setConfiguratorType] = useState<'branding' | 'advanced'>('branding');
   const { tokens } = useDesignSystem();
+
+  // Table state management
+  const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({});
+  const [sorting, setSorting] = useState<SortingState>([]);
+
+  // Table column definitions
+  const columns = useMemo<ColumnDef<Project>[]>(
+    () => [
+      {
+        id: "select",
+        header: ({ table }) => (
+          <IndeterminateCheckbox
+            checked={table.getIsAllRowsSelected()}
+            indeterminate={table.getIsSomeRowsSelected()}
+            onChange={table.getToggleAllRowsSelectedHandler()}
+          />
+        ),
+        cell: ({ row }) => (
+          <IndeterminateCheckbox
+            checked={row.getIsSelected()}
+            disabled={!row.getCanSelect()}
+            indeterminate={row.getIsSomeSelected()}
+            onChange={row.getToggleSelectedHandler()}
+          />
+        ),
+        enableSorting: false,
+      },
+      {
+        accessorKey: "name",
+        header: ({ column }) => {
+          return (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+              className="h-8 px-2"
+            >
+              Project
+              <ArrowUpDown className="ml-2 h-4 w-4" />
+            </Button>
+          );
+        },
+        cell: ({ row }) => <div className="font-medium">{row.getValue("name")}</div>,
+        enableSorting: true,
+      },
+      {
+        accessorKey: "status",
+        header: "Status",
+        cell: ({ row }) => {
+          const status = row.getValue("status") as Project["status"];
+          const statusConfig: Record<
+            Project["status"],
+            { label: string; variant: "default" | "secondary" | "destructive" | "outline" }
+          > = {
+            active: { label: "Active", variant: "default" },
+            "in-review": { label: "In Review", variant: "outline" },
+            completed: { label: "Completed", variant: "secondary" },
+            "on-hold": { label: "On Hold", variant: "outline" },
+            archived: { label: "Archived", variant: "secondary" },
+          };
+          const config = statusConfig[status] || statusConfig.active;
+          return <Badge variant={config.variant}>{config.label}</Badge>;
+        },
+      },
+      {
+        accessorKey: "teamMembers",
+        header: "Team",
+        cell: ({ row }) => {
+          const members = row.getValue("teamMembers") as string[];
+          return (
+            <div className="flex -space-x-2">
+              {members.slice(0, 3).map((initials, idx) => (
+                <Avatar key={idx} className="h-6 w-6 border-2 border-background">
+                  <AvatarFallback className="text-xs">{initials}</AvatarFallback>
+                </Avatar>
+              ))}
+              {members.length > 3 && (
+                <div className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-background bg-muted text-xs">
+                  +{members.length - 3}
+                </div>
+              )}
+            </div>
+          );
+        },
+      },
+      {
+        accessorKey: "progress",
+        header: "Progress",
+        cell: ({ row }) => {
+          const progress = row.getValue("progress") as number;
+          return (
+            <div className="flex items-center gap-2">
+              <Progress value={progress} className="w-16" />
+              <span className="text-sm text-muted-foreground">{progress}%</span>
+            </div>
+          );
+        },
+      },
+      {
+        accessorKey: "lastUpdated",
+        header: "Last Updated",
+        cell: ({ row }) => (
+          <div className="text-sm text-muted-foreground">{row.getValue("lastUpdated")}</div>
+        ),
+      },
+      {
+        id: "actions",
+        header: () => <div className="text-right">Actions</div>,
+        cell: ({ row }) => {
+          const project = row.original;
+          return (
+            <div className="flex items-center justify-end gap-1">
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  toast.success(`Editing ${project.name}`);
+                }}
+              >
+                <Edit className="h-4 w-4" />
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  toast.error(`Deleted ${project.name}`);
+                }}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </div>
+          );
+        },
+      },
+    ],
+    []
+  );
+
+  // Initialize table
+  const table = useReactTable({
+    data: allProjects.slice(0, 10), // Show first 10 projects
+    columns,
+    enableRowSelection: true,
+    onRowSelectionChange: setRowSelection,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    onSortingChange: setSorting,
+    state: {
+      rowSelection,
+      sorting,
+    },
+  });
+
+  // Chart data transformations
+  const barListData = topProjectsByProgress.map((item, idx) => ({
+    name: item.name,
+    value: item.value,
+    key: `project-${idx}`,
+  }));
 
   return (
     <Layout
@@ -365,189 +560,307 @@ const Index = () => {
           </div>
         </ComponentSection>
 
-        {/* Data Management Dashboard */}
-        <ComponentSection title="📊 Data Management Dashboard">
-          <div className="space-y-6">
-            {/* Search and Filters */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex-1">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder="Search projects, users, or files..." className="pl-10" />
-                </div>
+        {/* Charts and Data Management Dashboard */}
+        <ComponentSection title="📊 Charts and Data Management">
+          <div className="space-y-8">
+            {/* Charts Section */}
+            <div className="space-y-6">
+              <h3 className="text-lg font-semibold">Chart Variants</h3>
+
+              {/* Bar Charts */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Bar Chart (Vertical)</h4>
+                    <BarChart
+                      data={revenueData}
+                      index="month"
+                      categories={["revenue", "expenses"]}
+                      colors={["primary", "blue"]}
+                      valueFormatter={(value) => `$${value.toLocaleString()}`}
+                      onValueChange={(value) => {
+                        if (value) {
+                          toast.info(`Clicked: ${value.categoryClicked}`);
+                        }
+                      }}
+                      className="h-[300px]"
+                    />
+                  </div>
+                </Card>
+
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Bar Chart (Horizontal)</h4>
+                    <BarChart
+                      data={revenueData.slice(0, 6)}
+                      index="month"
+                      categories={["revenue"]}
+                      colors={["primary"]}
+                      valueFormatter={(value) => `$${value.toLocaleString()}`}
+                      layout="horizontal"
+                      className="h-[300px]"
+                    />
+                  </div>
+                </Card>
+
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Stacked Bar Chart</h4>
+                    <BarChart
+                      data={projectProgressOverTime.slice(0, 6)}
+                      index="month"
+                      categories={["completed", "inProgress", "pending"]}
+                      colors={["green", "blue", "yellow"]}
+                      stack={true}
+                      valueFormatter={(value) => `${value} projects`}
+                      className="h-[300px]"
+                    />
+                  </div>
+                </Card>
+
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Bar List</h4>
+                    <BarList
+                      data={barListData}
+                      valueFormatter={(value) => `${value}%`}
+                      showPercentage={true}
+                      onValueChange={(item) => {
+                        toast.info(`Clicked: ${item.name}`);
+                      }}
+                      sortOrder="descending"
+                    />
+                  </div>
+                </Card>
               </div>
-              <div className="flex gap-2">
-                <Select defaultValue="all">
-                  <SelectTrigger className="w-[140px]">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Projects</SelectItem>
-                    <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="completed">Completed</SelectItem>
-                    <SelectItem value="archived">Archived</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Button variant="outline" size="sm">
-                  <Settings className="h-4 w-4 mr-2" />
-                  Filters
-                </Button>
+
+              {/* Line and Area Charts */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Line Chart</h4>
+                    <LineChart
+                      data={projectProgressOverTime}
+                      index="month"
+                      categories={["completed", "inProgress", "pending"]}
+                      colors={["green", "blue", "yellow"]}
+                      valueFormatter={(value) => `${value} projects`}
+                      onValueChange={(value) => {
+                        if (value) {
+                          toast.info(`Clicked: ${value.categoryClicked}`);
+                        }
+                      }}
+                      className="h-[300px]"
+                    />
+                  </div>
+                </Card>
+
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Area Chart (Gradient)</h4>
+                    <AreaChart
+                      data={projectProgressOverTime}
+                      index="month"
+                      categories={["completed", "inProgress"]}
+                      colors={["primary", "blue"]}
+                      valueFormatter={(value) => `${value} projects`}
+                      fill="gradient"
+                      onValueChange={(value) => {
+                        if (value) {
+                          toast.info(`Clicked: ${value.categoryClicked}`);
+                        }
+                      }}
+                      className="h-[300px]"
+                    />
+                  </div>
+                </Card>
+
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Stacked Area Chart</h4>
+                    <AreaChart
+                      data={projectProgressOverTime}
+                      index="month"
+                      categories={["completed", "inProgress", "pending"]}
+                      colors={["green", "blue", "yellow"]}
+                      valueFormatter={(value) => `${value} projects`}
+                      stack={true}
+                      fill="gradient"
+                      className="h-[300px]"
+                    />
+                  </div>
+                </Card>
+
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Revenue Trend</h4>
+                    <AreaChart
+                      data={revenueData}
+                      index="month"
+                      categories={["revenue", "expenses"]}
+                      colors={["primary", "red"]}
+                      valueFormatter={(value) => `$${value.toLocaleString()}`}
+                      fill="gradient"
+                      className="h-[300px]"
+                    />
+                  </div>
+                </Card>
+              </div>
+
+              {/* Donut Charts */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Donut Chart</h4>
+                    <div className="flex justify-center">
+                      <DonutChart
+                        data={projectStatusDistribution}
+                        category="name"
+                        value="value"
+                        colors={["primary", "blue", "green", "yellow", "red"]}
+                        variant="donut"
+                        label="Projects"
+                        showLabel={true}
+                        valueFormatter={(value) => `${value} projects`}
+                        onValueChange={(value) => {
+                          if (value) {
+                            toast.info(`Clicked: ${value.categoryClicked}`);
+                          }
+                        }}
+                        className="h-[250px] w-[250px]"
+                      />
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="p-6 bg-card">
+                  <div className="space-y-4">
+                    <h4 className="text-sm font-semibold">Pie Chart</h4>
+                    <div className="flex justify-center">
+                      <DonutChart
+                        data={projectStatusDistribution}
+                        category="name"
+                        value="value"
+                        colors={["primary", "blue", "green", "yellow", "red"]}
+                        variant="pie"
+                        valueFormatter={(value) => `${value} projects`}
+                        onValueChange={(value) => {
+                          if (value) {
+                            toast.info(`Clicked: ${value.categoryClicked}`);
+                          }
+                        }}
+                        className="h-[250px] w-[250px]"
+                      />
+                    </div>
+                  </div>
+                </Card>
               </div>
             </div>
 
-            {/* Data Table */}
-            <Card className="bg-card">
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-semibold">Recent Projects</h3>
-                  <div className="flex items-center gap-2">
-                    <Badge variant="secondary">12 projects</Badge>
-                    <Button size="sm" variant="outline">
-                      <Upload className="h-4 w-4 mr-2" />
-                      Export
-                    </Button>
-                  </div>
-          </div>
-
-                <div className="overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                        <TableHead>Project</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Team</TableHead>
-                        <TableHead>Progress</TableHead>
-                        <TableHead>Last Updated</TableHead>
-                        <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                <TableRow>
-                        <TableCell className="font-medium">E-commerce Platform</TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="text-green-600 border-green-600">
-                            Active
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex -space-x-2">
-                            <Avatar className="h-6 w-6 border-2 border-background">
-                              <AvatarFallback className="text-xs">JD</AvatarFallback>
-                            </Avatar>
-                            <Avatar className="h-6 w-6 border-2 border-background">
-                              <AvatarFallback className="text-xs">SM</AvatarFallback>
-                            </Avatar>
-                            <Avatar className="h-6 w-6 border-2 border-background">
-                              <AvatarFallback className="text-xs">AL</AvatarFallback>
-                            </Avatar>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            <Progress value={78} className="w-16" />
-                            <span className="text-sm text-muted-foreground">78%</span>
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-sm text-muted-foreground">2 hours ago</TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex items-center justify-end gap-1">
-                            <Button size="sm" variant="ghost">
-                              <Edit className="h-4 w-4" />
-                            </Button>
-                            <Button size="sm" variant="ghost">
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell className="font-medium">Mobile App Redesign</TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="text-blue-600 border-blue-600">
-                            In Review
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex -space-x-2">
-                            <Avatar className="h-6 w-6 border-2 border-background">
-                              <AvatarFallback className="text-xs">SM</AvatarFallback>
-                            </Avatar>
-                            <Avatar className="h-6 w-6 border-2 border-background">
-                              <AvatarFallback className="text-xs">AL</AvatarFallback>
-                            </Avatar>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            <Progress value={45} className="w-16" />
-                            <span className="text-sm text-muted-foreground">45%</span>
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-sm text-muted-foreground">1 day ago</TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex items-center justify-end gap-1">
-                            <Button size="sm" variant="ghost">
-                              <Edit className="h-4 w-4" />
-                            </Button>
-                            <Button size="sm" variant="ghost">
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        </TableCell>
-                </TableRow>
-                <TableRow>
-                        <TableCell className="font-medium">API Documentation</TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="text-gray-600 border-gray-600">
-                            Completed
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex -space-x-2">
-                            <Avatar className="h-6 w-6 border-2 border-background">
-                              <AvatarFallback className="text-xs">JD</AvatarFallback>
-                            </Avatar>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-2">
-                            <Progress value={100} className="w-16" />
-                            <span className="text-sm text-muted-foreground">100%</span>
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-sm text-muted-foreground">3 days ago</TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex items-center justify-end gap-1">
-                            <Button size="sm" variant="ghost">
-                              <Edit className="h-4 w-4" />
-                            </Button>
-                            <Button size="sm" variant="ghost">
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-                </div>
-
-                {/* Pagination */}
-                <div className="flex items-center justify-between mt-4">
-                  <p className="text-sm text-muted-foreground">Showing 1-3 of 12 projects</p>
-                  <div className="flex items-center gap-2">
-                    <Button size="sm" variant="outline">
-                      <ChevronRight className="h-4 w-4 rotate-180" />
-                    </Button>
-                    <Button size="sm" variant="outline">1</Button>
-                    <Button size="sm" variant="outline">2</Button>
-                    <Button size="sm" variant="outline">3</Button>
-                    <Button size="sm" variant="outline">
-                      <ChevronRight className="h-4 w-4" />
-                    </Button>
-                  </div>
+            {/* Actionable Table Section */}
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold">Actionable Table</h3>
+                <div className="flex items-center gap-2">
+                  {Object.keys(rowSelection).length > 0 && (
+                    <Badge variant="secondary">
+                      {Object.keys(rowSelection).length} selected
+                    </Badge>
+                  )}
+                  <Button size="sm" variant="outline">
+                    <Upload className="h-4 w-4 mr-2" />
+                    Export
+                  </Button>
                 </div>
               </div>
-            </Card>
+
+              <Card className="bg-card">
+                <div className="p-6">
+                  <TableRoot>
+                    <Table>
+                      <TableHeader>
+                        {table.getHeaderGroups().map((headerGroup) => (
+                          <TableRow key={headerGroup.id}>
+                            {headerGroup.headers.map((header) => (
+                              <TableHead key={header.id}>
+                                {header.isPlaceholder
+                                  ? null
+                                  : flexRender(
+                                      header.column.columnDef.header,
+                                      header.getContext()
+                                    )}
+                              </TableHead>
+                            ))}
+                          </TableRow>
+                        ))}
+                      </TableHeader>
+                      <TableBody>
+                        {table.getRowModel().rows?.length ? (
+                          table.getRowModel().rows.map((row) => (
+                            <TableRow
+                              key={row.id}
+                              data-state={row.getIsSelected() && "selected"}
+                              onClick={() => row.toggleSelected(!row.getIsSelected())}
+                              className={`cursor-pointer select-none ${
+                                row.getIsSelected() ? "bg-muted/50" : ""
+                              }`}
+                            >
+                              {row.getVisibleCells().map((cell, index) => (
+                                <TableCell
+                                  key={cell.id}
+                                  className={`relative ${
+                                    cell.column.id === "actions" ? "text-right" : ""
+                                  }`}
+                                  onClick={(e) => {
+                                    if (cell.column.id === "actions") {
+                                      e.stopPropagation();
+                                    }
+                                  }}
+                                >
+                                  {index === 0 && row.getIsSelected() && (
+                                    <div className="absolute inset-y-0 left-0 w-0.5 bg-primary" />
+                                  )}
+                                  {flexRender(
+                                    cell.column.columnDef.cell,
+                                    cell.getContext()
+                                  )}
+                                </TableCell>
+                              ))}
+                            </TableRow>
+                          ))
+                        ) : (
+                          <TableRow>
+                            <TableCell
+                              colSpan={columns.length}
+                              className="h-24 text-center"
+                            >
+                              No results.
+                            </TableCell>
+                          </TableRow>
+                        )}
+                      </TableBody>
+                    </Table>
+                  </TableRoot>
+
+                  {/* Selected rows info */}
+                  {Object.keys(rowSelection).length > 0 && (
+                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
+                      <p className="text-sm text-muted-foreground">
+                        {Object.keys(rowSelection).length} of{" "}
+                        {table.getFilteredRowModel().rows.length} row(s) selected
+                      </p>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setRowSelection({})}
+                      >
+                        Clear selection
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </Card>
+            </div>
           </div>
         </ComponentSection>
 

@@ -18,6 +18,26 @@ interface AccordionContextValue {
 
 const AccordionContext = createContext<AccordionContextValue | undefined>(undefined);
 
+interface TreeContextValue {
+  level: number;
+  parentValue?: string;
+  isParentExpanded: boolean;
+}
+
+const TreeContext = createContext<TreeContextValue | undefined>(undefined);
+
+const accordionVariants = {
+  default: "hover:bg-accent/20",
+  ghost: "hover:bg-transparent",
+  contained: "bg-card hover:bg-accent/20",
+  flat: "hover:bg-muted/30",
+  divider: "border-l-4 border-l-primary hover:bg-accent/20",
+  tree: "hover:bg-accent/20",
+} as const;
+
+const TREE_INDENT_BASE = 36; // px padding for level 1 children
+const TREE_INDENT_INCREMENT = 24; // additional padding per nested level
+
 interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
   type?: "single" | "multiple";
   value?: string | string[];
@@ -58,28 +78,36 @@ interface AccordionItemProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
-  ({ className, value, ...props }, ref) => (
-    <div ref={ref} className={cn("border-b border-border", className)} {...props} />
-  )
+  ({ className, value, ...props }, ref) => {
+    const context = useContext(AccordionContext);
+    const treeContext = useContext(TreeContext);
+
+    const isTreeVariant = context?.variant === "tree";
+    const isNested = treeContext !== undefined && treeContext.level > 0;
+
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          isTreeVariant ? "" : "border-b border-border",
+          className
+        )}
+        {...props}
+      />
+    );
+  }
 );
 AccordionItem.displayName = "AccordionItem";
-
-    const accordionVariants = {
-  default: "hover:bg-accent/20",
-  ghost: "hover:bg-transparent",
-  contained: "bg-card hover:bg-accent/20",
-  flat: "hover:bg-muted/30",
-  divider: "border-l-4 border-l-primary hover:bg-accent/20",
-};
 
 interface AccordionTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   value: string;
   icon?: LucideIcon;
   subHeader?: string;
+  hideIndicator?: boolean;
 }
 
 const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerProps>(
-  ({ className, children, value, icon: Icon, subHeader, onClick, ...props }, ref) => {
+  ({ className, children, value, icon: Icon, subHeader, hideIndicator = false, onClick, ...props }, ref) => {
     const context = useContext(AccordionContext);
     if (!context) {
       throw new Error("AccordionTrigger must be used within an Accordion");
@@ -128,6 +156,53 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
     const showIcon = context.showIcon || false;
     const iconComponent = showIcon && Icon ? <Icon className="h-4 w-4 text-muted-foreground" /> : null;
 
+    // For tree variant, add styling for nested items (like template planner pattern)
+    const isTreeVariant = context.variant === "tree";
+    const treeContext = useContext(TreeContext);
+    const isNestedItem = treeContext !== undefined && treeContext.level > 0;
+
+    // Calculate indentation dynamically for infinite levels
+    // Base: 36px (pl-9) for level 1, then +24px per additional level
+    const currentLevel = treeContext?.level || 0;
+    // Ensure all levels > 0 get proper indentation
+    const paddingLeft = currentLevel > 0
+      ? TREE_INDENT_BASE + (currentLevel - 1) * TREE_INDENT_INCREMENT
+      : 0;
+
+    // Calculate connector line position dynamically
+    // Level 1: 16px (left-4), then +24px per level
+    const connectorLeft = currentLevel > 0
+      ? 16 + (currentLevel - 1) * TREE_INDENT_INCREMENT
+      : 0;
+
+    // Child items get dynamic indentation via inline style for infinite levels
+    const treeChildStyle = isTreeVariant && isNestedItem
+      ? { paddingLeft: `${paddingLeft}px` }
+      : {};
+
+    const treeChildClass = isTreeVariant && isNestedItem
+      ? "relative"
+      : "";
+
+    // Active state - prominent left bar for active child items (like template planner)
+    // Position calculated dynamically for infinite levels
+    const treeActiveBar = isTreeVariant && isNestedItem && isOpen
+      ? (
+          <div
+            className="absolute inset-y-0 w-1 rounded-full bg-primary"
+            style={{ left: `${Math.max(connectorLeft - 4, 0)}px` }}
+            aria-hidden="true"
+          />
+        )
+      : null;
+
+    // Active state styling - child items get blue background, parent items get accent
+    const treeActiveClass = isTreeVariant && isNestedItem && isOpen
+      ? "bg-primary/10 text-primary"
+      : isTreeVariant && !isNestedItem && isOpen
+      ? "bg-accent/20"
+      : "";
+
     // Determine indicator component and position
     const renderIndicator = () => {
       const indicatorClass = "h-4 w-4 shrink-0 transition-transform duration-200 text-muted-foreground";
@@ -155,16 +230,22 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
         ref={ref}
         type="button"
         aria-expanded={isOpen}
+        style={treeChildStyle}
         className={cn(
-          "flex flex-1 items-center gap-2 py-3 px-2 font-medium text-foreground transition-all w-full",
+          "flex flex-1 items-center gap-2 py-2 px-2 font-medium text-foreground transition-all w-full",
           variantClass,
+          treeChildClass,
+          treeActiveClass,
           className
         )}
         onClick={handleClick}
         {...props}
       >
+        {/* Active state bar for nested items (tree variant) */}
+        {treeActiveBar}
+
         {/* Left indicator */}
-        {isLeft && renderIndicator()}
+        {isLeft && !hideIndicator && renderIndicator()}
 
         {/* Icon */}
         {iconComponent}
@@ -176,7 +257,7 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
         </div>
 
         {/* Right indicator */}
-        {!isLeft && renderIndicator()}
+        {!isLeft && !hideIndicator && renderIndicator()}
       </button>
     );
   }
@@ -190,6 +271,7 @@ interface AccordionContentProps extends React.HTMLAttributes<HTMLDivElement> {
 const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>(
   ({ className, children, value, ...props }, ref) => {
     const context = useContext(AccordionContext);
+    const treeContext = useContext(TreeContext);
     if (!context) {
       throw new Error("AccordionContent must be used within an Accordion");
     }
@@ -198,17 +280,56 @@ const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>
       ? context.value === value
       : Array.isArray(context.value) && context.value.includes(value);
 
-    if (!isOpen) return null;
+    // For tree variant, provide context to nested items
+    const isTreeVariant = context.variant === "tree";
+    const nextLevel = treeContext ? treeContext.level + 1 : 1;
 
-    return (
+    const content = (
       <div
         ref={ref}
-        className="overflow-hidden text-sm text-foreground transition-all animate-in slide-in-from-top-2"
+        className={cn(
+          "overflow-hidden text-sm text-foreground transition-all",
+          isOpen && "animate-in slide-in-from-top-2"
+        )}
         {...props}
       >
-        <div className={cn("pb-4 pt-0", className)}>{children}</div>
+        <div className={cn("pb-2 pt-0", className)}>
+          {isTreeVariant ? (
+            <TreeContext.Provider value={{ level: nextLevel, parentValue: value, isParentExpanded: isOpen }}>
+              {/* Vertical connector line for tree variant - positioned absolutely to span all children */}
+              {/* Position adjusts dynamically for infinite levels */}
+              {isOpen && (
+                <div className="relative">
+                  {(() => {
+                    // Calculate connector line position dynamically for infinite levels
+                    // Parent's level: 0 = level 1 children (16px), 1 = level 2 children (40px), etc.
+                    const parentLevel = treeContext?.level || 0;
+                    const connectorLeft = 16 + parentLevel * TREE_INDENT_INCREMENT;
+                    return (
+                      <div
+                        className="absolute inset-y-0 w-px bg-border"
+                        style={{ left: `${connectorLeft}px` }}
+                        aria-hidden="true"
+                      />
+                    );
+                  })()}
+                  <div className="relative">
+                    {children}
+                  </div>
+                </div>
+              )}
+              {!isOpen && children}
+            </TreeContext.Provider>
+          ) : (
+            children
+          )}
+        </div>
       </div>
     );
+
+    if (!isOpen) return null;
+
+    return content;
   }
 );
 AccordionContent.displayName = "AccordionContent";

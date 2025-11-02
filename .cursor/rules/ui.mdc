@@ -5,7 +5,7 @@ alwaysApply: true
 # UI Package Rules - Design Token Consistency
 
 All UI components MUST use design tokens from `packages/ui/src/styles/index.css`.
-
+when making changes to UI components, always run "npm run build:ui"
 ## Core Principle
 
 **ALL styling MUST use CSS variables and Tailwind classes defined in `index.css`**

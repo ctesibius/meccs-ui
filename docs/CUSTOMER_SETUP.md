@@ -14,13 +14,22 @@ MECCS UI is a comprehensive design system library that provides:
 
 ### 1. Request Access
 
-Contact the MECCS UI team to request access to the private package.
+**Contact:** The MECCS UI team to request access to the private package.
+
+**Why?** The package is private and requires explicit approval. You will get a `401 Unauthorized` error if you try to install without access.
+
+**What you get access to:** You'll receive access to download and use the published npm package. The source code repository remains private.
 
 **Required information:**
 - Your GitHub username
 - Your organization name (if applicable)
 - Intended use case
 - Contact information
+
+**What happens next?**
+1. We'll grant you access to the npm package
+2. You'll receive an email from GitHub with the package access notification
+3. Then proceed to step 2 below to create your authentication token
 
 ### 2. GitHub Authentication
 
@@ -29,9 +38,8 @@ Once access is granted, you'll need to authenticate with GitHub Packages.
 **Create a Personal Access Token:**
 1. Go to GitHub Settings → Developer settings → Personal access tokens
 2. Click "Generate new token (classic)"
-3. Select scopes:
+3. Select scope:
    - `read:packages` - Download packages
-   - `repo` - Access private repository (if needed)
 4. Copy the token (you won't see it again!)
 
 ## 📦 Installation
@@ -41,13 +49,13 @@ Once access is granted, you'll need to authenticate with GitHub Packages.
 **Create `.npmrc` file in your project root:**
 ```bash
 # .npmrc
-@your-org:registry=https://npm.pkg.github.com
+@ctesibius:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=YOUR_TOKEN_HERE
 ```
 
 **Or configure globally:**
 ```bash
-npm config set @your-org:registry https://npm.pkg.github.com
+npm config set @ctesibius:registry https://npm.pkg.github.com
 npm config set //npm.pkg.github.com/:_authToken YOUR_TOKEN_HERE
 ```
 
@@ -55,20 +63,20 @@ npm config set //npm.pkg.github.com/:_authToken YOUR_TOKEN_HERE
 
 ```bash
 # Install MECCS UI
-npm install @your-org/meccs-ui
+npm install @ctesibius/meccs-ui
 
 # Or with yarn
-yarn add @your-org/meccs-ui
+yarn add @ctesibius/meccs-ui
 
 # Or with pnpm
-pnpm add @your-org/meccs-ui
+pnpm add @ctesibius/meccs-ui
 ```
 
 ### 3. Verify Installation
 
 ```bash
 # Check installed package
-npm list @your-org/meccs-ui
+npm list @ctesibius/meccs-ui
 
 # Should show version and dependencies
 ```
@@ -79,18 +87,18 @@ npm list @your-org/meccs-ui
 
 ```typescript
 // Import individual components
-import { Button, Card, Input } from '@your-org/meccs-ui';
+import { Button, Card, Input } from '@ctesibius/meccs-ui';
 
 // Import styles
-import '@your-org/meccs-ui/styles';
+import '@ctesibius/meccs-ui/styles';
 ```
 
 ### 2. Basic Example
 
 ```typescript
 import React from 'react';
-import { Button, Card, Input } from '@your-org/meccs-ui';
-import '@your-org/meccs-ui/styles';
+import { Button, Card, Input } from '@ctesibius/meccs-ui';
+import '@ctesibius/meccs-ui/styles';
 
 function App() {
   return (
@@ -116,8 +124,8 @@ import {
   Card, 
   DesignSystemProvider,
   useDesignSystem 
-} from '@your-org/meccs-ui';
-import '@your-org/meccs-ui/styles';
+} from '@ctesibius/meccs-ui';
+import '@ctesibius/meccs-ui/styles';
 
 function MyComponent() {
   const { tokens, updateToken } = useDesignSystem();
@@ -151,7 +159,7 @@ export default App;
 ### 1. Using Design System Context
 
 ```typescript
-import { DesignSystemProvider, useDesignSystem } from '@your-org/meccs-ui';
+import { DesignSystemProvider, useDesignSystem } from '@ctesibius/meccs-ui';
 
 function ThemeCustomizer() {
   const { tokens, updateToken } = useDesignSystem();
@@ -185,7 +193,7 @@ function ThemeCustomizer() {
 
 ```typescript
 import { ThemeProvider } from 'next-themes';
-import { DesignSystemProvider } from '@your-org/meccs-ui';
+import { DesignSystemProvider } from '@ctesibius/meccs-ui';
 
 function App() {
   return (
@@ -213,7 +221,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from '@your-org/meccs-ui';
+} from '@ctesibius/meccs-ui';
 
 function ContactForm() {
   return (
@@ -264,7 +272,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage
-} from '@your-org/meccs-ui';
+} from '@ctesibius/meccs-ui';
 
 function UserTable({ users }) {
   return (
@@ -322,7 +330,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger
-} from '@your-org/meccs-ui';
+} from '@ctesibius/meccs-ui';
 
 function InteractiveExample() {
   return (
@@ -368,7 +376,7 @@ function InteractiveExample() {
 ### 1. Custom Hooks
 
 ```typescript
-import { useDesignSystem, useToast } from '@your-org/meccs-ui';
+import { useDesignSystem, useToast } from '@ctesibius/meccs-ui';
 
 function CustomComponent() {
   const { tokens, generateColorScheme } = useDesignSystem();
@@ -394,7 +402,7 @@ function CustomComponent() {
 ### 2. TypeScript Integration
 
 ```typescript
-import { ButtonProps, CardProps } from '@your-org/meccs-ui';
+import { ButtonProps, CardProps } from '@ctesibius/meccs-ui';
 
 interface CustomButtonProps extends ButtonProps {
   customProp?: string;
@@ -413,7 +421,7 @@ function CustomButton({ customProp, ...props }: CustomButtonProps) {
 ### 3. Styling with Tailwind
 
 ```typescript
-import { Button } from '@your-org/meccs-ui';
+import { Button } from '@ctesibius/meccs-ui';
 
 function StyledComponent() {
   return (
@@ -443,7 +451,7 @@ function StyledComponent() {
 # Solution: Check your .npmrc file
 cat .npmrc
 # Should contain:
-# @your-org:registry=https://npm.pkg.github.com
+# @ctesibius:registry=https://npm.pkg.github.com
 # //npm.pkg.github.com/:_authToken=YOUR_TOKEN
 ```
 
@@ -458,39 +466,39 @@ cat .npmrc
 ```typescript
 // Error: Module not found
 // Solution: Check import syntax
-import { Button } from '@your-org/meccs-ui'; // Correct
-import Button from '@your-org/meccs-ui'; // Incorrect
+import { Button } from '@ctesibius/meccs-ui'; // Correct
+import Button from '@ctesibius/meccs-ui'; // Incorrect
 ```
 
 **4. Styles Not Loading**
 ```typescript
 // Error: Styles not applied
 // Solution: Import styles
-import '@your-org/meccs-ui/styles'; // Required!
+import '@ctesibius/meccs-ui/styles'; // Required!
 ```
 
 **5. TypeScript Errors**
 ```typescript
 // Error: Type definitions not found
 // Solution: Ensure package is properly installed
-npm install @your-org/meccs-ui
-# Check node_modules/@your-org/meccs-ui/dist/index.d.ts exists
+npm install @ctesibius/meccs-ui
+# Check node_modules/@ctesibius/meccs-ui/dist/index.d.ts exists
 ```
 
 ### Debug Commands
 
 ```bash
 # Check package installation
-npm list @your-org/meccs-ui
+npm list @ctesibius/meccs-ui
 
 # Check registry configuration
-npm config get @your-org:registry
+npm config get @ctesibius:registry
 
 # Verify authentication
 npm whoami --registry=https://npm.pkg.github.com
 
 # Check package info
-npm view @your-org/meccs-ui
+npm view @ctesibius/meccs-ui
 ```
 
 ## 📋 Getting Help
