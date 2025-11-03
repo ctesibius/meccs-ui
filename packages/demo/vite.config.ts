@@ -16,6 +16,7 @@ export default defineConfig({
       "@ctesibius/meccs-ui/styles": stylesPath,
     },
     preserveSymlinks: false,
+    dedupe: ["@ctesibius/meccs-ui"],
   },
   optimizeDeps: {
     include: ["@ctesibius/meccs-ui"],
@@ -24,8 +25,13 @@ export default defineConfig({
     },
   },
   build: {
+    rollupOptions: {
+      output: {
+        manualChunks: undefined,
+      },
+    },
     commonjsOptions: {
-      include: [/@ctesibius\/meccs-ui/, /node_modules/],
+      exclude: [/@ctesibius\/meccs-ui/],
       transformMixedEsModules: true,
     },
   },
