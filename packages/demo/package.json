@@ -10,7 +10,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@ctesibius/meccs-ui": "*",
+    "@ctesibius/meccs-ui": "^1.0.6",
     "@tanstack/react-table": "^8.21.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
