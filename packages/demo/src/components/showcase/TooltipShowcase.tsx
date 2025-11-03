@@ -16,7 +16,7 @@ import {
   TooltipTrigger,
   TooltipContent,
   Separator,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Code, Copy } from "lucide-react";
 import { toast } from "sonner";
 
@@ -46,7 +46,7 @@ export const TooltipShowcase = () => {
             onClick={() =>
               openCodeModal(
                 "Default Tooltip",
-                `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@meccs-ui/core";
+                `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@ctesibius/meccs-ui";
 
 <TooltipProvider>
   <Tooltip>
@@ -93,7 +93,7 @@ export const TooltipShowcase = () => {
             onClick={() =>
               openCodeModal(
                 "Classic Variants",
-                `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@meccs-ui/core";
+                `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@ctesibius/meccs-ui";
 
 {/* Classic 1 - Fade Up */}
 <TooltipProvider>
@@ -235,7 +235,7 @@ export const TooltipShowcase = () => {
             onClick={() =>
               openCodeModal(
                 "Round Variants",
-                `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, Avatar, AvatarImage } from "@meccs-ui/core";
+                `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, Avatar, AvatarImage } from "@ctesibius/meccs-ui";
 
 {/* Round - Profile Picture Preview */}
 <TooltipProvider>
@@ -412,7 +412,7 @@ export const TooltipShowcase = () => {
             onClick={() =>
               openCodeModal(
                 "Curved Variant",
-                `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@meccs-ui/core";
+                `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@ctesibius/meccs-ui";
 
 <TooltipProvider>
   <Tooltip>

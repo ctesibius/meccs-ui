@@ -1,10 +1,10 @@
-import { Toaster } from "@meccs-ui/core";
-import { SonnerToaster } from "@meccs-ui/core";
-import { TooltipProvider } from "@meccs-ui/core";
+import { Toaster } from "@ctesibius/meccs-ui";
+import { SonnerToaster } from "@ctesibius/meccs-ui";
+import { TooltipProvider } from "@ctesibius/meccs-ui";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
-import { DesignSystemProvider } from "@meccs-ui/core";
+import { DesignSystemProvider } from "@ctesibius/meccs-ui";
 import { DemoDesignSystemProvider } from "./contexts/DemoDesignSystemContext";
 import Index from "./pages/Index";
 import Components from "./pages/Components";

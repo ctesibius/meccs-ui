@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { useDesignSystem } from '@meccs-ui/core';
-import { Button } from '@meccs-ui/core';
-import { Label } from '@meccs-ui/core';
-import { Slider } from '@meccs-ui/core';
-import { ColorSlider } from '@meccs-ui/core';
-import { Card } from '@meccs-ui/core';
+import { useDesignSystem } from '@ctesibius/meccs-ui';
+import { Button } from '@ctesibius/meccs-ui';
+import { Label } from '@ctesibius/meccs-ui';
+import { Slider } from '@ctesibius/meccs-ui';
+import { ColorSlider } from '@ctesibius/meccs-ui';
+import { Card } from '@ctesibius/meccs-ui';
 import { Shuffle, RotateCcw, Palette, Ruler, Type, Box, Space, Grid3x3, Square, Sparkles } from 'lucide-react';
-import { Separator } from '@meccs-ui/core';
+import { Separator } from '@ctesibius/meccs-ui';
 import {
   Drawer,
   DrawerClose,
@@ -16,7 +16,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Settings } from 'lucide-react';
 
 const presetColors = [

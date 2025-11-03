@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Separator, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea, Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
+import { Button, Separator, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea, Card, CardHeader, CardTitle, CardContent } from "@ctesibius/meccs-ui";
 import { Code, Copy, ChevronRight, Settings, Bell, MoreHorizontal, Mail, Printer, Share, Download, Upload, Save, Plus } from "lucide-react";
 import { toast } from "sonner";
 

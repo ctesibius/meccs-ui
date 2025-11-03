@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { cn } from "@meccs-ui/core";
+import { cn } from "@ctesibius/meccs-ui";
 
 interface DashboardLayoutProps {
   children: ReactNode;

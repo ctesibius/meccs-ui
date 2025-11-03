@@ -11,7 +11,7 @@ import {
   ScrollArea,
   Card,
   CardContent
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Code, Copy, Search, Mail, Lock, User, Phone, Calendar, MapPin, DollarSign, Eye } from "lucide-react";
 import { toast } from "sonner";
 
@@ -32,7 +32,7 @@ export const InputShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Input Sizes",
-                  code: `import { Input } from "@meccs-ui/core";
+                  code: `import { Input } from "@ctesibius/meccs-ui";
 
 <Input placeholder="Small input" className="h-8 text-sm" />
 <Input placeholder="Default input" />
@@ -62,7 +62,7 @@ export const InputShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Input Types",
-                  code: `import { Input } from "@meccs-ui/core";
+                  code: `import { Input } from "@ctesibius/meccs-ui";
 
 <Input type="email" placeholder="Email" />
 <Input type="password" placeholder="Password" />
@@ -96,7 +96,7 @@ export const InputShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Input States",
-                  code: `import { Input } from "@meccs-ui/core";
+                  code: `import { Input } from "@ctesibius/meccs-ui";
 
 <Input placeholder="Normal state" />
 <Input placeholder="Disabled" disabled />
@@ -134,7 +134,7 @@ export const InputShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Input with Label",
-                  code: `import { Input, Label } from "@meccs-ui/core";
+                  code: `import { Input, Label } from "@ctesibius/meccs-ui";
 
 <div className="flex flex-col gap-2">
   <Label htmlFor="email">Email</Label>
@@ -175,7 +175,7 @@ export const InputShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Input with Icons",
-                  code: `import { Input } from "@meccs-ui/core";
+                  code: `import { Input } from "@ctesibius/meccs-ui";
 import { Search, Mail, Lock, User, Phone } from "lucide-react";
 
 // Left icon
@@ -266,7 +266,7 @@ import { Search, Mail, Lock, User, Phone } from "lucide-react";
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Input with Button",
-                  code: `import { Input, Button } from "@meccs-ui/core";
+                  code: `import { Input, Button } from "@ctesibius/meccs-ui";
 
 <div className="flex gap-2">
   <Input placeholder="Enter email" className="flex-1" />
@@ -308,7 +308,7 @@ import { Search, Mail, Lock, User, Phone } from "lucide-react";
             <Button size="sm" variant="outline" onClick={() => {
               setCurrentCodeModal({
                 title: "Search Input",
-                code: `import { Input } from "@meccs-ui/core";
+                code: `import { Input } from "@ctesibius/meccs-ui";
 
 <Input
   type="search"
@@ -339,7 +339,7 @@ import { Search, Mail, Lock, User, Phone } from "lucide-react";
             <Button size="sm" variant="outline" onClick={() => {
               setCurrentCodeModal({
                 title: "Date Input",
-                code: `import { Input } from "@meccs-ui/core";
+                code: `import { Input } from "@ctesibius/meccs-ui";
 
 <Input
   type="date"
@@ -370,7 +370,7 @@ import { Search, Mail, Lock, User, Phone } from "lucide-react";
           <Button size="sm" variant="outline" onClick={() => {
             setCurrentCodeModal({
               title: "File Input",
-              code: `import { Input } from "@meccs-ui/core";
+              code: `import { Input } from "@ctesibius/meccs-ui";
 
 <Input
   type="file"

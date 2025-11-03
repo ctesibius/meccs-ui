@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Slider, Label, Input, Button, cn, Card, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea } from "@meccs-ui/core"
-import { useSliderWithInput } from "@meccs-ui/core"
+import { Slider, Label, Input, Button, cn, Card, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea } from "@ctesibius/meccs-ui"
+import { useSliderWithInput } from "@ctesibius/meccs-ui"
 import { MinusIcon, PlusIcon, VolumeX, RefreshCw, RotateCcw, Code, Copy } from "lucide-react"
 import { toast } from "sonner"
 

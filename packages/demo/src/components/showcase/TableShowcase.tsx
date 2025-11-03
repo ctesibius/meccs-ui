@@ -29,7 +29,7 @@ import {
   CardDescription,
   CardContent,
   Checkbox,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Code, ArrowUpDown, ArrowUp, ArrowDown, Search, Filter, Check } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -481,7 +481,7 @@ export const TableShowcase = () => {
                 onClick={() => {
                   setCurrentCodeModal({
                     title: "Basic Table",
-                    code: `import { Table, TableRoot, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@meccs-ui/core";
+                    code: `import { Table, TableRoot, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@ctesibius/meccs-ui";
 
 <TableRoot>
   <Table>
@@ -561,7 +561,7 @@ export const TableShowcase = () => {
                 onClick={() => {
                   setCurrentCodeModal({
                     title: "Striped Rows",
-                    code: `import { Table, TableRoot, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@meccs-ui/core";
+                    code: `import { Table, TableRoot, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@ctesibius/meccs-ui";
 
 <TableRoot>
   <Table>
@@ -627,7 +627,7 @@ export const TableShowcase = () => {
                 onClick={() => {
                   setCurrentCodeModal({
                     title: "Table with Footer",
-                    code: `import { Table, TableRoot, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell } from "@meccs-ui/core";
+                    code: `import { Table, TableRoot, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell } from "@ctesibius/meccs-ui";
 
 <TableRoot>
   <Table>
@@ -719,7 +719,7 @@ export const TableShowcase = () => {
                 onClick={() => {
                   setCurrentCodeModal({
                     title: "Table with Caption",
-                    code: `import { Table, TableRoot, TableHeader, TableBody, TableCaption, TableHead, TableRow, TableCell } from "@meccs-ui/core";
+                    code: `import { Table, TableRoot, TableHeader, TableBody, TableCaption, TableHead, TableRow, TableCell } from "@ctesibius/meccs-ui";
 
 <TableRoot>
   <Table>
@@ -793,7 +793,7 @@ export const TableShowcase = () => {
                 onClick={() => {
                   setCurrentCodeModal({
                     title: "Scrollable Table",
-                    code: `import { Table, TableRoot, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@meccs-ui/core";
+                    code: `import { Table, TableRoot, TableHeader, TableBody, TableHead, TableRow, TableCell } from "@ctesibius/meccs-ui";
 
 <TableRoot className="max-h-96">
   <Table>
@@ -873,7 +873,7 @@ import {
   TableRow,
   TableCell,
   Checkbox,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import {
   flexRender,
   getCoreRowModel,
@@ -1005,7 +1005,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 
 const [searchQuery, setSearchQuery] = useState("");
 const [selectedStatus, setSelectedStatus] = useState("");

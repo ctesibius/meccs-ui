@@ -18,7 +18,7 @@ import {
   ScrollArea,
   Input,
   Separator,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Search } from "lucide-react";
 
 

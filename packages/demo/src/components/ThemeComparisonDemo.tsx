@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useDesignSystem } from '@meccs-ui/core';
+import { useDesignSystem } from '@ctesibius/meccs-ui';
 import { useDemoDesignSystem } from '../contexts/DemoDesignSystemContext';
 import { useTheme } from 'next-themes';
-import { Button } from '@meccs-ui/core';
-import { Card } from '@meccs-ui/core';
-import { Badge } from '@meccs-ui/core';
+import { Button } from '@ctesibius/meccs-ui';
+import { Card } from '@ctesibius/meccs-ui';
+import { Badge } from '@ctesibius/meccs-ui';
 import { Sun, Moon, Palette, Sparkles } from 'lucide-react';
 
 export function ThemeComparisonDemo() {

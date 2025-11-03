@@ -10,7 +10,7 @@ import {
   DialogTitle,
   ScrollArea,
   Button
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Code, Copy, Moon, Sun, Bell, User } from "lucide-react";
 import { toast } from "sonner";
 
@@ -31,7 +31,7 @@ export const SwitchShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Basic Switch",
-                  code: `import { Switch } from "@meccs-ui/core";
+                  code: `import { Switch } from "@ctesibius/meccs-ui";
 
 <Switch />
 <Switch defaultChecked />`
@@ -57,7 +57,7 @@ export const SwitchShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Switch with Label",
-                  code: `import { Switch, Label } from "@meccs-ui/core";
+                  code: `import { Switch, Label } from "@ctesibius/meccs-ui";
 
 <Label className="flex items-center gap-3">
   <Switch id="switch-1" />
@@ -100,7 +100,7 @@ export const SwitchShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Switch States",
-                  code: `import { Switch } from "@meccs-ui/core";
+                  code: `import { Switch } from "@ctesibius/meccs-ui";
 
 <Switch />
 <Switch defaultChecked />
@@ -148,7 +148,7 @@ export const SwitchShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Switch with Icons",
-                  code: `import { Switch, Label } from "@meccs-ui/core";
+                  code: `import { Switch, Label } from "@ctesibius/meccs-ui";
 import { Sun, Moon } from "lucide-react";
 
 <Label className="flex items-center gap-3">
@@ -197,7 +197,7 @@ import { Sun, Moon } from "lucide-react";
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Switch in Card",
-                  code: `import { Switch, Label, Card } from "@meccs-ui/core";
+                  code: `import { Switch, Label, Card } from "@ctesibius/meccs-ui";
 
 <Card className="p-4">
   <div className="flex items-center justify-between">

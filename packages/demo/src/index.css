@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Demo-specific styles only - all typography and color definitions come from @meccs-ui/core */
-/* The library styles are imported in main.tsx via: import "@meccs-ui/core/styles"; */
+/* Demo-specific styles only - all typography and color definitions come from @ctesibius/meccs-ui */
+/* The library styles are imported in main.tsx via: import "@ctesibius/meccs-ui/styles"; */
 /* Library already provides responsive typography (h1-h6) with proper sizing */
 
 @layer base {

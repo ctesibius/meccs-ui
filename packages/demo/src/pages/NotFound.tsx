@@ -1,6 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { Button } from "@meccs-ui/core";
+import { Button } from "@ctesibius/meccs-ui";
 import { Link } from "react-router-dom";
 import { Home, ArrowLeft } from "lucide-react";
 

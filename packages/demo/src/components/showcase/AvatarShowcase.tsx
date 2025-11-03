@@ -21,7 +21,7 @@ import {
   TooltipTrigger,
   TooltipContent,
   Badge,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Code, Copy, MoreHorizontal, Mail, Phone, MapPin, Calendar, User, Building2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -171,7 +171,7 @@ export const AvatarShowcase = () => {
                 onClick={() =>
                   openCodeModal(
                     "Basic Avatar Sizes",
-                    `import { Avatar, AvatarImage, AvatarFallback } from "@meccs-ui/core";
+                    `import { Avatar, AvatarImage, AvatarFallback } from "@ctesibius/meccs-ui";
 
 <Avatar className="h-6 w-6">
   <AvatarImage src="/avatar.jpg" />
@@ -240,7 +240,7 @@ export const AvatarShowcase = () => {
                 onClick={() =>
                   openCodeModal(
                     "Avatar with Fallbacks",
-                    `import { Avatar, AvatarImage, AvatarFallback } from "@meccs-ui/core";
+                    `import { Avatar, AvatarImage, AvatarFallback } from "@ctesibius/meccs-ui";
 
 {/* With image */}
 <Avatar>
@@ -292,7 +292,7 @@ export const AvatarShowcase = () => {
                 onClick={() =>
                   openCodeModal(
                     "Avatar Borders",
-                    `import { Avatar, AvatarImage, AvatarFallback } from "@meccs-ui/core";
+                    `import { Avatar, AvatarImage, AvatarFallback } from "@ctesibius/meccs-ui";
 
 {/* No border */}
 <Avatar className="border-0">
@@ -356,7 +356,7 @@ export const AvatarShowcase = () => {
                 onClick={() =>
                   openCodeModal(
                     "Status Indicators",
-                    `import { Avatar, AvatarImage, AvatarFallback } from "@meccs-ui/core";
+                    `import { Avatar, AvatarImage, AvatarFallback } from "@ctesibius/meccs-ui";
 
 <div className="relative inline-block">
   <Avatar>
@@ -406,7 +406,7 @@ export const AvatarShowcase = () => {
                 onClick={() =>
                   openCodeModal(
                     "Stacked Avatars (Horizontal)",
-                    `import { Avatar, AvatarImage, AvatarFallback } from "@meccs-ui/core";
+                    `import { Avatar, AvatarImage, AvatarFallback } from "@ctesibius/meccs-ui";
 
 <div className="flex -space-x-2">
   <Avatar className="border-2 border-background">
@@ -451,7 +451,7 @@ export const AvatarShowcase = () => {
                 onClick={() =>
                   openCodeModal(
                     "Stacked Avatars (Vertical)",
-                    `import { Avatar, AvatarImage, AvatarFallback } from "@meccs-ui/core";
+                    `import { Avatar, AvatarImage, AvatarFallback } from "@ctesibius/meccs-ui";
 
 <div className="flex flex-col -space-y-2">
   <Avatar className="border-2 border-background">
@@ -558,7 +558,7 @@ export const AvatarShowcase = () => {
                 onClick={() =>
                   openCodeModal(
                     "Avatar Groups with Count",
-                    `import { Avatar, AvatarImage, AvatarFallback } from "@meccs-ui/core";
+                    `import { Avatar, AvatarImage, AvatarFallback } from "@ctesibius/meccs-ui";
 
 <div className="flex -space-x-2">
   {avatars.slice(0, 3).map((avatar) => (
@@ -609,7 +609,7 @@ export const AvatarShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Compact Profile Card",
-                  `import { Card, CardContent, Avatar, AvatarImage, AvatarFallback } from "@meccs-ui/core";
+                  `import { Card, CardContent, Avatar, AvatarImage, AvatarFallback } from "@ctesibius/meccs-ui";
 
 <Card>
   <CardContent className="p-4">
@@ -667,7 +667,7 @@ export const AvatarShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Detailed Profile Card",
-                  `import { Card, CardHeader, CardTitle, CardContent, Avatar, AvatarImage, AvatarFallback, Badge } from "@meccs-ui/core";
+                  `import { Card, CardHeader, CardTitle, CardContent, Avatar, AvatarImage, AvatarFallback, Badge } from "@ctesibius/meccs-ui";
 
 <Card>
   <CardHeader>
@@ -735,7 +735,7 @@ export const AvatarShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Horizontal Profile Card",
-                  `import { Card, CardContent, Avatar, AvatarImage, AvatarFallback } from "@meccs-ui/core";
+                  `import { Card, CardContent, Avatar, AvatarImage, AvatarFallback } from "@ctesibius/meccs-ui";
 
 <Card>
   <CardContent className="p-4">
@@ -793,7 +793,7 @@ export const AvatarShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Profile Card with Actions",
-                  `import { Card, CardHeader, CardTitle, CardContent, CardFooter, Avatar, AvatarImage, AvatarFallback, Button } from "@meccs-ui/core";
+                  `import { Card, CardHeader, CardTitle, CardContent, CardFooter, Avatar, AvatarImage, AvatarFallback, Button } from "@ctesibius/meccs-ui";
 
 <Card>
   <CardHeader>
@@ -872,7 +872,7 @@ export const AvatarShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Avatar List with Tooltips",
-                  `import { Avatar, AvatarImage, AvatarFallback, Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@meccs-ui/core";
+                  `import { Avatar, AvatarImage, AvatarFallback, Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@ctesibius/meccs-ui";
 
 <TooltipProvider>
   <div className="flex gap-2">
@@ -935,7 +935,7 @@ export const AvatarShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Avatar Grid",
-                  `import { Avatar, AvatarImage, AvatarFallback, Card, CardContent } from "@meccs-ui/core";
+                  `import { Avatar, AvatarImage, AvatarFallback, Card, CardContent } from "@ctesibius/meccs-ui";
 
 <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
   {users.map((user) => (
@@ -987,7 +987,7 @@ export const AvatarShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Interactive Overlapping with Hover",
-                  `import { Avatar, AvatarImage, AvatarFallback, Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@meccs-ui/core";
+                  `import { Avatar, AvatarImage, AvatarFallback, Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@ctesibius/meccs-ui";
 
 <TooltipProvider>
   <div className="flex items-center -space-x-2 group">

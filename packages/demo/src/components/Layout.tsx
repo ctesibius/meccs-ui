@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import Logo from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
-import { Tabs, TabsList, TabsTrigger, Button } from "@meccs-ui/core";
+import { Tabs, TabsList, TabsTrigger, Button } from "@ctesibius/meccs-ui";
 
 interface LayoutProps {
   children: React.ReactNode;

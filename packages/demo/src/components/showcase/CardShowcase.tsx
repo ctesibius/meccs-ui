@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
   ScrollArea
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Code, Copy } from "lucide-react";
 import { toast } from "sonner";
 
@@ -34,7 +34,7 @@ export const CardShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Basic Card Structure",
-                  code: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@meccs-ui/core";
+                  code: `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@ctesibius/meccs-ui";
 
 {/* Standard card with all parts */}
 <Card>
@@ -113,7 +113,7 @@ export const CardShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Simple Color Variants",
-                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
+                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@ctesibius/meccs-ui";
 
 {/* Default card */}
 <Card>
@@ -224,7 +224,7 @@ export const CardShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Semantic Color Cards",
-                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
+                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@ctesibius/meccs-ui";
 
 {/* Success card */}
 <Card className="bg-success text-success-foreground">
@@ -323,7 +323,7 @@ export const CardShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Border & Style Variants",
-                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
+                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@ctesibius/meccs-ui";
 
 {/* Card with dashed border */}
 <Card className="border-dashed">
@@ -416,7 +416,7 @@ export const CardShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Shadow Variants",
-                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
+                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@ctesibius/meccs-ui";
 
 {/* No shadow */}
 <Card className="shadow-none">
@@ -527,7 +527,7 @@ export const CardShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Glassmorphism Variants",
-                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
+                  code: `import { Card, CardHeader, CardTitle, CardContent } from "@ctesibius/meccs-ui";
 
 {/* Basic glass using .glass utility */}
 <Card className="glass">
@@ -622,7 +622,7 @@ export const CardShowcase = () => {
           <Button size="sm" variant="outline" onClick={() => {
             setCurrentCodeModal({
               title: "Advanced Glassmorphism (iOS 16)",
-              code: `import { Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
+              code: `import { Card, CardHeader, CardTitle, CardContent } from "@ctesibius/meccs-ui";
 
 {/* Frosted glass with higher opacity */}
 <Card className="bg-card/70 backdrop-blur-2xl border border-border/30">
@@ -697,7 +697,7 @@ export const CardShowcase = () => {
           <Button size="sm" variant="outline" onClick={() => {
             setCurrentCodeModal({
               title: "Interactive Card Variants",
-              code: `import { Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
+              code: `import { Card, CardHeader, CardTitle, CardContent } from "@ctesibius/meccs-ui";
 
 {/* Hover effects */}
 <Card className="transition-all hover:shadow-lg hover:scale-[1.02] cursor-pointer">

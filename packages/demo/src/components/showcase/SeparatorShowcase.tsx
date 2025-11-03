@@ -13,7 +13,7 @@ import {
   CardContent,
   CardDescription,
   CardFooter
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Code, Copy } from "lucide-react";
 import { toast } from "sonner";
 
@@ -33,7 +33,7 @@ export const SeparatorShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Basic Variants",
-                  code: `import { Separator } from "@meccs-ui/core";
+                  code: `import { Separator } from "@ctesibius/meccs-ui";
 
 {/* Default - gradient fade effect */}
 <Separator />
@@ -75,7 +75,7 @@ export const SeparatorShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Shadow Variants",
-                  code: `import { Separator } from "@meccs-ui/core";
+                  code: `import { Separator } from "@ctesibius/meccs-ui";
 
 {/* Outer shadow */}
 <Separator variant="shadow-outset" />
@@ -117,7 +117,7 @@ export const SeparatorShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Border Style Variants",
-                  code: `import { Separator } from "@meccs-ui/core";
+                  code: `import { Separator } from "@ctesibius/meccs-ui";
 
 {/* Dotted */}
 <Separator variant="dotted" />
@@ -159,7 +159,7 @@ export const SeparatorShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Effect Variants",
-                  code: `import { Separator } from "@meccs-ui/core";
+                  code: `import { Separator } from "@ctesibius/meccs-ui";
 
 {/* Gradient */}
 <Separator variant="gradient" />
@@ -214,7 +214,7 @@ export const SeparatorShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Decorative Variants",
-                  code: `import { Separator } from "@meccs-ui/core";
+                  code: `import { Separator } from "@ctesibius/meccs-ui";
 
 {/* Arrow down */}
 <Separator variant="arrow-down" />
@@ -275,7 +275,7 @@ export const SeparatorShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Orientation Examples",
-                  code: `import { Separator } from "@meccs-ui/core";
+                  code: `import { Separator } from "@ctesibius/meccs-ui";
 
 {/* Horizontal (default) */}
 <Separator />
@@ -336,7 +336,7 @@ export const SeparatorShowcase = () => {
               <Button size="sm" variant="outline" onClick={() => {
                 setCurrentCodeModal({
                   title: "Colored Variants",
-                  code: `import { Separator } from "@meccs-ui/core";
+                  code: `import { Separator } from "@ctesibius/meccs-ui";
 
 {/* Primary color */}
 <Separator className="bg-primary" />
@@ -394,7 +394,7 @@ export const SeparatorShowcase = () => {
           <Button size="sm" variant="outline" onClick={() => {
             setCurrentCodeModal({
               title: "In Context Examples",
-              code: `import { Separator, Card, CardHeader, CardTitle, CardContent, CardFooter } from "@meccs-ui/core";
+              code: `import { Separator, Card, CardHeader, CardTitle, CardContent, CardFooter } from "@ctesibius/meccs-ui";
 
 {/* Separator in card */}
 <Card>
@@ -504,7 +504,7 @@ export const SeparatorShowcase = () => {
           <Button size="sm" variant="outline" onClick={() => {
             setCurrentCodeModal({
               title: "Combined Effects",
-              code: `import { Separator } from "@meccs-ui/core";
+              code: `import { Separator } from "@ctesibius/meccs-ui";
 
 {/* Thick with color */}
 <Separator variant="thick" className="bg-primary" />

@@ -18,7 +18,7 @@ import {
   Dialog,
   DialogContent,
   ScrollArea,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import {
   CopyPlus,
   Bolt,
@@ -38,8 +38,8 @@ import { Code, Copy } from "lucide-react";
 import { toast } from "sonner";
 
 const dropdownCodes = {
-  basic: `import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Button } from "@meccs-ui/core";
+  basic: `import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@ctesibius/meccs-ui";
+import { Button } from "@ctesibius/meccs-ui";
 import { ChevronDown } from "lucide-react";
 
 <DropdownMenu>
@@ -53,8 +53,8 @@ import { ChevronDown } from "lucide-react";
   </DropdownMenuContent>
 </DropdownMenu>`,
 
-  sameWidth: `import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Button } from "@meccs-ui/core";
+  sameWidth: `import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@ctesibius/meccs-ui";
+import { Button } from "@ctesibius/meccs-ui";
 import { ChevronDown } from "lucide-react";
 
 <DropdownMenu>
@@ -68,8 +68,8 @@ import { ChevronDown } from "lucide-react";
   </DropdownMenuContent>
 </DropdownMenu>`,
 
-  withIcons: `import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Button } from "@meccs-ui/core";
+  withIcons: `import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@ctesibius/meccs-ui";
+import { Button } from "@ctesibius/meccs-ui";
 import { User, Mail, LogOut } from "lucide-react";
 
 <DropdownMenu>
@@ -92,8 +92,8 @@ import { User, Mail, LogOut } from "lucide-react";
   </DropdownMenuContent>
 </DropdownMenu>`,
 
-  grouped: `import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Button } from "@meccs-ui/core";
+  grouped: `import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@ctesibius/meccs-ui";
+import { Button } from "@ctesibius/meccs-ui";
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
@@ -111,8 +111,8 @@ import { Button } from "@meccs-ui/core";
   </DropdownMenuContent>
 </DropdownMenu>`,
 
-  labeledGrouped: `import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Button } from "@meccs-ui/core";
+  labeledGrouped: `import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@ctesibius/meccs-ui";
+import { Button } from "@ctesibius/meccs-ui";
 import { CopyPlus, Bolt, Layers2, Files, Trash2 } from "lucide-react";
 
 <DropdownMenu>
@@ -151,8 +151,8 @@ import { CopyPlus, Bolt, Layers2, Files, Trash2 } from "lucide-react";
 </DropdownMenu>`,
 
   checkboxes: `import { useState } from "react";
-import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Button } from "@meccs-ui/core";
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "@ctesibius/meccs-ui";
+import { Button } from "@ctesibius/meccs-ui";
 
 function Example() {
   const [checked, setChecked] = useState(false);
@@ -174,8 +174,8 @@ function Example() {
   );
 }`,
 
-  radio: `import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Button } from "@meccs-ui/core";
+  radio: `import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@ctesibius/meccs-ui";
+import { Button } from "@ctesibius/meccs-ui";
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
@@ -190,8 +190,8 @@ import { Button } from "@meccs-ui/core";
   </DropdownMenuContent>
 </DropdownMenu>`,
 
-  richMenu: `import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Button } from "@meccs-ui/core";
+  richMenu: `import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@ctesibius/meccs-ui";
+import { Button } from "@ctesibius/meccs-ui";
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>

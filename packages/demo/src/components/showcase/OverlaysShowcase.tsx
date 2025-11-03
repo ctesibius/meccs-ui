@@ -29,7 +29,7 @@ import {
   Input,
   Label,
   Textarea,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Code, Copy, Settings, Info, AlertTriangle, Trash2, Save, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -65,7 +65,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Basic Popover",
-                  `import { Popover, PopoverTrigger, PopoverContent, Button } from "@meccs-ui/core";
+                  `import { Popover, PopoverTrigger, PopoverContent, Button } from "@ctesibius/meccs-ui";
 
 <Popover>
   <PopoverTrigger asChild>
@@ -112,7 +112,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Popover Placements",
-                  `import { Popover, PopoverTrigger, PopoverContent, Button } from "@meccs-ui/core";
+                  `import { Popover, PopoverTrigger, PopoverContent, Button } from "@ctesibius/meccs-ui";
 
 {/* Top */}
 <Popover>
@@ -215,7 +215,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Popover with Form",
-                  `import { Popover, PopoverTrigger, PopoverContent, Input, Label, Button } from "@meccs-ui/core";
+                  `import { Popover, PopoverTrigger, PopoverContent, Input, Label, Button } from "@ctesibius/meccs-ui";
 
 <Popover>
   <PopoverTrigger asChild>
@@ -281,7 +281,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Popover without Arrow",
-                  `import { Popover, PopoverTrigger, PopoverContent, Button } from "@meccs-ui/core";
+                  `import { Popover, PopoverTrigger, PopoverContent, Button } from "@ctesibius/meccs-ui";
 
 <Popover>
   <PopoverTrigger asChild>
@@ -338,7 +338,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Basic Dialog",
-                  `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, Button } from "@meccs-ui/core";
+                  `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, Button } from "@ctesibius/meccs-ui";
 
 <Dialog>
   <DialogTrigger asChild>
@@ -397,7 +397,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Dialog with Form",
-                  `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogFooter, Input, Label, Button } from "@meccs-ui/core";
+                  `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogFooter, Input, Label, Button } from "@ctesibius/meccs-ui";
 
 <Dialog>
   <DialogTrigger asChild>
@@ -472,7 +472,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Dialog Sizes",
-                  `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, Button } from "@meccs-ui/core";
+                  `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, Button } from "@ctesibius/meccs-ui";
 
 {/* Small Dialog */}
 <Dialog>
@@ -574,7 +574,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Dialog with Rich Content",
-                  `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, Textarea, Label, DialogFooter, Button } from "@meccs-ui/core";
+                  `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, Textarea, Label, DialogFooter, Button } from "@ctesibius/meccs-ui";
 
 <Dialog>
   <DialogTrigger asChild>
@@ -662,7 +662,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Basic AlertDialog",
-                  `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel, Button } from "@meccs-ui/core";
+                  `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel, Button } from "@ctesibius/meccs-ui";
 
 <AlertDialog>
   <AlertDialogTrigger asChild>
@@ -723,7 +723,7 @@ export const OverlaysShowcase = () => {
               onClick={() =>
                 openCodeModal(
                   "Destructive AlertDialog",
-                  `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel, Button } from "@meccs-ui/core";
+                  `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel, Button } from "@ctesibius/meccs-ui";
 import { Trash2 } from "lucide-react";
 
 <AlertDialog>
@@ -796,7 +796,7 @@ import { Trash2 } from "lucide-react";
               onClick={() =>
                 openCodeModal(
                   "Informational AlertDialog",
-                  `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, Button } from "@meccs-ui/core";
+                  `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, Button } from "@ctesibius/meccs-ui";
 import { Info } from "lucide-react";
 
 <AlertDialog>
@@ -865,7 +865,7 @@ import { Info } from "lucide-react";
               onClick={() =>
                 openCodeModal(
                   "AlertDialog without Cancel",
-                  `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, Button } from "@meccs-ui/core";
+                  `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, Button } from "@ctesibius/meccs-ui";
 
 <AlertDialog>
   <AlertDialogTrigger asChild>

@@ -1,13 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
-import { useDesignSystem } from '@meccs-ui/core';
+import { useDesignSystem } from '@ctesibius/meccs-ui';
 import { useTheme } from 'next-themes';
-import { Button } from '@meccs-ui/core';
-import { Label } from '@meccs-ui/core';
-import { ColorPicker } from '@meccs-ui/core';
-import { Card } from '@meccs-ui/core';
-import { Popover, PopoverContent, PopoverTrigger } from '@meccs-ui/core';
+import { Button } from '@ctesibius/meccs-ui';
+import { Label } from '@ctesibius/meccs-ui';
+import { ColorPicker } from '@ctesibius/meccs-ui';
+import { Card } from '@ctesibius/meccs-ui';
+import { Popover, PopoverContent, PopoverTrigger } from '@ctesibius/meccs-ui';
 import { Shuffle, RotateCcw, Palette, Sparkles, Copy, Download, Eye, EyeOff, ChevronRight, Sun, Moon } from 'lucide-react';
-import { Separator } from '@meccs-ui/core';
+import { Separator } from '@ctesibius/meccs-ui';
 
 const presetColors = [
   { name: 'Purple', hue: 262, lightness: 0.6, chroma: 0.15 },

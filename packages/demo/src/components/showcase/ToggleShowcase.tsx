@@ -14,7 +14,7 @@ import {
   CardHeader,
   CardTitle,
   CardContent
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { Code, Copy, Bold, Italic, Underline, AlignLeft, AlignCenter, AlignRight, AlignJustify, Moon, Sun } from "lucide-react";
 import { toast } from "sonner";
 
@@ -36,7 +36,7 @@ export const ToggleShowcase = () => {
                 <Button size="sm" variant="outline" onClick={() => {
                   setCurrentCodeModal({
                     title: "Default Toggle",
-                    code: `import { Toggle } from "@meccs-ui/core";
+                    code: `import { Toggle } from "@ctesibius/meccs-ui";
 
 <Toggle>Toggle</Toggle>
 <Toggle>Active Toggle</Toggle>`
@@ -66,7 +66,7 @@ export const ToggleShowcase = () => {
                 <Button size="sm" variant="outline" onClick={() => {
                   setCurrentCodeModal({
                     title: "Outline Toggle",
-                    code: `import { Toggle } from "@meccs-ui/core";
+                    code: `import { Toggle } from "@ctesibius/meccs-ui";
 
 <Toggle variant="outline">Outline Toggle</Toggle>
 <Toggle variant="outline" defaultPressed>Toggled</Toggle>`
@@ -96,7 +96,7 @@ export const ToggleShowcase = () => {
                 <Button size="sm" variant="outline" onClick={() => {
                   setCurrentCodeModal({
                     title: "Toggle Sizes",
-                    code: `import { Toggle } from "@meccs-ui/core";
+                    code: `import { Toggle } from "@ctesibius/meccs-ui";
 
 <Toggle size="sm">Small</Toggle>
 <Toggle size="default">Default</Toggle>
@@ -128,7 +128,7 @@ export const ToggleShowcase = () => {
                 <Button size="sm" variant="outline" onClick={() => {
                   setCurrentCodeModal({
                     title: "Icon Toggles",
-                    code: `import { Toggle } from "@meccs-ui/core";
+                    code: `import { Toggle } from "@ctesibius/meccs-ui";
 import { Bold, Italic, Underline } from "lucide-react";
 
 <Toggle variant="outline" aria-label="Toggle bold">
@@ -179,7 +179,7 @@ import { Bold, Italic, Underline } from "lucide-react";
                 <Button size="sm" variant="outline" onClick={() => {
                   setCurrentCodeModal({
                     title: "Toggle Group Single Selection",
-                    code: `import { ToggleGroup, ToggleGroupItem } from "@meccs-ui/core";
+                    code: `import { ToggleGroup, ToggleGroupItem } from "@ctesibius/meccs-ui";
 
 <ToggleGroup type="single" defaultValue="center">
   <ToggleGroupItem value="left">
@@ -230,7 +230,7 @@ import { Bold, Italic, Underline } from "lucide-react";
                 <Button size="sm" variant="outline" onClick={() => {
                   setCurrentCodeModal({
                     title: "Toggle Group Multiple Selection",
-                    code: `import { ToggleGroup, ToggleGroupItem } from "@meccs-ui/core";
+                    code: `import { ToggleGroup, ToggleGroupItem } from "@ctesibius/meccs-ui";
 
 <ToggleGroup type="multiple" defaultValue={["bold"]}>
   <ToggleGroupItem value="bold">
@@ -278,7 +278,7 @@ import { Bold, Italic, Underline } from "lucide-react";
                 <Button size="sm" variant="outline" onClick={() => {
                   setCurrentCodeModal({
                     title: "Toggle Group with Text",
-                    code: `import { ToggleGroup, ToggleGroupItem } from "@meccs-ui/core";
+                    code: `import { ToggleGroup, ToggleGroupItem } from "@ctesibius/meccs-ui";
 
 <ToggleGroup type="single" defaultValue="week">
   <ToggleGroupItem value="day">Day</ToggleGroupItem>
@@ -314,7 +314,7 @@ import { Bold, Italic, Underline } from "lucide-react";
                 <Button size="sm" variant="outline" onClick={() => {
                   setCurrentCodeModal({
                     title: "Theme Toggle",
-                    code: `import { Toggle } from "@meccs-ui/core";
+                    code: `import { Toggle } from "@ctesibius/meccs-ui";
 import { Moon, Sun } from "lucide-react";
 
 <Toggle variant="outline" defaultPressed aria-label="Toggle theme">

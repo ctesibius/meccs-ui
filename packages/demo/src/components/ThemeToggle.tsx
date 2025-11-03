@@ -1,5 +1,5 @@
 import { Moon, Sun, Monitor } from "lucide-react";
-import { Button } from "@meccs-ui/core";
+import { Button } from "@ctesibius/meccs-ui";
 import { useTheme } from "next-themes";
 
 export function ThemeToggle() {

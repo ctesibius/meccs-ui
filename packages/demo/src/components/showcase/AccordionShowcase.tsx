@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Accordion, AccordionContent, AccordionItem, AccordionTrigger, Separator, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea, Card, CardHeader, CardTitle, CardContent } from "@meccs-ui/core";
+import { Button, Accordion, AccordionContent, AccordionItem, AccordionTrigger, Separator, Dialog, DialogContent, DialogHeader, DialogTitle, ScrollArea, Card, CardHeader, CardTitle, CardContent } from "@ctesibius/meccs-ui";
 import { Code } from "lucide-react";
 import { Settings, Shield, FileText, Package } from "lucide-react";
 import { toast } from "sonner";
@@ -25,7 +25,7 @@ export const AccordionShowcase = () => {
               onClick={() => {
                 setCurrentCodeModal({
                   title: "Accordion with Chevron",
-                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
 
 <Accordion type="single" collapsible>
   <AccordionItem value="item-1">
@@ -86,7 +86,7 @@ export const AccordionShowcase = () => {
               onClick={() => {
                 setCurrentCodeModal({
                   title: "Accordion with Left Chevron",
-                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
 
 <Accordion type="single" collapsible indicatorPosition="left">
   <AccordionItem value="item-1">
@@ -133,7 +133,7 @@ export const AccordionShowcase = () => {
               onClick={() => {
                 setCurrentCodeModal({
                   title: "Accordion with Plus-Minus",
-                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
 
 <Accordion type="single" collapsible indicatorType="plus-minus">
   <AccordionItem value="item-1">
@@ -180,7 +180,7 @@ export const AccordionShowcase = () => {
               onClick={() => {
                 setCurrentCodeModal({
                   title: "Accordion with Left Plus-Minus",
-                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
 
 <Accordion type="single" collapsible indicatorType="plus-minus" indicatorPosition="left">
   <AccordionItem value="item-1">
@@ -235,7 +235,7 @@ export const AccordionShowcase = () => {
               onClick={() => {
                 setCurrentCodeModal({
                   title: "Accordion with Icons",
-                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
 import { Settings, Shield } from "lucide-react";
 
 <Accordion type="single" collapsible showIcon>
@@ -281,7 +281,7 @@ import { Settings, Shield } from "lucide-react";
               onClick={() => {
                 setCurrentCodeModal({
                   title: "Accordion with Sub-header",
-                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
 
 <Accordion type="single" collapsible>
   <AccordionItem value="item-1">
@@ -330,7 +330,7 @@ import { Settings, Shield } from "lucide-react";
               onClick={() => {
                 setCurrentCodeModal({
                   title: "Ghost Accordion",
-                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
 
 <Accordion type="single" collapsible variant="ghost">
   <AccordionItem value="item-1">
@@ -391,7 +391,7 @@ import { Settings, Shield } from "lucide-react";
               onClick={() => {
                 setCurrentCodeModal({
                   title: "Divider Accordion",
-                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
 
 <Accordion type="single" collapsible variant="divider">
   <AccordionItem value="item-1">
@@ -446,7 +446,7 @@ import { Settings, Shield } from "lucide-react";
               onClick={() => {
                 setCurrentCodeModal({
                   title: "Tree Accordion - Automatic Indentation",
-                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
+                  code: `import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
 
 // Tree variant automatically handles indentation for infinite nesting levels
 // Just nest AccordionItem components - indentation and selected-state styling are built in!

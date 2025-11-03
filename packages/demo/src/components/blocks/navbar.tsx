@@ -17,7 +17,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { useTheme } from "next-themes";
 
 interface NavbarProps {

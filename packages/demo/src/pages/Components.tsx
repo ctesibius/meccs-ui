@@ -18,36 +18,36 @@ import { AvatarShowcase } from "../components/showcase/AvatarShowcase";
 import { TooltipShowcase } from "../components/showcase/TooltipShowcase";
 import { TableShowcase } from "../components/showcase/TableShowcase";
 import { OverlaysShowcase } from "../components/showcase/OverlaysShowcase";
-import { Button } from "@meccs-ui/core";
+import { Button } from "@ctesibius/meccs-ui";
 import { Settings, Package, ChevronRight, Home, HomeIcon } from "lucide-react";
-import { useDesignSystem } from "@meccs-ui/core";
+import { useDesignSystem } from "@ctesibius/meccs-ui";
 import { Layout } from "../components/Layout";
-import { Card } from "@meccs-ui/core";
-import { Badge } from "@meccs-ui/core";
-import { Separator } from "@meccs-ui/core";
-import { ScrollArea } from "@meccs-ui/core";
-import { Input } from "@meccs-ui/core";
-import { Label } from "@meccs-ui/core";
-import { Switch } from "@meccs-ui/core";
-import { Checkbox } from "@meccs-ui/core";
-import { RadioGroup, RadioGroupItem } from "@meccs-ui/core";
-import { Slider } from "@meccs-ui/core";
-import { Progress } from "@meccs-ui/core";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@meccs-ui/core";
-import { Avatar, AvatarFallback, AvatarImage } from "@meccs-ui/core";
-import { Alert, AlertDescription, AlertTitle } from "@meccs-ui/core";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@meccs-ui/core";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@meccs-ui/core";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@meccs-ui/core";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@meccs-ui/core";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@meccs-ui/core";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@meccs-ui/core";
+import { Card } from "@ctesibius/meccs-ui";
+import { Badge } from "@ctesibius/meccs-ui";
+import { Separator } from "@ctesibius/meccs-ui";
+import { ScrollArea } from "@ctesibius/meccs-ui";
+import { Input } from "@ctesibius/meccs-ui";
+import { Label } from "@ctesibius/meccs-ui";
+import { Switch } from "@ctesibius/meccs-ui";
+import { Checkbox } from "@ctesibius/meccs-ui";
+import { RadioGroup, RadioGroupItem } from "@ctesibius/meccs-ui";
+import { Slider } from "@ctesibius/meccs-ui";
+import { Progress } from "@ctesibius/meccs-ui";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ctesibius/meccs-ui";
+import { Avatar, AvatarFallback, AvatarImage } from "@ctesibius/meccs-ui";
+import { Alert, AlertDescription, AlertTitle } from "@ctesibius/meccs-ui";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@ctesibius/meccs-ui";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ctesibius/meccs-ui";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@ctesibius/meccs-ui";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@ctesibius/meccs-ui";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@ctesibius/meccs-ui";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@ctesibius/meccs-ui";
 import { toast } from "sonner";
-import { Toggle } from "@meccs-ui/core";
-import { Skeleton } from "@meccs-ui/core";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@meccs-ui/core";
-import { Popover, PopoverContent, PopoverTrigger } from "@meccs-ui/core";
-import { Textarea } from "@meccs-ui/core";
+import { Toggle } from "@ctesibius/meccs-ui";
+import { Skeleton } from "@ctesibius/meccs-ui";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@ctesibius/meccs-ui";
+import { Popover, PopoverContent, PopoverTrigger } from "@ctesibius/meccs-ui";
+import { Textarea } from "@ctesibius/meccs-ui";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -55,7 +55,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 // Removed CodeModal - using library Dialog instead
 import {
   Play, Pause, Heart, Star, Sparkles, Zap, Rocket, Bell, User, Mail, Lock, Search, Upload,

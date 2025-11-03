@@ -1,6 +1,6 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@meccs-ui/core";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@ctesibius/meccs-ui";
 import { Copy, X } from "lucide-react";
-import { Button } from "@meccs-ui/core";
+import { Button } from "@ctesibius/meccs-ui";
 import { useState } from "react";
 
 interface CodeModalProps {

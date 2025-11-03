@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Label } from "@meccs-ui/core";
+import { Label } from "@ctesibius/meccs-ui";
 
 interface ComponentDemoProps {
   label: string;

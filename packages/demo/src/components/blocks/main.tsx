@@ -23,7 +23,7 @@ import {
   AreaChart,
   DonutChart,
   BarList,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import {
   TrendingUp,
   Users,

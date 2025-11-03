@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Button, Card, Dialog, DialogContent, ScrollArea, SelectLabel, SelectGroup } from "@meccs-ui/core";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Button, Card, Dialog, DialogContent, ScrollArea, SelectLabel, SelectGroup } from "@ctesibius/meccs-ui";
 import { Code, Copy } from "lucide-react";
 import { toast } from "sonner";
 
 const selectCodes = {
-  basic: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@meccs-ui/core";
+  basic: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ctesibius/meccs-ui";
 
 <Select defaultValue="option1">
   <SelectTrigger>
@@ -17,7 +17,7 @@ const selectCodes = {
   </SelectContent>
 </Select>`,
 
-  withPlaceholder: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@meccs-ui/core";
+  withPlaceholder: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ctesibius/meccs-ui";
 
 <Select>
   <SelectTrigger>
@@ -29,7 +29,7 @@ const selectCodes = {
   </SelectContent>
 </Select>`,
 
-  withGroups: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel } from "@meccs-ui/core";
+  withGroups: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, SelectGroup, SelectLabel } from "@ctesibius/meccs-ui";
 
 <Select defaultValue="fruit1">
   <SelectTrigger>
@@ -51,7 +51,7 @@ const selectCodes = {
   </SelectContent>
 </Select>`,
 
-  disabled: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@meccs-ui/core";
+  disabled: `import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ctesibius/meccs-ui";
 
 <Select defaultValue="option1" disabled>
   <SelectTrigger>

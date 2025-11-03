@@ -21,7 +21,7 @@ import {
   Dialog,
   DialogContent,
   ScrollArea,
-} from "@meccs-ui/core";
+} from "@ctesibius/meccs-ui";
 import { HomeIcon, ComponentIcon, DatabaseIcon } from "lucide-react";
 import { Code, Copy } from "lucide-react";
 import { toast } from "sonner";
@@ -34,7 +34,7 @@ const breadcrumbCodes = {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@meccs-ui/core"
+} from "@ctesibius/meccs-ui"
 
 <Breadcrumb>
   <BreadcrumbList>
@@ -60,13 +60,13 @@ const breadcrumbCodes = {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@meccs-ui/core"
+} from "@ctesibius/meccs-ui"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@meccs-ui/core"
+} from "@ctesibius/meccs-ui"
 
 <Breadcrumb>
   <BreadcrumbList>
@@ -111,7 +111,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@meccs-ui/core"
+} from "@ctesibius/meccs-ui"
 import { HomeIcon } from "lucide-react"
 
 <Breadcrumb>
@@ -140,7 +140,7 @@ import { HomeIcon } from "lucide-react"
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@meccs-ui/core"
+} from "@ctesibius/meccs-ui"
 import { HomeIcon, ComponentIcon } from "lucide-react"
 
 <Breadcrumb>
@@ -172,7 +172,7 @@ import { HomeIcon, ComponentIcon } from "lucide-react"
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@meccs-ui/core"
+} from "@ctesibius/meccs-ui"
 import { HomeIcon } from "lucide-react"
 
 <Breadcrumb>
@@ -201,7 +201,7 @@ import { HomeIcon } from "lucide-react"
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@meccs-ui/core"
+} from "@ctesibius/meccs-ui"
 import { HomeIcon } from "lucide-react"
 
 <Breadcrumb>
@@ -230,7 +230,7 @@ import { HomeIcon } from "lucide-react"
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@meccs-ui/core"
+} from "@ctesibius/meccs-ui"
 import { HomeIcon } from "lucide-react"
 
 <Breadcrumb>
@@ -258,8 +258,8 @@ import { HomeIcon } from "lucide-react"
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbSeparator,
-} from "@meccs-ui/core"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@meccs-ui/core"
+} from "@ctesibius/meccs-ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ctesibius/meccs-ui"
 import { DatabaseIcon } from "lucide-react"
 
 <Breadcrumb>
