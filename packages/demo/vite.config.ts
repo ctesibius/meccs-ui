@@ -16,6 +16,14 @@ export default defineConfig({
       "@ctesibius/meccs-ui/styles": stylesPath,
     },
   },
+  optimizeDeps: {
+    include: ["@ctesibius/meccs-ui"],
+  },
+  build: {
+    commonjsOptions: {
+      include: [/@ctesibius\/meccs-ui/, /node_modules/],
+    },
+  },
   server: {
     host: "::",
     port: 8080,
