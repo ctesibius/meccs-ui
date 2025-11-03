@@ -1,6 +1,5 @@
 {
-  "buildCommand": "cd packages/demo && npm run build",
-  "outputDirectory": "packages/demo/dist",
-  "installCommand": "cd packages/demo && npm install"
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
 }
 
