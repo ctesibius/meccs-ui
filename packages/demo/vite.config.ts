@@ -15,26 +15,6 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
       "@ctesibius/meccs-ui/styles": stylesPath,
     },
-    preserveSymlinks: false,
-    dedupe: ["@ctesibius/meccs-ui"],
-    conditions: ["import", "module", "browser", "default"],
-  },
-  optimizeDeps: {
-    include: ["@ctesibius/meccs-ui"],
-    esbuildOptions: {
-      resolveExtensions: [".js", ".jsx", ".ts", ".tsx", ".mjs"],
-    },
-  },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: undefined,
-      },
-    },
-    commonjsOptions: {
-      exclude: [/@ctesibius\/meccs-ui/],
-      transformMixedEsModules: true,
-    },
   },
   server: {
     host: "::",
