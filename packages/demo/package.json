@@ -6,11 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:deploy": "npm pkg set dependencies.@ctesibius/meccs-ui=^1.0.5 && npm install && vite build",
+    "build:deploy": "npm pkg set dependencies.@ctesibius/meccs-ui=^1.0.6 && npm install && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
     "use:local": "npm pkg set dependencies.@ctesibius/meccs-ui=* && cd ../.. && npm install && cd packages/demo",
-    "use:published": "npm pkg set dependencies.@ctesibius/meccs-ui=^1.0.5 && npm install"
+    "use:published": "npm pkg set dependencies.@ctesibius/meccs-ui=^1.0.6 && npm install"
   },
   "dependencies": {
     "@ctesibius/meccs-ui": "^1.0.5",

@@ -1,6 +1,6 @@
 {
   "name": "@ctesibius/meccs-ui",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "A comprehensive, customizable design system for SaaS applications",
   "type": "module",
   "main": "./dist/index.es.js",
@@ -10,7 +10,8 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.es.js",
-      "require": "./dist/index.cjs.js"
+      "require": "./dist/index.cjs.js",
+      "default": "./dist/index.es.js"
     },
     "./styles": "./dist/style.css"
   },

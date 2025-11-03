@@ -17,6 +17,7 @@ export default defineConfig({
     },
     preserveSymlinks: false,
     dedupe: ["@ctesibius/meccs-ui"],
+    conditions: ["import", "module", "browser", "default"],
   },
   optimizeDeps: {
     include: ["@ctesibius/meccs-ui"],
