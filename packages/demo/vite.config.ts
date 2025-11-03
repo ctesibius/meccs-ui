@@ -15,13 +15,18 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
       "@ctesibius/meccs-ui/styles": stylesPath,
     },
+    preserveSymlinks: false,
   },
   optimizeDeps: {
     include: ["@ctesibius/meccs-ui"],
+    esbuildOptions: {
+      resolveExtensions: [".js", ".jsx", ".ts", ".tsx", ".mjs"],
+    },
   },
   build: {
     commonjsOptions: {
       include: [/@ctesibius\/meccs-ui/, /node_modules/],
+      transformMixedEsModules: true,
     },
   },
   server: {
