@@ -1,4 +1,5 @@
 {
-  "buildCommand": "cd packages/demo && npm install && npm run build",
+  "installCommand": "echo 'Installing in packages/demo instead'",
+  "buildCommand": "cd packages/demo && echo \"//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}\" > .npmrc && echo \"@ctesibius:registry=https://npm.pkg.github.com\" >> .npmrc && npm install && npm run build",
   "outputDirectory": "packages/demo/dist"
 }
