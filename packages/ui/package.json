@@ -11,6 +11,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.es.js",
       "require": "./dist/index.cjs.js",
+      "browser": "./dist/index.es.js",
       "default": "./dist/index.es.js"
     },
     "./styles": "./dist/style.css"
