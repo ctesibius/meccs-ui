@@ -166,7 +166,7 @@ const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuItemProps>
       ref={ref}
       className={cn(
         "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors",
-        "focus:bg-accent focus:text-accent-foreground",
+        "hover:bg-muted focus:bg-accent focus:text-accent-foreground",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         disabled && "pointer-events-none opacity-50",
         inset && "pl-8",
@@ -196,7 +196,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<HTMLDivElement, DropdownMenuCh
         ref={ref}
         className={cn(
           "relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none transition-colors",
-          "focus:bg-accent focus:text-accent-foreground",
+          "hover:bg-muted focus:bg-accent focus:text-accent-foreground",
           className
         )}
         onClick={handleClick}
@@ -222,7 +222,7 @@ const DropdownMenuRadioItem = React.forwardRef<HTMLDivElement, DropdownMenuRadio
       ref={ref}
       className={cn(
         "relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none transition-colors",
-        "focus:bg-accent focus:text-accent-foreground",
+        "hover:bg-muted focus:bg-accent focus:text-accent-foreground",
         className
       )}
       {...props}
@@ -323,8 +323,8 @@ const DropdownMenuSubTrigger = React.forwardRef<HTMLDivElement, DropdownMenuSubT
       <div
         ref={ref}
         className={cn(
-          "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none",
-          "focus:bg-accent",
+          "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors",
+          "hover:bg-muted focus:bg-accent",
           className
         )}
         onClick={handleClick}

@@ -4,19 +4,23 @@
   "version": "1.0.0",
   "type": "module",
   "workspaces": [
-    "packages/ui"
+    "packages/ui",
+    "packages/local",
+    "packages/demo"
   ],
   "scripts": {
     "dev": "npm run dev --workspace=packages/demo",
     "dev:demo": "npm run dev --workspace=packages/demo",
+    "dev:local": "npm run dev --workspace=packages/local",
     "dev:ui": "npm run dev --workspace=packages/ui",
-    "dev:local": "npm run build --workspace=packages/ui && npm run dev --workspace=packages/demo",
     "build": "npm run build --workspace=packages/ui && npm run build --workspace=packages/demo",
     "build:ui": "npm run build --workspace=packages/ui",
     "build:demo": "npm run build --workspace=packages/demo",
     "lint": "eslint .",
     "preview": "npm run preview --workspace=packages/demo",
-    "type-check": "npm run type-check --workspace=packages/ui"
+    "type-check": "npm run type-check --workspace=packages/ui",
+    "storybook": "npm run storybook --workspace=packages/ui",
+    "build-storybook": "npm run build-storybook --workspace=packages/ui"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

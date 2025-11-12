@@ -107,8 +107,8 @@
     --glass: oklch(0.98 0 0 / 0.8);
     --glass-border: oklch(0.98 0 0 / 0.2);
 
-    /* Sidebar Colors - OKLCH - OpenAI Theme (Light Panel) */
-    --sidebar-background: oklch(0.98 0 0);
+    /* Sidebar Colors - OKLCH - OpenAI Theme (Light Panel) - Darker than main background */
+    --sidebar-background: oklch(0.90 0 0);
     --sidebar-foreground: oklch(0.13 0 0);
     --sidebar-primary: oklch(0.75 0.15 240);
     --sidebar-primary-foreground: oklch(0.13 0 0);
@@ -196,7 +196,7 @@
     --popover: oklch(0.25 0 0);
     --popover-foreground: oklch(0.98 0 0);
 
-    --muted: oklch(0.28 0 0);
+    --muted: oklch(0.26 0 0);
     --muted-foreground: oklch(0.80 0 0);
 
     --border: oklch(0.30 0 0);
@@ -440,7 +440,8 @@
   }
 
   .glass-effect {
-    @apply bg-background/80 backdrop-blur-sm border;
+    background-color: color-mix(in oklch, var(--background) 80%, transparent);
+    @apply backdrop-blur-sm border;
   }
 
   @container (min-width: 320px) {
