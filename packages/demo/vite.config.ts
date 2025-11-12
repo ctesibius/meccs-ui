@@ -7,7 +7,6 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
-      "@ctesibius/meccs-ui/styles": path.resolve(__dirname, "node_modules/@ctesibius/meccs-ui/dist/style.css"),
     },
   },
   server: {

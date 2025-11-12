@@ -4,7 +4,7 @@ export default {
   darkMode: ["class"],
   content: [
     "./src/**/*.{ts,tsx}",
-    "../ui/src/**/*.{ts,tsx}" // Include library components
+    // Library styles are imported via @ctesibius/meccs-ui/styles, no need to scan source
   ],
   prefix: "",
   theme: {
