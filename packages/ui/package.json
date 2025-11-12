@@ -1,7 +1,7 @@
 {
   "name": "@ctesibius/meccs-ui",
-  "version": "1.0.7",
-  "description": "A comprehensive, customizable design system for SaaS applications. Added animation and fixed bugs for accordion component.",
+  "version": "1.0.8",
+  "description": "A comprehensive, customizable design system for SaaS applications. Added animation and fixed bugs for accordion component. Fixed package exports for better Vite compatibility.",
   "type": "module",
   "main": "./dist/index.es.js",
   "module": "./dist/index.es.js",
