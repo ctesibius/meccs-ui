@@ -1,20 +1,84 @@
 import * as React from "react";
 import { useState } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {}
+// Avatar Enhanced Styles (component-specific)
+const avatarEnhancedStyles = `
+  /* Enhanced Avatar - Button-like effects */
+  .avatar-enhanced {
+    position: relative;
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.3),
+      0 0 0 3px rgba(255, 255, 255, 0.1),
+      0 2px 4px rgba(0, 0, 0, 0.15),
+      0 0 8px rgba(0, 0, 0, 0.1),
+      0 1px 0 0 rgba(255, 255, 255, 0.15) inset;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .avatar-enhanced::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), transparent);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .avatar-enhanced:hover {
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.4),
+      0 0 0 3px rgba(255, 255, 255, 0.15),
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      0 0 12px rgba(0, 0, 0, 0.15),
+      0 1px 0 0 rgba(255, 255, 255, 0.2) inset;
+    transform: scale(1.05) translateY(-1px);
+  }
+
+  .avatar-image {
+    position: relative;
+    z-index: 0;
+  }
+`;
+
+const avatarVariants = cva(
+  "relative flex shrink-0 overflow-hidden rounded-full transition-[box-shadow,transform] duration-150 ease-in-out",
+  {
+    variants: {
+      variant: {
+        default: "",
+        enhanced: "avatar-enhanced",
+      },
+      size: {
+        sm: "h-6 w-6",
+        default: "h-10 w-10",
+        lg: "h-14 w-14",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+);
+
+interface AvatarProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof avatarVariants> {}
 
 const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        "relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full",
-        className
-      )}
-      {...props}
-    />
+  ({ className, variant, size, ...props }, ref) => (
+    <>
+      <style>{avatarEnhancedStyles}</style>
+      <div
+        ref={ref}
+        className={cn(avatarVariants({ variant, size }), className)}
+        {...props}
+      />
+    </>
   )
 );
 Avatar.displayName = "Avatar";
@@ -32,7 +96,11 @@ const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
     return (
       <img
         ref={ref}
-        className={cn("aspect-square h-full w-full object-cover", className)}
+        className={cn(
+          "aspect-square h-full w-full object-cover",
+          "avatar-image",
+          className
+        )}
         src={src}
         alt={alt}
         onError={() => setImageError(true)}
@@ -59,4 +127,4 @@ const AvatarFallback = React.forwardRef<HTMLDivElement, AvatarFallbackProps>(
 );
 AvatarFallback.displayName = "AvatarFallback";
 
-export { Avatar, AvatarImage, AvatarFallback };
+export { Avatar, AvatarImage, AvatarFallback, avatarVariants };

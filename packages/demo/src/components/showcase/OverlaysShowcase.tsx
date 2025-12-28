@@ -29,8 +29,17 @@ import {
   Input,
   Label,
   Textarea,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
+  DropdownMenuShortcut,
 } from "@ctesibius/meccs-ui";
-import { Code, Copy, Settings, Info, AlertTriangle, Trash2, Save, X } from "lucide-react";
+import { Code, Copy, Settings, Info, AlertTriangle, Trash2, Save, X, User, Mail, LogOut, FileText, Folder, Archive, Edit, Copy as CopyIcon, Layers, Zap, MoreHorizontal } from "lucide-react";
 import { toast } from "sonner";
 
 export const OverlaysShowcase = () => {
@@ -315,6 +324,176 @@ export const OverlaysShowcase = () => {
                   </div>
                 </PopoverContent>
               </Popover>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Separator />
+
+        {/* Popover with Nested Menu */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-semibold">Popover with Nested Menu</h3>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                openCodeModal(
+                  "Popover with Nested Menu",
+                  `import { Popover, PopoverTrigger, PopoverContent, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuSeparator, Button } from "@ctesibius/meccs-ui";
+import { Settings, User, Mail, LogOut } from "lucide-react";
+
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">
+      <Settings className="h-4 w-4 mr-2" />
+      Open Menu
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent className="w-64 p-0" align="start">
+    <DropdownMenu>
+      <DropdownMenuContent className="border-0 shadow-none p-1 w-full">
+        <DropdownMenuItem>
+          <User className="h-4 w-4 mr-2 opacity-60" />
+          Profile
+        </DropdownMenuItem>
+        <DropdownMenuItem>
+          <Mail className="h-4 w-4 mr-2 opacity-60" />
+          Messages
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>
+            <Settings className="h-4 w-4 mr-2 opacity-60" />
+            Settings
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem>Account</DropdownMenuItem>
+            <DropdownMenuItem>Preferences</DropdownMenuItem>
+            <DropdownMenuItem>Privacy</DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>
+          <LogOut className="h-4 w-4 mr-2 opacity-60" />
+          Logout
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  </PopoverContent>
+</Popover>`
+                )
+              }
+            >
+              <Code className="h-4 w-4 mr-2" />
+              View Code
+            </Button>
+          </div>
+          <Card>
+            <CardContent className="p-6">
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button variant="outline">
+                      <Settings className="h-4 w-4 mr-2" />
+                      Basic Nested Menu
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-64 p-0" align="start">
+                    <DropdownMenu>
+                      <DropdownMenuContent className="border-0 shadow-none p-1 w-full">
+                        <DropdownMenuItem>
+                          <User className="h-4 w-4 mr-2 opacity-60" />
+                          Profile
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <Mail className="h-4 w-4 mr-2 opacity-60" />
+                          Messages
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuSub>
+                          <DropdownMenuSubTrigger>
+                            <Settings className="h-4 w-4 mr-2 opacity-60" />
+                            Settings
+                          </DropdownMenuSubTrigger>
+                          <DropdownMenuSubContent>
+                            <DropdownMenuItem>Account</DropdownMenuItem>
+                            <DropdownMenuItem>Preferences</DropdownMenuItem>
+                            <DropdownMenuItem>Privacy</DropdownMenuItem>
+                          </DropdownMenuSubContent>
+                        </DropdownMenuSub>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem>
+                          <LogOut className="h-4 w-4 mr-2 opacity-60" />
+                          Logout
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </PopoverContent>
+                </Popover>
+
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button variant="outline">
+                      <FileText className="h-4 w-4 mr-2" />
+                      Multi-Level Menu
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-64 p-0" align="start">
+                    <DropdownMenu>
+                      <DropdownMenuContent className="border-0 shadow-none p-1 w-full">
+                        <DropdownMenuItem>
+                          <Edit className="h-4 w-4 mr-2 opacity-60" />
+                          Edit
+                          <DropdownMenuShortcut>⌘E</DropdownMenuShortcut>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <CopyIcon className="h-4 w-4 mr-2 opacity-60" />
+                          Copy
+                          <DropdownMenuShortcut>⌘C</DropdownMenuShortcut>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuSub>
+                          <DropdownMenuSubTrigger>
+                            <Folder className="h-4 w-4 mr-2 opacity-60" />
+                            Move To
+                          </DropdownMenuSubTrigger>
+                          <DropdownMenuSubContent>
+                            <DropdownMenuItem>
+                              <Folder className="h-4 w-4 mr-2 opacity-60" />
+                              Documents
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                              <Folder className="h-4 w-4 mr-2 opacity-60" />
+                              Downloads
+                            </DropdownMenuItem>
+                            <DropdownMenuSub>
+                              <DropdownMenuSubTrigger>
+                                <Layers className="h-4 w-4 mr-2 opacity-60" />
+                                Projects
+                              </DropdownMenuSubTrigger>
+                              <DropdownMenuSubContent>
+                                <DropdownMenuItem>Project A</DropdownMenuItem>
+                                <DropdownMenuItem>Project B</DropdownMenuItem>
+                                <DropdownMenuItem>Project C</DropdownMenuItem>
+                              </DropdownMenuSubContent>
+                            </DropdownMenuSub>
+                          </DropdownMenuSubContent>
+                        </DropdownMenuSub>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem>
+                          <Archive className="h-4 w-4 mr-2 opacity-60" />
+                          Archive
+                        </DropdownMenuItem>
+                        <DropdownMenuItem variant="destructive">
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </PopoverContent>
+                </Popover>
+              </div>
             </CardContent>
           </Card>
         </div>

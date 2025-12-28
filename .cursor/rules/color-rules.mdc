@@ -1,0 +1,263 @@
+---
+alwaysApply: true
+---
+
+# Color System Implementation Rules
+
+Based on the three-layer color architecture from "Designing a Colour System" (https://uxdesign.cc/designing-colour-system-d9d39f245e01) and implemented in `packages/ui/src/styles/index.css`.
+
+
+## Three-Layer Color Architecture
+
+### Layer 1: Global Colors (Base Swatches)
+**Purpose**: Foundation color palette - never applied directly to UI components.
+
+**Location**: Defined in `index.css` as scale-based variables (100-600).
+
+**Examples**:
+- `--primary-100` through `--primary-600`
+- `--fill-base-100` through `--fill-base-600`
+- `--stroke-base-100` through `--stroke-base-600`
+- `--text-base-400`, `--text-base-500`, `--text-base-600`
+- Semantic scales: `--danger-*`, `--warning-*`, `--success-*`, `--info-*`
+
+**Rules**:
+- ✅ Define color scales with consistent naming: `{name}-{shade}` (100, 200, 300, 400, 500, 600)
+- ✅ Use OKLCH color space: `oklch(L C H)` format
+- ✅ Never reference global colors directly in components
+- ✅ Always define both light and dark mode variants
+- ❌ Never hardcode hex/rgb/hsl values in components
+- ❌ Never skip shade levels (must have 100, 200, 300, 400, 500, 600)
+
+### Layer 2: System Colors (Context-Agnostic)
+**Purpose**: Semantic color tokens derived from global palette, used throughout the application.
+
+**Location**: Mapped in `index.css` using `var(--global-color)` references.
+
+**Examples**:
+- `--background: var(--fill-base-300)`
+- `--foreground: var(--text-base-600)`
+- `--card: var(--fill-base-100)`
+- `--popover: oklch(...)` (direct OKLCH when needed)
+- `--muted: var(--fill-base-200)`
+- `--border: var(--stroke-base-400)`
+- `--primary: var(--primary-500)`
+- `--accent: oklch(...)`
+
+**Rules**:
+- ✅ Map system colors to global colors using `var()` references
+- ✅ Use direct OKLCH values only when no global color exists
+- ✅ Ensure system colors transition naturally between light/dark modes
+- ✅ Use semantic names: `background`, `foreground`, `card`, `popover`, `muted`, `border`, `primary`, `accent`
+- ✅ Always define `-foreground` pairs for text contrast (e.g., `--primary-foreground`)
+- ❌ Never reference global colors directly in components (use system colors)
+- ❌ Never create new system colors without mapping to global palette
+
+### Layer 3: Component Colors (UI Element Specific)
+**Purpose**: Colors assigned to specific UI components, referencing system colors.
+
+**Location**: In component CSS classes or inline styles.
+
+**Examples**:
+```css
+.button {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid var(--border);
+}
+
+.card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+}
+```
+
+**Rules**:
+- ✅ Always reference system colors (`var(--system-color)`)
+- ✅ Use Tailwind classes that map to system colors: `bg-primary`, `text-foreground`, `border-border`
+- ✅ For hover states, use `color-mix()` to create shades: `color-mix(in oklch, var(--popover) 80%, oklch(0 0 0))`
+- ✅ For opacity, use `color-mix()` with transparent: `color-mix(in oklch, var(--primary-400) 60%, transparent)`
+- ❌ Never reference global colors directly (e.g., `var(--primary-500)`)
+- ❌ Never hardcode color values in components
+- ❌ Never use arbitrary Tailwind colors like `bg-[#ff0000]`
+
+## OKLCH Color Space Requirements
+
+**Format**: `oklch(L C H)` where:
+- `L` = Lightness (0-1, typically 0.10-0.98)
+- `C` = Chroma (0-0.4, typically 0-0.30)
+- `H` = Hue (0-360 degrees)
+
+**Rules**:
+- ✅ Always use OKLCH for all color definitions in `index.css`
+- ✅ Use OKLCH in `color-mix()` operations: `color-mix(in oklch, var(--primary) 60%, transparent)`
+- ✅ Maintain consistent hue (H) values across shade scales
+- ✅ Adjust lightness (L) for shade variations (100=lighter, 600=darker)
+- ✅ Adjust chroma (C) for saturation variations
+- ❌ Never mix color spaces (don't use hex/rgb/hsl alongside OKLCH)
+- ❌ Never use OKLCH without the `in oklch` parameter in `color-mix()`
+
+## Shade Scale Usage Rules
+
+**Shade 100**: Lightest tint - Use for very subtle backgrounds, highlights
+**Shade 200**: Light tint - Use for hover states, subtle backgrounds, tints
+**Shade 300**: Primary color (for base colors) - Use as default primary
+**Shade 400**: Non-text elements - Use for icons, glyphs, data visualization, selected states
+**Shade 500**: Standard primary - Use as default for primary actions
+**Shade 600**: Darkest shade - Use for borders, strong contrast, text on light backgrounds
+
+**Rules**:
+- ✅ Use shade 300 as primary color reference point
+- ✅ Use shade 400 for non-text elements (icons, selected states)
+- ✅ Use shades 200/100 for tints, highlights, hover states
+- ✅ Use shades 500/600 for borders and strong contrast
+- ✅ Maintain consistent shade relationships across color scales
+- ❌ Never skip shade levels in definitions
+- ❌ Never use shades inconsistently (e.g., using 500 for hover when 200 is appropriate)
+
+## Opacity and Transparency
+
+**Rules**:
+- ✅ Use `color-mix()` with `transparent` for opacity: `color-mix(in oklch, var(--color) 60%, transparent)`
+- ✅ Use percentage values (0-100%) to control opacity in `color-mix()`
+- ✅ For menu item hover/selected states, use theme-specific opacity:
+  - **Light theme**: 20% opacity for subtle effects
+  - **Dark theme**: 50% opacity for better visibility
+- ✅ For overlays/modals, use 80-95% opacity
+- ❌ Never use `rgba()` or `hsla()` with OKLCH colors
+- ❌ Never use separate opacity properties (`opacity: 0.6`) when color opacity is needed
+
+### Menu Item Hover/Selected State Opacity Standards
+
+**Light Theme**:
+- Hover: 20% opacity
+- Selected: 20% opacity (primary-400)
+- Selected hover: 30% opacity (primary-300)
+
+**Dark Theme**:
+- Hover: 50% opacity
+- Selected: 40% opacity (primary-400)
+- Selected hover: 50% opacity (primary-300)
+
+**Implementation**: Use `.menu-item-hover` class in `index.css` which automatically handles theme-specific opacity. Never hardcode these values in components.
+
+## Light/Dark Mode Implementation
+
+**Rules**:
+- ✅ Define all global colors in both `:root` (light) and `.dark` (dark) selectors
+- ✅ Ensure system colors map correctly in both modes
+- ✅ Test color contrast ratios in both modes (WCAG AA minimum)
+- ✅ Use inverted lightness values for dark mode (light mode 0.98 → dark mode 0.25)
+- ✅ Maintain hue and chroma consistency across modes when appropriate
+- ❌ Never define colors only for one mode
+- ❌ Never use the same lightness values for both modes
+
+## Color-Mix Patterns
+
+**Darkening a color**:
+```css
+/* Darken popover for hover */
+background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 60%, transparent);
+```
+
+**Adding opacity**:
+```css
+/* 60% opacity */
+background-color: color-mix(in oklch, var(--primary-400) 60%, transparent);
+```
+
+**Blending colors**:
+```css
+/* Blend primary with secondary */
+background-color: color-mix(in oklch, var(--primary) 70%, var(--secondary) 30%);
+```
+
+**Rules**:
+- ✅ Always use `in oklch` parameter in `color-mix()`
+- ✅ Use nested `color-mix()` for complex operations (darken + opacity)
+- ✅ Use percentage values (0-100%) for mix ratios
+- ❌ Never use `color-mix()` without specifying color space
+- ❌ Never mix OKLCH with other color spaces in `color-mix()`
+
+## Component Implementation Examples
+
+**✅ CORRECT - Using system colors**:
+```tsx
+<div className="bg-card text-card-foreground border-border">
+  <button className="bg-primary text-primary-foreground hover:bg-primary-hover">
+    Click me
+  </button>
+</div>
+```
+
+**✅ CORRECT - Using color-mix for hover**:
+```css
+/* Menu item hover - theme-aware opacity */
+.menu-item-hover:hover:not([data-selected="true"]) {
+  /* Light theme: 20% opacity */
+  background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 20%, transparent);
+}
+
+.dark .menu-item-hover:hover:not([data-selected="true"]) {
+  /* Dark theme: 50% opacity */
+  background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 50%, transparent);
+}
+
+/* Selected state */
+.menu-item-hover[data-selected="true"] {
+  /* Light theme: 20% opacity */
+  background-color: color-mix(in oklch, var(--primary-400) 20%, transparent);
+}
+
+.dark .menu-item-hover[data-selected="true"] {
+  /* Dark theme: 40% opacity */
+  background-color: color-mix(in oklch, var(--primary-400) 40%, transparent);
+}
+```
+
+**✅ CORRECT - Using menu-item-hover class in components**:
+```tsx
+// In component - use the utility class
+<div
+  className="menu-item-hover px-2 py-1.5"
+  data-selected={isSelected ? "true" : undefined}
+>
+  Item
+</div>
+```
+
+**❌ WRONG - Direct global color reference**:
+```tsx
+<div className="bg-[var(--primary-500)]">  {/* Should use --primary */}
+```
+
+**❌ WRONG - Hardcoded color**:
+```tsx
+<div className="bg-[#ff0000]">  {/* Should use system color */}
+```
+
+**❌ WRONG - Wrong color space**:
+```css
+background-color: rgba(255, 0, 0, 0.6);  {/* Should use OKLCH with color-mix */}
+```
+
+## File Structure Reference
+
+All color definitions must be in `packages/ui/src/styles/index.css`:
+1. **Global Colors**: Lines 209-329 (light), 397-520 (dark)
+2. **System Colors**: Lines 57-132 (light), 333-388 (dark)
+3. **Component Colors**: Defined in component CSS classes using system color references
+
+## Summary Checklist
+
+Before adding or modifying colors:
+- [ ] Is this a new global color? → Add to global color scales (100-600)
+- [ ] Is this a new system color? → Map to global colors in system section
+- [ ] Is this for a component? → Use system colors via `var()` or Tailwind classes
+- [ ] Does it need opacity? → Use `color-mix()` with transparent
+- [ ] Does it need darkening? → Use nested `color-mix()` with black
+- [ ] Is it defined for both light and dark modes?
+- [ ] Does it use OKLCH color space?
+- [ ] Does it follow the shade scale rules (100-600)?
+- [ ] Is this a menu item? → Use `.menu-item-hover` class with theme-aware opacity (20% light, 50% dark)
+- [ ] Does it need selected state? → Use `data-selected="true"` attribute with `.menu-item-hover`

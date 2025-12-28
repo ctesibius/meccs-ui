@@ -12,6 +12,9 @@ interface DropdownMenuContextValue {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   triggerRef: React.MutableRefObject<HTMLElement | null>;
+  closeSiblingSubmenus?: (exceptId?: string) => void;
+  registerSubmenu?: (id: string, closeFn: () => void) => void;
+  unregisterSubmenu?: (id: string) => void;
 }
 
 const DropdownMenuContext = createContext<DropdownMenuContextValue | undefined>(undefined);
@@ -28,6 +31,7 @@ const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
     const triggerRef = React.useRef<HTMLElement>(null);
     const isControlled = open !== undefined;
     const isOpen = isControlled ? open : internalOpen;
+    const submenusRef = React.useRef<Map<string, () => void>>(new Map());
 
     const handleOpenChange = (newOpen: boolean) => {
       if (!isControlled) {
@@ -36,8 +40,31 @@ const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
       onOpenChange?.(newOpen);
     };
 
+    const registerSubmenu = React.useCallback((id: string, closeFn: () => void) => {
+      submenusRef.current.set(id, closeFn);
+    }, []);
+
+    const unregisterSubmenu = React.useCallback((id: string) => {
+      submenusRef.current.delete(id);
+    }, []);
+
+    const closeSiblingSubmenus = React.useCallback((exceptId?: string) => {
+      submenusRef.current.forEach((closeFn, id) => {
+        if (id !== exceptId) {
+          closeFn();
+        }
+      });
+    }, []);
+
     return (
-      <DropdownMenuContext.Provider value={{ open: isOpen, onOpenChange: handleOpenChange, triggerRef }}>
+      <DropdownMenuContext.Provider value={{
+        open: isOpen,
+        onOpenChange: handleOpenChange,
+        triggerRef,
+        registerSubmenu,
+        unregisterSubmenu,
+        closeSiblingSubmenus,
+      }}>
         <div ref={ref} className={cn("", className)} {...props} />
       </DropdownMenuContext.Provider>
     );
@@ -113,11 +140,15 @@ const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContent
 
     const contentRef = React.useRef<HTMLDivElement>(null);
 
+    // Check if we have a trigger - if not, render inline (for use inside Popover, etc.)
+    const hasTrigger = !!context.triggerRef.current;
+
     const placement = `${side}${align !== "center" ? `-${align}` : ""}` as any;
     const position = usePosition(context.triggerRef, contentRef, {
       placement,
       offset: sideOffset,
-      enabled: context.open,
+      enabled: context.open && hasTrigger,
+      autoFlip: true, // Enable automatic overflow detection and direction switching
     });
 
     useClickOutside({
@@ -132,18 +163,48 @@ const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContent
 
     if (!context.open) return null;
 
+    // If no trigger, render inline (relative positioning)
+    if (!hasTrigger) {
+      return (
+        <div
+          ref={(node) => {
+            contentRef.current = node;
+            if (typeof ref === 'function') {
+              ref(node);
+            } else if (ref) {
+              ref.current = node;
+            }
+          }}
+          className={cn(
+            "min-w-[8rem] overflow-hidden rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md",
+            className
+          )}
+          {...props}
+        />
+      );
+    }
+
+    // With trigger, use Portal and fixed positioning
     return (
       <Portal>
         <div
-          ref={contentRef}
+          ref={(node) => {
+            contentRef.current = node;
+            if (typeof ref === 'function') {
+              ref(node);
+            } else if (ref) {
+              ref.current = node;
+            }
+          }}
           className={cn(
             "z-50 min-w-[8rem] overflow-hidden rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md",
             className
           )}
           style={{
             position: 'fixed',
-            top: position.top,
-            left: position.left,
+            top: `${position.top}px`,
+            left: `${position.left}px`,
+            zIndex: 9998,
             transformOrigin: position.transformOrigin,
           }}
           {...props}
@@ -165,14 +226,14 @@ const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuItemProps>
     <div
       ref={ref}
       className={cn(
-        "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors",
-        "hover:bg-muted focus:bg-accent focus:text-accent-foreground",
+        "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none menu-item-hover",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         disabled && "pointer-events-none opacity-50",
         inset && "pl-8",
-        variant === "destructive" && "text-destructive focus:text-destructive-foreground",
+        variant === "destructive" && "text-destructive",
         className
       )}
+      data-disabled={disabled ? "true" : undefined}
       tabIndex={disabled ? -1 : 0}
       {...props}
     />
@@ -195,10 +256,10 @@ const DropdownMenuCheckboxItem = React.forwardRef<HTMLDivElement, DropdownMenuCh
       <div
         ref={ref}
         className={cn(
-          "relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none transition-colors",
-          "hover:bg-muted focus:bg-accent focus:text-accent-foreground",
+          "relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none menu-item-hover",
           className
         )}
+        data-selected={checked ? "true" : undefined}
         onClick={handleClick}
         {...props}
       >
@@ -217,22 +278,25 @@ interface DropdownMenuRadioItemProps extends React.HTMLAttributes<HTMLDivElement
 }
 
 const DropdownMenuRadioItem = React.forwardRef<HTMLDivElement, DropdownMenuRadioItemProps>(
-  ({ className, children, value, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        "relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none transition-colors",
-        "hover:bg-muted focus:bg-accent focus:text-accent-foreground",
-        className
-      )}
-      {...props}
-    >
-      <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-        <Circle className="h-2 w-2 fill-current" />
-      </span>
-      {children}
-    </div>
-  )
+  ({ className, children, value, ...props }, ref) => {
+    // Check if this item is selected (you may need to pass this from parent context)
+    // For now, we'll rely on data-selected attribute if provided
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-none menu-item-hover",
+          className
+        )}
+        {...props}
+      >
+        <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+          <Circle className="h-2 w-2 fill-current" />
+        </span>
+        {children}
+      </div>
+    );
+  }
 );
 DropdownMenuRadioItem.displayName = "DropdownMenuRadioItem";
 
@@ -289,13 +353,44 @@ const DropdownMenuSub = React.forwardRef<HTMLDivElement, DropdownMenuSubProps>(
     const triggerRef = React.useRef<HTMLElement>(null);
     const isControlled = open !== undefined;
     const isOpen = isControlled ? open : internalOpen;
+    const parentContext = useContext(DropdownMenuContext);
+    const submenuId = React.useId();
+    const stateRef = React.useRef({ isControlled, onOpenChange });
+
+    React.useEffect(() => {
+      stateRef.current = { isControlled, onOpenChange };
+    }, [isControlled, onOpenChange]);
+
+    const closeThisSubmenu = React.useCallback(() => {
+      const state = stateRef.current;
+      if (!state.isControlled) {
+        setInternalOpen(false);
+      }
+      state.onOpenChange?.(false);
+    }, []);
 
     const handleOpenChange = (newOpen: boolean) => {
+      // Close sibling submenus when this one opens (before opening this one)
+      if (newOpen && parentContext?.closeSiblingSubmenus) {
+        parentContext.closeSiblingSubmenus(submenuId);
+      }
+
       if (!isControlled) {
         setInternalOpen(newOpen);
       }
       onOpenChange?.(newOpen);
     };
+
+    React.useEffect(() => {
+      if (parentContext?.registerSubmenu) {
+        parentContext.registerSubmenu(submenuId, closeThisSubmenu);
+      }
+      return () => {
+        if (parentContext?.unregisterSubmenu) {
+          parentContext.unregisterSubmenu(submenuId);
+        }
+      };
+    }, [submenuId, closeThisSubmenu, parentContext]);
 
     return (
       <DropdownMenuContext.Provider value={{ open: isOpen, onOpenChange: handleOpenChange, triggerRef }}>
@@ -315,19 +410,39 @@ const DropdownMenuSubTrigger = React.forwardRef<HTMLDivElement, DropdownMenuSubT
       throw new Error("DropdownMenuSubTrigger must be used within a DropdownMenuSub");
     }
 
+    const combinedRef = React.useMemo(() => {
+      return (node: HTMLDivElement | null) => {
+        if (node) {
+          context.triggerRef.current = node;
+        }
+        if (typeof ref === 'function') {
+          ref(node);
+        } else if (ref) {
+          ref.current = node;
+        }
+      };
+    }, [ref, context.triggerRef]);
+
     const handleClick = () => {
       context.onOpenChange(!context.open);
     };
 
+    const handleMouseEnter = () => {
+      if (!context.open) {
+        context.onOpenChange(true);
+      }
+    };
+
     return (
       <div
-        ref={ref}
+        ref={combinedRef}
         className={cn(
-          "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors",
-          "hover:bg-muted focus:bg-accent",
+          "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none menu-item-hover",
           className
         )}
+        data-selected={context.open ? "true" : undefined}
         onClick={handleClick}
+        onMouseEnter={handleMouseEnter}
         {...props}
       >
         {children}
@@ -338,26 +453,67 @@ const DropdownMenuSubTrigger = React.forwardRef<HTMLDivElement, DropdownMenuSubT
 );
 DropdownMenuSubTrigger.displayName = "DropdownMenuSubTrigger";
 
-interface DropdownMenuSubContentProps extends React.HTMLAttributes<HTMLDivElement> {}
+interface DropdownMenuSubContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  side?: "top" | "right" | "bottom" | "left";
+  align?: "start" | "center" | "end";
+  sideOffset?: number;
+  alignOffset?: number;
+}
 
 const DropdownMenuSubContent = React.forwardRef<HTMLDivElement, DropdownMenuSubContentProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, side = "right", align = "start", sideOffset = 8, alignOffset = 0, ...props }, ref) => {
     const context = useContext(DropdownMenuContext);
     if (!context) {
       throw new Error("DropdownMenuSubContent must be used within a DropdownMenuSub");
     }
 
+    const contentRef = React.useRef<HTMLDivElement>(null);
+
+    const placement = `${side}${align !== "center" ? `-${align}` : ""}` as any;
+    const position = usePosition(context.triggerRef, contentRef, {
+      placement,
+      offset: sideOffset,
+      enabled: context.open && !!context.triggerRef.current,
+      autoFlip: true, // Enable automatic overflow detection and direction switching
+    });
+
+    useClickOutside({
+      ref: contentRef,
+      handler: () => context.onOpenChange(false),
+      enabled: context.open,
+    });
+
     if (!context.open) return null;
 
+    // Ensure we have valid position values
+    const top = position.top > 0 ? position.top : 0;
+    const left = position.left > 0 ? position.left : 0;
+
     return (
+      <Portal>
       <div
-        ref={ref}
+          ref={(node) => {
+            contentRef.current = node;
+            if (typeof ref === 'function') {
+              ref(node);
+            } else if (ref) {
+              ref.current = node;
+            }
+          }}
         className={cn(
-          "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
+            "min-w-[8rem] overflow-hidden rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md",
           className
         )}
+          style={{
+            position: 'fixed',
+            top: `${top}px`,
+            left: `${left}px`,
+            zIndex: 9999,
+            transformOrigin: position.transformOrigin,
+          }}
         {...props}
       />
+      </Portal>
     );
   }
 );

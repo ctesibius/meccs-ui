@@ -23,7 +23,7 @@
     --font-family-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
     --font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
 
-    /* Font Sizes - Based on Tailwind scale */
+    /* Font Sizes - Based on Tailwind scale with extended hierarchy */
     --font-size-xs: 0.75rem;      /* 12px */
     --font-size-sm: 0.875rem;    /* 14px */
     --font-size-base: 1rem;      /* 16px */
@@ -34,6 +34,9 @@
     --font-size-4xl: 2.25rem;     /* 36px - Tailwind 4xl */
     --font-size-5xl: 3rem;         /* 48px - Tailwind 5xl */
     --font-size-6xl: 3.75rem;      /* 60px - Tailwind 6xl */
+    --font-size-7xl: 4.5rem;      /* 72px - Extended */
+    --font-size-8xl: 6rem;        /* 96px - Extended */
+    --font-size-9xl: 8rem;        /* 128px - Extended */
 
     --font-weight-normal: 400;
     --font-weight-medium: 500;
@@ -52,14 +55,16 @@
     --letter-spacing-wider: 0.05em;
 
     /* Primary Colors - OKLCH - Blue Theme */
-    --primary: oklch(0.75 0.15 240);
-    --primary-foreground: oklch(0.13 0 0);
-    --primary-hover: oklch(0.70 0.15 240);
+    /* Mapped to structured system */
+    --primary: var(--primary-500);
+    --primary-foreground: var(--text-contrast-600);
+    --primary-hover: var(--primary-400);
 
     /* Accent Colors - OKLCH */
     --accent: oklch(0.94 0.127 158.1);
     --accent-foreground: oklch(0.13 0 0);
     --accent-hover: oklch(0.90 0.127 158.1);
+    --accent-hover-bg: oklch(0.94 0.10 158.1 / 0.5);
 
     /* Secondary Colors - OKLCH */
     --secondary: oklch(0.96 0 0);
@@ -67,41 +72,49 @@
     --secondary-hover: oklch(0.86 0 0);
 
     /* Success Colors - OKLCH */
-    --success: oklch(0.5 0.15 142);
-    --success-foreground: oklch(0.98 0 0);
+    /* Mapped to structured system */
+    --success: var(--success-500);
+    --success-foreground: var(--text-contrast-600);
 
     /* Warning Colors - OKLCH */
-    --warning: oklch(0.7 0.15 65);
-    --warning-foreground: oklch(0.98 0 0);
+    /* Mapped to structured system */
+    --warning: var(--warning-500);
+    --warning-foreground: var(--text-contrast-600);
 
     /* Destructive Colors - OKLCH */
-    --destructive: oklch(0.6 0.15 25);
-    --destructive-foreground: oklch(0.98 0 0);
+    /* Mapped to structured system */
+    --destructive: var(--danger-500);
+    --destructive-foreground: var(--text-contrast-600);
 
     /* Info Colors - OKLCH */
-    --info: oklch(0.6 0.15 200);
-    --info-foreground: oklch(0.98 0 0);
+    /* Mapped to structured system */
+    --info: var(--info-500);
+    --info-foreground: var(--text-contrast-600);
 
     /* Background Colors - OKLCH - OpenAI Theme */
-    --background: oklch(0.94 0 0);
-    --foreground: oklch(0.13 0 0);
+    /* Mapped to structured system for backward compatibility */
+    --background: var(--fill-base-300);
+    --foreground: var(--text-base-600);
 
     /* Card Colors - OKLCH */
-    --card: oklch(0.98 0 0);
-    --card-foreground: oklch(0.13 0 0);
+    /* Mapped to structured system */
+    --card: var(--fill-base-100);
+    --card-foreground: var(--text-base-600);
 
     /* Popover Colors - OKLCH */
     --popover: oklch(0.98 0 0);
     --popover-foreground: oklch(0.13 0 0);
 
     /* Muted Colors - OKLCH */
-    --muted: oklch(0.96 0 0);
-    --muted-foreground: oklch(0.45 0 0);
+    /* Mapped to structured system */
+    --muted: var(--fill-base-200);
+    --muted-foreground: var(--text-base-400);
 
     /* Border Colors - OKLCH - Subtle, slightly darker than card background */
-    --border: oklch(0.92 0 0);
-    --input: oklch(0.92 0 0);
-    --ring: oklch(0.75 0.15 240);
+    /* Mapped to structured system */
+    --border: var(--stroke-base-400);
+    --input: var(--stroke-base-400);
+    --ring: var(--primary-500);
 
     /* Glass Effect - OKLCH */
     --glass: oklch(0.98 0 0 / 0.8);
@@ -117,6 +130,11 @@
     --sidebar-border: oklch(0.9 0 0);
     --sidebar-ring: oklch(0.75 0.15 240);
 
+    /* Sidebar Dimensions - Defaults, can be overridden by apps */
+    --sidebar-width: 16rem;
+    --sidebar-width-mobile: 18rem;
+    --sidebar-width-icon: 3rem;
+
     /* Radius */
     --radius: 0.5rem;
     --radius-sm: 0.25rem;
@@ -131,8 +149,21 @@
     --shadow-lg: 0 10px 15px -3px oklch(0.15 0 0 / 0.1), 0 4px 6px -4px oklch(0.15 0 0 / 0.1);
     --shadow-xl: 0 20px 25px -5px oklch(0.15 0 0 / 0.1), 0 8px 10px -6px oklch(0.15 0 0 / 0.1);
 
-    /* Spacing Scale */
+    /* Spacing Scale - Comprehensive scale for negative space (0-96px in 4px increments) */
     --spacing-scale: 1;
+    --spacing-0: 0;
+    --spacing-1: 0.25rem;   /* 4px */
+    --spacing-2: 0.5rem;     /* 8px */
+    --spacing-3: 0.75rem;    /* 12px */
+    --spacing-4: 1rem;       /* 16px */
+    --spacing-5: 1.25rem;     /* 20px */
+    --spacing-6: 1.5rem;      /* 24px */
+    --spacing-8: 2rem;        /* 32px */
+    --spacing-10: 2.5rem;     /* 40px */
+    --spacing-12: 3rem;       /* 48px */
+    --spacing-16: 4rem;       /* 64px */
+    --spacing-20: 5rem;       /* 80px */
+    --spacing-24: 6rem;       /* 96px */
 
     /* Border Properties */
     --border-width: 1px;
@@ -158,50 +189,190 @@
     /* Chart SVG filter glow intensity (for SVG-based charts) */
     --chart-svg-glow-opacity: 0;
     --chart-svg-glow-opacity-hover: 1;
+
+    /* 60-30-10 Color Rule Variables */
+    --color-dominant: var(--background);
+    --color-secondary: var(--muted);
+    --color-accent: var(--primary);
+
+    /* Color Psychology - Warm/Cool Variants */
+    --color-warm-primary: oklch(0.70 0.15 30);
+    --color-cool-primary: oklch(0.70 0.15 240);
+    --color-warm-accent: oklch(0.90 0.10 60);
+    --color-cool-accent: oklch(0.90 0.10 200);
+
+    /* ============================================
+       Structured Color System - Scale-Based
+       Based on modern color system design principles
+       ============================================ */
+
+    /* Fill Colors - Base (Light Mode) */
+    --fill-base-100: oklch(0.98 0 0);
+    --fill-base-200: oklch(0.96 0 0);
+    --fill-base-300: oklch(0.94 0 0);
+    --fill-base-400: oklch(0.90 0 0);
+    --fill-base-500: oklch(0.85 0 0);
+    --fill-base-600: oklch(0.75 0 0);
+
+    /* Fill Colors - Contrast (Light Mode) */
+    --fill-contrast-100: oklch(0.45 0 0);
+    --fill-contrast-200: oklch(0.35 0 0);
+    --fill-contrast-300: oklch(0.25 0 0);
+    --fill-contrast-400: oklch(0.20 0 0);
+    --fill-contrast-500: oklch(0.15 0 0);
+    --fill-contrast-600: oklch(0.10 0 0);
+
+    /* Stroke Colors - Base (Light Mode) */
+    --stroke-base-100: oklch(0.98 0 0);
+    --stroke-base-200: oklch(0.96 0 0);
+    --stroke-base-300: oklch(0.94 0 0);
+    --stroke-base-400: oklch(0.90 0 0);
+    --stroke-base-500: oklch(0.85 0 0);
+    --stroke-base-600: oklch(0.75 0 0);
+
+    /* Stroke Colors - Contrast (Light Mode) */
+    --stroke-contrast-100: oklch(0.45 0 0);
+    --stroke-contrast-200: oklch(0.35 0 0);
+    --stroke-contrast-300: oklch(0.25 0 0);
+    --stroke-contrast-400: oklch(0.20 0 0);
+    --stroke-contrast-500: oklch(0.15 0 0);
+    --stroke-contrast-600: oklch(0.10 0 0);
+
+    /* Alt Colors - Base (Light Mode) - Alternative backgrounds */
+    --alt-base-100: oklch(0.98 0 0);
+    --alt-base-200: oklch(0.96 0 0);
+    --alt-base-300: oklch(0.94 0 0);
+    --alt-base-400: oklch(0.90 0 0);
+    --alt-base-500: oklch(0.85 0 0);
+    --alt-base-600: oklch(0.75 0 0);
+
+    /* Alt Colors - Contrast (Light Mode) */
+    --alt-contrast-100: oklch(0.45 0 0);
+    --alt-contrast-200: oklch(0.35 0 0);
+    --alt-contrast-300: oklch(0.25 0 0);
+    --alt-contrast-400: oklch(0.20 0 0);
+    --alt-contrast-500: oklch(0.15 0 0);
+    --alt-contrast-600: oklch(0.10 0 0);
+
+    /* Text Colors - Base (Light Mode) - Dark text on light bg */
+    --text-base-400: oklch(0.45 0 0);
+    --text-base-500: oklch(0.35 0 0);
+    --text-base-600: oklch(0.13 0 0);
+
+    /* Text Colors - Contrast (Light Mode) - Light text on dark bg */
+    --text-contrast-400: oklch(0.80 0 0);
+    --text-contrast-500: oklch(0.90 0 0);
+    --text-contrast-600: oklch(0.98 0 0);
+
+    /* Primary Color Scale (Light Mode) - Blue Theme */
+    --primary-100: oklch(0.95 0.08 240);
+    --primary-200: oklch(0.90 0.10 240);
+    --primary-300: oklch(0.85 0.12 240);
+    --primary-400: oklch(0.80 0.14 240);
+    --primary-500: oklch(0.75 0.15 240);
+    --primary-600: oklch(0.60 0.20 240);
+
+    /* Danger Color Scale (Light Mode) - Red */
+    --danger-100: oklch(0.95 0.08 25);
+    --danger-200: oklch(0.90 0.10 25);
+    --danger-300: oklch(0.80 0.12 25);
+    --danger-400: oklch(0.70 0.14 25);
+    --danger-500: oklch(0.60 0.15 25);
+    --danger-600: oklch(0.50 0.18 25);
+
+    /* Warning Color Scale (Light Mode) - Orange */
+    --warning-100: oklch(0.95 0.08 65);
+    --warning-200: oklch(0.90 0.10 65);
+    --warning-300: oklch(0.85 0.12 65);
+    --warning-400: oklch(0.75 0.14 65);
+    --warning-500: oklch(0.70 0.15 65);
+    --warning-600: oklch(0.60 0.18 65);
+
+    /* Success Color Scale (Light Mode) - Green */
+    --success-100: oklch(0.95 0.08 142);
+    --success-200: oklch(0.90 0.10 142);
+    --success-300: oklch(0.75 0.12 142);
+    --success-400: oklch(0.60 0.14 142);
+    --success-500: oklch(0.50 0.15 142);
+    --success-600: oklch(0.40 0.18 142);
+
+    /* Info Color Scale (Light Mode) - Cyan/Teal */
+    --info-100: oklch(0.95 0.08 200);
+    --info-200: oklch(0.90 0.10 200);
+    --info-300: oklch(0.80 0.12 200);
+    --info-400: oklch(0.70 0.14 200);
+    --info-500: oklch(0.60 0.15 200);
+    --info-600: oklch(0.50 0.18 200);
+
+    /* Semantic Colors - Light Mode */
+    --semantic-accent: oklch(0.75 0.15 240);
+    --semantic-accent-light: oklch(0.90 0.10 240);
+    --semantic-action: oklch(0.70 0.15 240);
+    --semantic-action-light: oklch(0.85 0.12 240);
+    --semantic-danger: oklch(0.60 0.15 25);
+    --semantic-danger-light: oklch(0.90 0.08 25);
+    --semantic-warning: oklch(0.70 0.15 65);
+    --semantic-warning-light: oklch(0.90 0.10 65);
+    --semantic-success: oklch(0.50 0.15 142);
+    --semantic-success-light: oklch(0.85 0.12 142);
+    --semantic-info: oklch(0.60 0.15 200);
+    --semantic-info-light: oklch(0.85 0.12 200);
+
+    /* Animation Timing */
+    --transition-fast: 0.15s;
+    --transition-base: 0.2s;
+    --transition-slow: 0.3s;
+    --transition-slower: 0.5s;
+    --easing-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --easing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --easing-smooth: cubic-bezier(0.37, 1.95, 0.66, 0.56);
   }
 
   .dark {
     /* Primary Colors - OKLCH - Blue Theme */
-    --primary: oklch(0.60 0.25 240);
-    --primary-foreground: oklch(0.98 0 0);
-    --primary-hover: oklch(0.65 0.25 240);
+    /* Mapped to structured system */
+    --primary: var(--primary-500);
+    --primary-foreground: var(--text-contrast-600);
+    --primary-hover: var(--primary-400);
 
-    --accent: oklch(0.49 0.598 145.4);
+    --accent: oklch(0.49 0.20 145.4);
     --accent-foreground: oklch(0.98 0 0);
-    --accent-hover: oklch(0.55 0.598 145.4);
+    --accent-hover: oklch(0.55 0.20 145.4);
+    --accent-hover-bg: oklch(0.49 0.15 145.4 / 0.5);
 
     --secondary: oklch(0.25 0 0);
     --secondary-foreground: oklch(0.98 0 0);
     --secondary-hover: oklch(0.35 0 0);
 
-    --success: oklch(0.55 0.15 142);
-    --success-foreground: oklch(0.98 0 0);
+    --success: var(--success-500);
+    --success-foreground: var(--text-contrast-600);
 
-    --warning: oklch(0.75 0.15 65);
-    --warning-foreground: oklch(0.98 0 0);
+    --warning: var(--warning-500);
+    --warning-foreground: var(--text-contrast-600);
 
-    --destructive: oklch(0.65 0.15 25);
-    --destructive-foreground: oklch(0.98 0 0);
+    --destructive: var(--danger-500);
+    --destructive-foreground: var(--text-contrast-600);
 
-    --info: oklch(0.65 0.15 200);
-    --info-foreground: oklch(0.98 0 0);
+    --info: var(--info-500);
+    --info-foreground: var(--text-contrast-600);
 
     /* Background Colors - OKLCH - OpenAI Theme (Dark) */
-    --background: oklch(0.20 0 0);
-    --foreground: oklch(0.98 0 0);
+    /* Mapped to structured system */
+    --background: var(--fill-base-300);
+    --foreground: var(--text-base-600);
 
-    --card: oklch(0.25 0 0);
-    --card-foreground: oklch(0.98 0 0);
+    --card: var(--fill-base-100);
+    --card-foreground: var(--text-base-600);
 
     --popover: oklch(0.25 0 0);
     --popover-foreground: oklch(0.98 0 0);
 
-    --muted: oklch(0.26 0 0);
-    --muted-foreground: oklch(0.80 0 0);
+    --muted: var(--fill-base-200);
+    --muted-foreground: var(--text-base-400);
 
-    --border: oklch(0.30 0 0);
-    --input: oklch(0.25 0 0);
-    --ring: oklch(0.49 0.598 145.4);
+    --border: var(--stroke-base-300);
+    --input: var(--stroke-base-100);
+    --ring: var(--primary-500);
 
     --glass: oklch(0.20 0.000 158.2 / 0.8);
     --glass-border: oklch(0.25 0 0 / 0.3);
@@ -215,11 +386,210 @@
     --sidebar-accent-foreground: oklch(0.98 0 0);
     --sidebar-border: oklch(0.15 0 0);
     --sidebar-ring: oklch(0.60 0.25 240);
+
+    /* Sidebar Dimensions - Inherit from root, can be overridden by apps */
+    /* --sidebar-width, --sidebar-width-mobile, --sidebar-width-icon are inherited */
+
+    /* ============================================
+       Structured Color System - Dark Mode
+       ============================================ */
+
+    /* Fill Colors - Base (Dark Mode) */
+    --fill-base-100: oklch(0.25 0 0);
+    --fill-base-200: oklch(0.22 0 0);
+    --fill-base-300: oklch(0.20 0 0);
+    --fill-base-400: oklch(0.18 0 0);
+    --fill-base-500: oklch(0.15 0 0);
+    --fill-base-600: oklch(0.10 0 0);
+
+    /* Fill Colors - Contrast (Dark Mode) */
+    --fill-contrast-100: oklch(0.80 0 0);
+    --fill-contrast-200: oklch(0.85 0 0);
+    --fill-contrast-300: oklch(0.90 0 0);
+    --fill-contrast-400: oklch(0.93 0 0);
+    --fill-contrast-500: oklch(0.96 0 0);
+    --fill-contrast-600: oklch(0.98 0 0);
+
+    /* Stroke Colors - Base (Dark Mode) */
+    --stroke-base-100: oklch(0.30 0 0);
+    --stroke-base-200: oklch(0.28 0 0);
+    --stroke-base-300: oklch(0.25 0 0);
+    --stroke-base-400: oklch(0.22 0 0);
+    --stroke-base-500: oklch(0.18 0 0);
+    --stroke-base-600: oklch(0.15 0 0);
+
+    /* Stroke Colors - Contrast (Dark Mode) */
+    --stroke-contrast-100: oklch(0.75 0 0);
+    --stroke-contrast-200: oklch(0.80 0 0);
+    --stroke-contrast-300: oklch(0.85 0 0);
+    --stroke-contrast-400: oklch(0.90 0 0);
+    --stroke-contrast-500: oklch(0.95 0 0);
+    --stroke-contrast-600: oklch(0.98 0 0);
+
+    /* Alt Colors - Base (Dark Mode) */
+    --alt-base-100: oklch(0.25 0 0);
+    --alt-base-200: oklch(0.22 0 0);
+    --alt-base-300: oklch(0.20 0 0);
+    --alt-base-400: oklch(0.18 0 0);
+    --alt-base-500: oklch(0.15 0 0);
+    --alt-base-600: oklch(0.10 0 0);
+
+    /* Alt Colors - Contrast (Dark Mode) */
+    --alt-contrast-100: oklch(0.80 0 0);
+    --alt-contrast-200: oklch(0.85 0 0);
+    --alt-contrast-300: oklch(0.90 0 0);
+    --alt-contrast-400: oklch(0.93 0 0);
+    --alt-contrast-500: oklch(0.96 0 0);
+    --alt-contrast-600: oklch(0.98 0 0);
+
+    /* Text Colors - Base (Dark Mode) - Light text on dark bg */
+    --text-base-400: oklch(0.80 0 0);
+    --text-base-500: oklch(0.90 0 0);
+    --text-base-600: oklch(0.98 0 0);
+
+    /* Text Colors - Contrast (Dark Mode) - Dark text on light bg */
+    --text-contrast-400: oklch(0.35 0 0);
+    --text-contrast-500: oklch(0.25 0 0);
+    --text-contrast-600: oklch(0.15 0 0);
+
+    /* Primary Color Scale (Dark Mode) - Blue Theme */
+    --primary-100: oklch(0.40 0.15 240);
+    --primary-200: oklch(0.45 0.18 240);
+    --primary-300: oklch(0.50 0.20 240);
+    --primary-400: oklch(0.55 0.22 240);
+    --primary-500: oklch(0.60 0.25 240);
+    --primary-600: oklch(0.70 0.28 240);
+
+    /* Danger Color Scale (Dark Mode) - Red */
+    --danger-100: oklch(0.40 0.15 25);
+    --danger-200: oklch(0.45 0.18 25);
+    --danger-300: oklch(0.50 0.20 25);
+    --danger-400: oklch(0.55 0.22 25);
+    --danger-500: oklch(0.65 0.15 25);
+    --danger-600: oklch(0.70 0.18 25);
+
+    /* Warning Color Scale (Dark Mode) - Orange */
+    --warning-100: oklch(0.50 0.15 65);
+    --warning-200: oklch(0.55 0.18 65);
+    --warning-300: oklch(0.60 0.20 65);
+    --warning-400: oklch(0.65 0.22 65);
+    --warning-500: oklch(0.75 0.15 65);
+    --warning-600: oklch(0.80 0.18 65);
+
+    /* Success Color Scale (Dark Mode) - Green */
+    --success-100: oklch(0.40 0.15 142);
+    --success-200: oklch(0.45 0.18 142);
+    --success-300: oklch(0.50 0.20 142);
+    --success-400: oklch(0.55 0.22 142);
+    --success-500: oklch(0.55 0.15 142);
+    --success-600: oklch(0.60 0.18 142);
+
+    /* Info Color Scale (Dark Mode) - Cyan/Teal */
+    --info-100: oklch(0.40 0.15 200);
+    --info-200: oklch(0.45 0.18 200);
+    --info-300: oklch(0.50 0.20 200);
+    --info-400: oklch(0.55 0.22 200);
+    --info-500: oklch(0.65 0.15 200);
+    --info-600: oklch(0.70 0.18 200);
+
+    /* Semantic Colors - Dark Mode */
+    --semantic-accent: oklch(0.60 0.25 240);
+    --semantic-accent-light: oklch(0.70 0.20 240);
+    --semantic-action: oklch(0.65 0.25 240);
+    --semantic-action-light: oklch(0.75 0.22 240);
+    --semantic-danger: oklch(0.65 0.15 25);
+    --semantic-danger-light: oklch(0.75 0.12 25);
+    --semantic-warning: oklch(0.75 0.15 65);
+    --semantic-warning-light: oklch(0.80 0.12 65);
+    --semantic-success: oklch(0.55 0.15 142);
+    --semantic-success-light: oklch(0.65 0.12 142);
+    --semantic-info: oklch(0.65 0.15 200);
+    --semantic-info-light: oklch(0.75 0.12 200);
   }
 
   * {
     border-color: var(--border);
   }
+
+  /* ============================================
+     Structured Color System - Utility Classes
+     ============================================ */
+
+  /* Fill Utilities */
+  .fill-base-100 { background-color: var(--fill-base-100); }
+  .fill-base-200 { background-color: var(--fill-base-200); }
+  .fill-base-300 { background-color: var(--fill-base-300); }
+  .fill-base-400 { background-color: var(--fill-base-400); }
+  .fill-base-500 { background-color: var(--fill-base-500); }
+  .fill-base-600 { background-color: var(--fill-base-600); }
+
+  .fill-contrast-100 { background-color: var(--fill-contrast-100); }
+  .fill-contrast-200 { background-color: var(--fill-contrast-200); }
+  .fill-contrast-300 { background-color: var(--fill-contrast-300); }
+  .fill-contrast-400 { background-color: var(--fill-contrast-400); }
+  .fill-contrast-500 { background-color: var(--fill-contrast-500); }
+  .fill-contrast-600 { background-color: var(--fill-contrast-600); }
+
+  /* Stroke Utilities */
+  .stroke-base-100 { border-color: var(--stroke-base-100); }
+  .stroke-base-200 { border-color: var(--stroke-base-200); }
+  .stroke-base-300 { border-color: var(--stroke-base-300); }
+  .stroke-base-400 { border-color: var(--stroke-base-400); }
+  .stroke-base-500 { border-color: var(--stroke-base-500); }
+  .stroke-base-600 { border-color: var(--stroke-base-600); }
+
+  .stroke-contrast-100 { border-color: var(--stroke-contrast-100); }
+  .stroke-contrast-200 { border-color: var(--stroke-contrast-200); }
+  .stroke-contrast-300 { border-color: var(--stroke-contrast-300); }
+  .stroke-contrast-400 { border-color: var(--stroke-contrast-400); }
+  .stroke-contrast-500 { border-color: var(--stroke-contrast-500); }
+  .stroke-contrast-600 { border-color: var(--stroke-contrast-600); }
+
+  /* Alt Utilities */
+  .alt-base-100 { background-color: var(--alt-base-100); }
+  .alt-base-200 { background-color: var(--alt-base-200); }
+  .alt-base-300 { background-color: var(--alt-base-300); }
+  .alt-base-400 { background-color: var(--alt-base-400); }
+  .alt-base-500 { background-color: var(--alt-base-500); }
+  .alt-base-600 { background-color: var(--alt-base-600); }
+
+  .alt-contrast-100 { background-color: var(--alt-contrast-100); }
+  .alt-contrast-200 { background-color: var(--alt-contrast-200); }
+  .alt-contrast-300 { background-color: var(--alt-contrast-300); }
+  .alt-contrast-400 { background-color: var(--alt-contrast-400); }
+  .alt-contrast-500 { background-color: var(--alt-contrast-500); }
+  .alt-contrast-600 { background-color: var(--alt-contrast-600); }
+
+  /* Text Utilities */
+  .text-base-400 { color: var(--text-base-400); }
+  .text-base-500 { color: var(--text-base-500); }
+  .text-base-600 { color: var(--text-base-600); }
+
+  .text-contrast-400 { color: var(--text-contrast-400); }
+  .text-contrast-500 { color: var(--text-contrast-500); }
+  .text-contrast-600 { color: var(--text-contrast-600); }
+
+  /* Primary Scale Utilities */
+  .primary-100 { background-color: var(--primary-100); color: var(--text-contrast-600); }
+  .primary-200 { background-color: var(--primary-200); color: var(--text-contrast-600); }
+  .primary-300 { background-color: var(--primary-300); color: var(--text-contrast-600); }
+  .primary-400 { background-color: var(--primary-400); color: var(--text-contrast-600); }
+  .primary-500 { background-color: var(--primary-500); color: var(--text-contrast-600); }
+  .primary-600 { background-color: var(--primary-600); color: var(--text-contrast-600); }
+
+  /* Semantic Color Utilities */
+  .semantic-accent { background-color: var(--semantic-accent); color: var(--semantic-accent-light); }
+  .semantic-accent-light { background-color: var(--semantic-accent-light); color: var(--semantic-accent); }
+  .semantic-action { background-color: var(--semantic-action); color: var(--semantic-action-light); }
+  .semantic-action-light { background-color: var(--semantic-action-light); color: var(--semantic-action); }
+  .semantic-danger { background-color: var(--semantic-danger); color: var(--semantic-danger-light); }
+  .semantic-danger-light { background-color: var(--semantic-danger-light); color: var(--semantic-danger); }
+  .semantic-warning { background-color: var(--semantic-warning); color: var(--semantic-warning-light); }
+  .semantic-warning-light { background-color: var(--semantic-warning-light); color: var(--semantic-warning); }
+  .semantic-success { background-color: var(--semantic-success); color: var(--semantic-success-light); }
+  .semantic-success-light { background-color: var(--semantic-success-light); color: var(--semantic-success); }
+  .semantic-info { background-color: var(--semantic-info); color: var(--semantic-info-light); }
+  .semantic-info-light { background-color: var(--semantic-info-light); color: var(--semantic-info); }
 
   html {
     font-family: var(--font-family-sans);
@@ -961,6 +1331,1698 @@
     transform: translate3d(0, 0, 0);
   }
 
+  /* ============================================
+     Spacing & Negative Space System
+     ============================================ */
 
+  /* Negative Space Utilities - Breathing room for content */
+  .negative-space-sm {
+    padding: var(--spacing-4);
+  }
+
+  .negative-space-md {
+    padding: var(--spacing-6);
+  }
+
+  .negative-space-lg {
+    padding: var(--spacing-8);
+  }
+
+  .negative-space-xl {
+    padding: var(--spacing-12);
+  }
+
+  /* Container Padding Utilities */
+  .container-padding {
+    padding-left: var(--spacing-4);
+    padding-right: var(--spacing-4);
+  }
+
+  .container-padding-md {
+    padding-left: var(--spacing-6);
+    padding-right: var(--spacing-6);
+  }
+
+  .container-padding-lg {
+    padding-left: var(--spacing-8);
+    padding-right: var(--spacing-8);
+  }
+
+  /* ============================================
+     Grid System Utilities
+     ============================================ */
+
+  /* Auto-fit Grid - Responsive grid that fits available space */
+  .grid-auto-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-4);
+  }
+
+  .grid-auto-fill {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-4);
+  }
+
+  /* Golden Ratio Container - 1:1.618 ratio */
+  .golden-ratio-container {
+    aspect-ratio: 1 / 1.618;
+  }
+
+  .golden-ratio-width {
+    width: 61.8%;
+  }
+
+  .golden-ratio-height {
+    height: 61.8%;
+  }
+
+  /* Rule of Thirds Grid - Visual guide for composition */
+  .rule-thirds-grid {
+    position: relative;
+  }
+
+  .rule-thirds-grid::before,
+  .rule-thirds-grid::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .rule-thirds-grid::before {
+    top: 33.33%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: color-mix(in oklch, var(--border) 30%, transparent);
+  }
+
+  .rule-thirds-grid::after {
+    top: 66.66%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: color-mix(in oklch, var(--border) 30%, transparent);
+  }
+
+  /* Rule of Thirds - Vertical lines */
+  .rule-thirds-vertical {
+    position: relative;
+  }
+
+  .rule-thirds-vertical::before,
+  .rule-thirds-vertical::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 1000;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: color-mix(in oklch, var(--border) 30%, transparent);
+  }
+
+  .rule-thirds-vertical::before {
+    left: 33.33%;
+  }
+
+  .rule-thirds-vertical::after {
+    left: 66.66%;
+  }
+
+  /* ============================================
+     Typography Hierarchy Enhancements
+     ============================================ */
+
+  /* Extended Font Sizes */
+  .text-7xl {
+    font-size: var(--font-size-7xl);
+    line-height: var(--line-height-tight);
+  }
+
+  .text-8xl {
+    font-size: var(--font-size-8xl);
+    line-height: var(--line-height-tight);
+  }
+
+  .text-9xl {
+    font-size: var(--font-size-9xl);
+    line-height: var(--line-height-tight);
+  }
+
+  /* Typography Scale Utilities */
+  .text-scale-xs {
+    font-size: var(--font-size-xs);
+  }
+
+  .text-scale-sm {
+    font-size: var(--font-size-sm);
+  }
+
+  .text-scale-base {
+    font-size: var(--font-size-base);
+  }
+
+  .text-scale-lg {
+    font-size: var(--font-size-lg);
+  }
+
+  .text-scale-xl {
+    font-size: var(--font-size-xl);
+  }
+
+  /* Responsive Typography - Fluid typography */
+  .text-fluid {
+    font-size: clamp(var(--font-size-base), 2.5vw, var(--font-size-xl));
+  }
+
+  .text-fluid-lg {
+    font-size: clamp(var(--font-size-lg), 3vw, var(--font-size-2xl));
+  }
+
+  .text-fluid-xl {
+    font-size: clamp(var(--font-size-xl), 4vw, var(--font-size-3xl));
+  }
+
+  /* Typography Hierarchy Utilities */
+  .text-hierarchy-1 {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .text-hierarchy-2 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .text-hierarchy-3 {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+
+  .text-hierarchy-4 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-normal);
+  }
+
+  /* ============================================
+     Color System Improvements
+     ============================================ */
+
+  /* 60-30-10 Color Rule Utilities */
+  .color-60 {
+    background-color: var(--color-dominant);
+    color: var(--foreground);
+  }
+
+  .color-30 {
+    background-color: var(--color-secondary);
+    color: var(--foreground);
+  }
+
+  .color-10 {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  /* Semantic Color Status Utilities */
+  .status-success {
+    background-color: var(--success);
+    color: var(--success-foreground);
+  }
+
+  .status-error {
+    background-color: var(--destructive);
+    color: var(--destructive-foreground);
+  }
+
+  .status-warning {
+    background-color: var(--warning);
+    color: var(--warning-foreground);
+  }
+
+  .status-info {
+    background-color: var(--info);
+    color: var(--info-foreground);
+  }
+
+  /* Color Contrast Utilities - For WCAG AA compliance */
+  .contrast-high {
+    color: var(--foreground);
+    background-color: var(--background);
+  }
+
+  .contrast-medium {
+    color: var(--muted-foreground);
+    background-color: var(--muted);
+  }
+
+  /* Color Psychology Variants */
+  .color-warm {
+    --primary: var(--color-warm-primary);
+    --accent: var(--color-warm-accent);
+  }
+
+  .color-cool {
+    --primary: var(--color-cool-primary);
+    --accent: var(--color-cool-accent);
+  }
+
+  /* ============================================
+     Visual Hierarchy Utilities
+     ============================================ */
+
+  /* Focal Point Utilities */
+  .focal-point {
+    position: relative;
+    z-index: 10;
+  }
+
+  .focal-highlight {
+    position: relative;
+  }
+
+  .focal-highlight::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: var(--radius);
+    background: color-mix(in oklch, var(--primary) 20%, transparent);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--transition-base) var(--easing-ease);
+  }
+
+  .focal-highlight:hover::before,
+  .focal-highlight:focus::before {
+    opacity: 1;
+  }
+
+  /* Rhythm Utilities - Consistent spacing patterns */
+  .rhythm-1 > * + * {
+    margin-top: var(--spacing-4);
+  }
+
+  .rhythm-2 > * + * {
+    margin-top: var(--spacing-6);
+  }
+
+  .rhythm-3 > * + * {
+    margin-top: var(--spacing-8);
+  }
+
+  .rhythm-4 > * + * {
+    margin-top: var(--spacing-12);
+  }
+
+  /* Size Hierarchy Utilities */
+  .hierarchy-large {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .hierarchy-medium {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .hierarchy-small {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+  }
+
+  /* ============================================
+     Animation & Micro-interactions
+     ============================================ */
+
+  /* Enhanced Transition Utilities */
+  .transition-smooth {
+    transition: all var(--transition-base) var(--easing-smooth);
+  }
+
+  .transition-bounce {
+    transition: all var(--transition-base) var(--easing-bounce);
+  }
+
+  .transition-fast {
+    transition: all var(--transition-fast) var(--easing-ease);
+  }
+
+  .transition-slow {
+    transition: all var(--transition-slow) var(--easing-ease);
+  }
+
+  /* Micro-interaction Utilities */
+  .hover-lift {
+    transition: transform var(--transition-base) var(--easing-ease);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .hover-lift-lg {
+    transition: transform var(--transition-base) var(--easing-ease);
+  }
+
+  .hover-lift-lg:hover {
+    transform: translateY(-4px);
+  }
+
+  .hover-glow {
+    transition: box-shadow var(--transition-base) var(--easing-ease);
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 20px color-mix(in oklch, var(--primary) 40%, transparent);
+  }
+
+  .hover-glow-intense {
+    transition: box-shadow var(--transition-base) var(--easing-ease);
+  }
+
+  .hover-glow-intense:hover {
+    box-shadow: 0 0 30px color-mix(in oklch, var(--primary) 60%, transparent);
+  }
+
+  /* Loading State Animations */
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .loading-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loading-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  /* Feedback Animation Utilities */
+  .feedback-success {
+    animation: feedback-pulse 0.5s var(--easing-ease);
+  }
+
+  .feedback-error {
+    animation: feedback-shake 0.5s var(--easing-ease);
+  }
+
+  @keyframes feedback-pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes feedback-shake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-4px);
+    }
+    75% {
+      transform: translateX(4px);
+    }
+  }
+
+  /* ============================================
+     Accessibility Enhancements
+     ============================================ */
+
+  /* Enhanced Focus Ring Variants */
+  .focus-ring-sm {
+    outline: 1px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  .focus-ring-md {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .focus-ring-lg {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  .focus-ring-primary {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .focus-ring-destructive {
+    outline: 2px solid var(--destructive);
+    outline-offset: 2px;
+  }
+
+  /* Skip Link Utilities */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: var(--spacing-2) var(--spacing-4);
+    text-decoration: none;
+    z-index: 10000;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* High Contrast Mode Support */
+  @media (prefers-contrast: high) {
+    .high-contrast {
+      border: 2px solid var(--foreground);
+    }
+
+    .high-contrast-text {
+      color: var(--foreground);
+      background-color: var(--background);
+    }
+  }
+
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .hover-lift:hover,
+    .hover-lift-lg:hover {
+      transform: none;
+    }
+  }
+
+  /* ============================================
+     Responsive Design Utilities
+     ============================================ */
+
+  /* Container Query Utilities */
+  @container (min-width: 320px) {
+    .container-text-sm {
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  @container (min-width: 768px) {
+    .container-text-base {
+      font-size: var(--font-size-base);
+    }
+  }
+
+  @container (min-width: 1024px) {
+    .container-text-lg {
+      font-size: var(--font-size-lg);
+    }
+  }
+
+  /* Responsive Spacing Scale */
+  .responsive-spacing {
+    padding: var(--spacing-4);
+  }
+
+  @media (min-width: 768px) {
+    .responsive-spacing {
+      padding: var(--spacing-6);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .responsive-spacing {
+      padding: var(--spacing-8);
+    }
+  }
+
+  /* Breakpoint-specific Typography */
+  @media (min-width: 768px) {
+    .md-text-lg {
+      font-size: var(--font-size-lg);
+    }
+
+    .md-text-xl {
+      font-size: var(--font-size-xl);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .lg-text-2xl {
+      font-size: var(--font-size-2xl);
+    }
+
+    .lg-text-3xl {
+      font-size: var(--font-size-3xl);
+    }
+  }
+
+  /* Radio Group Animated Variant Styles */
+  .radio-animated-label {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  .radio-animated-label::before {
+    position: absolute;
+    content: "";
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    height: 100%;
+    min-height: 2.5rem;
+    z-index: -1;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border-radius: var(--radius);
+    background-color: transparent;
+  }
+
+  .radio-animated-label:hover::before {
+    transition: all 0.2s ease;
+    background-color: var(--muted);
+  }
+
+  .radio-animated-label:has(input:checked)::before {
+    background-color: var(--card);
+  }
+
+  .radio-animated-label:has(input:disabled)::before {
+    opacity: 0.5;
+  }
+
+  .radio-animated-input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--card);
+    border: 2px solid var(--border);
+    position: relative;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .radio-animated-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    animation: radio-pulse 0.7s forwards;
+  }
+
+  .radio-animated-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .radio-animated-input::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    transition: all 0.1s cubic-bezier(0.165, 0.84, 0.44, 1);
+    background-color: var(--primary-foreground);
+    transform: scale(0);
+    position: absolute;
+  }
+
+  .radio-animated-input:checked::before {
+    transform: scale(1);
+  }
+
+  @keyframes radio-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 40%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 8px color-mix(in oklch, var(--primary) 0%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 0%, transparent);
+    }
+  }
+
+  .radio-animated-text {
+    user-select: none;
+  }
+
+  /* Bordered Radio Variant - Bordered container around radio option */
+  .radio-wrapper-bordered {
+    width: 100%;
+  }
+
+  .radio-bordered-label {
+    display: flex;
+    align-items: flex-start;
+    text-align: left;
+    min-width: 140px;
+    justify-content: space-between;
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 20%, transparent);
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+    cursor: pointer;
+    background-color: var(--background);
+  }
+
+  .radio-bordered-label:not(:has(input:disabled)):hover {
+    background-color: var(--muted);
+  }
+
+  .radio-bordered-label:has(input:disabled) {
+    opacity: 0.8;
+    cursor: not-allowed;
+    background-color: var(--muted);
+  }
+
+  .radio-bordered-label:has(input:checked) {
+    box-shadow:
+      0 0 0 1.5px var(--primary),
+      0 0 0 1px color-mix(in oklch, var(--foreground) 20%, transparent);
+  }
+
+  .radio-bordered-label:has(input:focus) {
+    box-shadow:
+      0 0 0 1.5px var(--primary),
+      0 0 0 4px color-mix(in oklch, var(--primary) 30%, transparent),
+      0 0 0 1px color-mix(in oklch, var(--foreground) 20%, transparent);
+  }
+
+  .radio-bordered-content {
+    display: flex;
+    gap: 0.75em;
+    align-items: flex-start;
+  }
+
+  .radio-bordered-text {
+    color: var(--foreground);
+    line-height: 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .radio-bordered-input {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    display: inline-block;
+    vertical-align: middle;
+    background-origin: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    color: var(--primary);
+    background-color: var(--background);
+    border: 1px solid color-mix(in oklch, var(--foreground) 30%, transparent) !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border-radius: 9999px;
+    width: 1rem;
+    height: 1rem;
+    margin: 2px 0 0;
+    transition: all 0.15s ease-in-out;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Dark mode: lighter border for visibility */
+  .dark .radio-bordered-input {
+    border-color: color-mix(in oklch, var(--foreground) 40%, transparent) !important;
+  }
+
+  .radio-bordered-input:checked {
+    border-color: transparent;
+    background-color: currentColor;
+    background-size: 100% 100%;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-image: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9IiNmZmYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjMiLz48L3N2Zz4=");
+  }
+
+  .radio-bordered-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 30%, transparent), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .radio-bordered-input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 30%, transparent), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .radio-bordered-input:disabled {
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Rating Star Variant - Star rating with hover effects */
+  .radio-wrapper-rating {
+    display: flex;
+    flex-direction: row-reverse; /* Reverse order so stars appear 5 to 1 */
+    justify-content: flex-end;
+    gap: 0;
+  }
+
+  .radio-rating-input {
+    position: absolute;
+    appearance: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .radio-rating-label {
+    float: right;
+    cursor: pointer;
+    font-size: 1.875rem; /* 30px */
+    color: color-mix(in oklch, var(--foreground) 40%, transparent);
+    transition: fill 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .radio-rating-label svg {
+    fill: currentColor;
+    transition: fill 0.3s ease;
+  }
+
+  /* Hover effects - highlight star and all stars to the right (higher ratings) */
+  .radio-wrapper-rating > .radio-rating-input:checked + .radio-rating-label:hover,
+  .radio-wrapper-rating > .radio-rating-input:checked + .radio-rating-label:hover ~ .radio-rating-label,
+  .radio-wrapper-rating > .radio-rating-input:checked ~ .radio-rating-label:hover,
+  .radio-wrapper-rating > .radio-rating-input:checked ~ .radio-rating-label:hover ~ .radio-rating-label,
+  .radio-wrapper-rating > .radio-rating-label:hover ~ .radio-rating-input:checked ~ .radio-rating-label {
+    color: oklch(0.65 0.15 70); /* Orange color for hover */
+  }
+
+  .radio-wrapper-rating > .radio-rating-label:hover,
+  .radio-wrapper-rating > .radio-rating-label:hover ~ .radio-rating-label {
+    color: oklch(0.70 0.15 70); /* Lighter orange for hover */
+  }
+
+  .radio-wrapper-rating > .radio-rating-label:hover svg,
+  .radio-wrapper-rating > .radio-rating-label:hover ~ .radio-rating-label svg {
+    fill: oklch(0.70 0.15 70); /* Lighter orange for hover */
+  }
+
+  /* Selected stars - bright glowing orange, no border */
+  .radio-wrapper-rating > .radio-rating-input:checked ~ .radio-rating-label svg {
+    fill: oklch(0.75 0.20 70) !important; /* Bright orange color for selected */
+    filter: drop-shadow(0 0 4px oklch(0.75 0.20 70 / 0.6)) drop-shadow(0 0 8px oklch(0.75 0.20 70 / 0.4));
+    stroke: none !important; /* Remove any stroke/border */
+  }
+
+  /* Half-star support - clip the right half */
+  .radio-rating-label-half {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .radio-rating-label-half svg {
+    clip-path: inset(0 50% 0 0);
+  }
+
+  /* When a half-star is selected, show full star with clip */
+  .radio-wrapper-rating > .radio-rating-input:checked[data-half="true"] ~ .radio-rating-label svg,
+  .radio-wrapper-rating > .radio-rating-input:checked ~ .radio-rating-label-half svg {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* For half-star hover, show partial fill */
+  .radio-wrapper-rating > .radio-rating-label-half:hover svg {
+    clip-path: inset(0 50% 0 0);
+  }
+
+  .radio-wrapper-rating > .radio-rating-input:disabled + .radio-rating-label,
+  .radio-wrapper-rating > .radio-rating-input:disabled ~ .radio-rating-label {
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .radio-wrapper-rating > .radio-rating-input:disabled + .radio-rating-label svg,
+  .radio-wrapper-rating > .radio-rating-input:disabled ~ .radio-rating-label svg {
+    fill: var(--muted-foreground);
+  }
+
+
+  /* Slider Glow Effect */
+  .slider-glow {
+    animation: radio-pulse 0.7s forwards;
+  }
+
+  /* Slider Neon Variant - Only glows during interaction */
+  .slider-neon-track {
+    background: color-mix(in oklch, var(--secondary) 60%, transparent);
+    border: 1px solid color-mix(in oklch, var(--primary) 30%, transparent);
+    box-shadow:
+      0 0 4px color-mix(in oklch, var(--primary) 20%, transparent),
+      0 0 8px color-mix(in oklch, var(--primary) 15%, transparent),
+      inset 0 0 4px color-mix(in oklch, var(--primary) 10%, transparent);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .slider-neon-range {
+    background: var(--primary);
+    box-shadow:
+      0 0 6px color-mix(in oklch, var(--primary) 80%, transparent),
+      0 0 12px color-mix(in oklch, var(--primary) 60%, transparent),
+      0 0 18px color-mix(in oklch, var(--primary) 40%, transparent),
+      inset 0 0 4px color-mix(in oklch, var(--primary-foreground) 20%, transparent);
+    animation: slider-neon-pulse 2s ease-in-out infinite;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .slider-neon-thumb {
+    box-shadow:
+      0 0 8px color-mix(in oklch, var(--primary) 70%, transparent),
+      0 0 16px color-mix(in oklch, var(--primary) 50%, transparent),
+      0 0 24px color-mix(in oklch, var(--primary) 30%, transparent);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+  }
+
+  .slider-neon-thumb:hover {
+    box-shadow:
+      0 0 12px color-mix(in oklch, var(--primary) 80%, transparent),
+      0 0 24px color-mix(in oklch, var(--primary) 60%, transparent),
+      0 0 36px color-mix(in oklch, var(--primary) 40%, transparent);
+  }
+
+  @keyframes slider-neon-pulse {
+    0%, 100% {
+      box-shadow:
+        0 0 6px color-mix(in oklch, var(--primary) 80%, transparent),
+        0 0 12px color-mix(in oklch, var(--primary) 60%, transparent),
+        0 0 18px color-mix(in oklch, var(--primary) 40%, transparent),
+        inset 0 0 4px color-mix(in oklch, var(--primary-foreground) 20%, transparent);
+    }
+    50% {
+      box-shadow:
+        0 0 8px color-mix(in oklch, var(--primary) 90%, transparent),
+        0 0 16px color-mix(in oklch, var(--primary) 70%, transparent),
+        0 0 24px color-mix(in oklch, var(--primary) 50%, transparent),
+        inset 0 0 6px color-mix(in oklch, var(--primary-foreground) 30%, transparent);
+    }
+  }
+
+  /* Tabs Animated Styles */
+  [role="tab"] {
+    position: relative;
+  }
+
+  /* Hover effect for inactive tabs - only apply if not already styled */
+  [role="tab"][data-state="inactive"]:not([data-variant="underline"]):not([data-variant="line"]):hover {
+    background-color: color-mix(in oklch, var(--muted) 80%, transparent);
+    transition: background-color 0.15s ease;
+  }
+
+  /* Smooth content transitions */
+  [role="tabpanel"] {
+    animation: tab-content-fade 0.2s ease-in;
+  }
+
+  @keyframes tab-content-fade {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Sliding indicator animation - handled by component */
+  [role="tablist"] > div[aria-hidden="true"] {
+    pointer-events: none;
+  }
+
+  /* Make active tab background transparent when sliding indicator is present */
+  [role="tablist"][data-has-indicator="true"] [role="tab"][data-state="active"] {
+    background-color: transparent !important;
+  }
+
+  /* Bar variants - bar line on selected tab with animation */
+  [role="tab"][data-variant="bar-top"],
+  [role="tab"][data-variant="bar-bottom"],
+  [role="tab"][data-variant="bar-left"],
+  [role="tab"][data-variant="bar-right"] {
+    position: relative;
+  }
+
+  /* Horizontal: bar-top - bar on top edge */
+  [role="tablist"][data-orientation="horizontal"] [role="tab"][data-variant="bar-top"][data-state="active"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--primary);
+    border-radius: 0 0 2px 2px;
+    animation: bar-fade-in 0.2s ease-in-out;
+  }
+
+  /* Horizontal: bar-bottom - bar on bottom edge */
+  [role="tablist"][data-orientation="horizontal"] [role="tab"][data-variant="bar-bottom"][data-state="active"]::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--primary);
+    border-radius: 2px 2px 0 0;
+    animation: bar-fade-in 0.2s ease-in-out;
+  }
+
+  /* Vertical: bar-left - bar on left edge */
+  [role="tablist"][data-orientation="vertical"] [role="tab"][data-variant="bar-left"][data-state="active"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--primary);
+    border-radius: 0 2px 2px 0;
+    animation: bar-fade-in 0.2s ease-in-out;
+  }
+
+  /* Vertical: bar-right - bar on right edge */
+  [role="tablist"][data-orientation="vertical"] [role="tab"][data-variant="bar-right"][data-state="active"]::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--primary);
+    border-radius: 2px 0 0 2px;
+    animation: bar-fade-in 0.2s ease-in-out;
+  }
+
+  /* Add padding to accommodate the bar */
+  [role="tablist"][data-orientation="horizontal"] [role="tab"][data-variant="bar-top"] {
+    padding-top: 0.5rem;
+  }
+
+  [role="tablist"][data-orientation="horizontal"] [role="tab"][data-variant="bar-bottom"] {
+    padding-bottom: 0.5rem;
+  }
+
+  [role="tablist"][data-orientation="vertical"] [role="tab"][data-variant="bar-left"] {
+    padding-left: 1rem;
+  }
+
+  [role="tablist"][data-orientation="vertical"] [role="tab"][data-variant="bar-right"] {
+    padding-right: 1rem;
+  }
+
+  /* Bar fade-in animation */
+  @keyframes bar-fade-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Underline variant animation - sliding underline indicator */
+  [role="tablist"][data-has-indicator="true"][data-variant="underline"] [role="tab"][data-state="active"] {
+    border-color: transparent !important;
+  }
+
+  /* Enclosed variant animation - sliding background indicator */
+  [role="tablist"][data-has-indicator="true"][data-variant="enclosed"] [role="tab"][data-state="active"] {
+    border-color: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* Bar variants - hide default borders/backgrounds when using sliding indicator */
+  [role="tablist"][data-has-indicator="true"][data-variant="bar-top"] [role="tab"][data-state="active"]::before,
+  [role="tablist"][data-has-indicator="true"][data-variant="bar-bottom"] [role="tab"][data-state="active"]::before,
+  [role="tablist"][data-has-indicator="true"][data-variant="bar-left"] [role="tab"][data-state="active"]::before,
+  [role="tablist"][data-has-indicator="true"][data-variant="bar-right"] [role="tab"][data-state="active"]::before {
+    display: none;
+  }
+
+  /* ============================================
+     Universal Sliding Indicator Animation Utilities
+     Reusable for any component that needs sliding indicator
+     ============================================ */
+
+  /* Sliding indicator base - for tabs, toggle groups, radio groups, etc. */
+  .sliding-indicator {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    transition:
+      left 0.3s var(--easing-smooth),
+      top 0.3s var(--easing-smooth),
+      width 0.3s var(--easing-smooth),
+      height 0.3s var(--easing-smooth);
+  }
+
+  /* Sliding indicator with bounce effect */
+  .sliding-indicator-bounce {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    transition:
+      left 0.3s var(--easing-bounce),
+      top 0.3s var(--easing-bounce),
+      width 0.3s var(--easing-bounce),
+      height 0.3s var(--easing-bounce);
+  }
+
+  /* Sliding indicator - fast */
+  .sliding-indicator-fast {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    transition:
+      left 0.2s var(--easing-smooth),
+      top 0.2s var(--easing-smooth),
+      width 0.2s var(--easing-smooth),
+      height 0.2s var(--easing-smooth);
+  }
+
+  /* Sliding indicator - slow */
+  .sliding-indicator-slow {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    transition:
+      left 0.4s var(--easing-smooth),
+      top 0.4s var(--easing-smooth),
+      width 0.4s var(--easing-smooth),
+      height 0.4s var(--easing-smooth);
+  }
+
+  /* Sliding indicator container - must be relative */
+  .sliding-indicator-container {
+    position: relative;
+  }
+
+  /* Sliding indicator target - must be relative with z-index */
+  .sliding-indicator-target {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* ============================================
+     Mobile-First Layout Utilities
+     ============================================ */
+
+  /* Mobile sidebar hiding */
+  @media (max-width: 767px) {
+    .sidebar-mobile-hidden {
+      display: none !important;
+    }
+  }
+
+  /* Responsive grid columns */
+  .grid-mobile-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  @media (min-width: 768px) {
+    .grid-mobile-1 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid-mobile-1 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* Mobile padding adjustments */
+  .mobile-padding {
+    padding: var(--spacing-4);
+  }
+
+  @media (min-width: 768px) {
+    .mobile-padding {
+      padding: var(--spacing-6);
+    }
+  }
+
+  /* Mobile text size adjustments */
+  @media (max-width: 767px) {
+    .mobile-text-sm {
+      font-size: var(--font-size-sm);
+    }
+
+    .mobile-text-base {
+      font-size: var(--font-size-base);
+    }
+
+    .mobile-hide {
+      display: none !important;
+    }
+
+    .mobile-full-width {
+      width: 100% !important;
+    }
+  }
+
+  /* Mobile sidebar overlay */
+  @media (max-width: 767px) {
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: oklch(0 0 0 / 0.5);
+      z-index: 40;
+    }
+  }
+
+  /* Responsive grid column spans for DashboardLayout */
+  @media (min-width: 768px) {
+    [data-desktop-span] {
+      grid-column: span var(--desktop-span, 1) !important;
+    }
+  }
+
+  /* Alternative: Use data attributes for responsive spans */
+  @media (min-width: 768px) {
+    [data-desktop-span="1"] { grid-column: span 1 !important; }
+    [data-desktop-span="2"] { grid-column: span 2 !important; }
+    [data-desktop-span="3"] { grid-column: span 3 !important; }
+    [data-desktop-span="4"] { grid-column: span 4 !important; }
+    [data-desktop-span="5"] { grid-column: span 5 !important; }
+    [data-desktop-span="6"] { grid-column: span 6 !important; }
+  }
+
+  /* ============================================
+     Select Component - Reusable Animations & Effects
+     ============================================ */
+
+  /* CSS Custom Properties for Select Neon Effect */
+  @supports (background: radial-gradient(ellipse at 50% 50%, red, blue)) {
+    :root {
+      --select-bg-x: 50;
+      --select-bg-y: -200;
+      --select-radial-color: var(--primary);
+    }
+  }
+
+  /* Select Neon Glow Animation */
+  @keyframes select-glow {
+    from {
+      --select-bg-x: 50;
+      --select-bg-y: -200;
+      --select-radial-color: var(--primary);
+    }
+    50% {
+      --select-bg-x: 60;
+      --select-bg-y: 120;
+      --select-radial-color: color-mix(in oklch, var(--primary) 80%, transparent);
+    }
+    to {
+      --select-bg-x: 60;
+      --select-bg-y: 120;
+      --select-radial-color: var(--muted);
+    }
+  }
+
+  /* Select Item Slide-in Animation */
+  @keyframes select-item-slide {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Select Pop Animation */
+  @keyframes select-pop {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+
+  /* ============================================
+     Universal Menu Item Hover & Selected States
+     Reusable for Select, Dropdown, Popover items
+     ============================================ */
+
+  /* Reusable Menu Item Hover Effect - Subtle hover, primary subtle selected */
+  .menu-item-hover {
+    transition: background-color 0.2s ease;
+  }
+
+  /* Subtle hover: darker shade of popover background with 20% opacity (light theme) */
+  .menu-item-hover:hover:not([data-selected="true"]):not([data-disabled="true"]):not(:disabled) {
+    background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 20%, transparent);
+  }
+
+  /* Dark theme: increase opacity for better visibility */
+  .dark .menu-item-hover:hover:not([data-selected="true"]):not([data-disabled="true"]):not(:disabled) {
+    background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 50%, transparent);
+  }
+
+  /* Selected state: primary-400 (non-text elements) with 20% opacity (light theme) */
+  .menu-item-hover[data-selected="true"] {
+    background-color: color-mix(in oklch, var(--primary-400) 20%, transparent);
+  }
+
+  /* Dark theme: increase selected state opacity for better visibility */
+  .dark .menu-item-hover[data-selected="true"] {
+    background-color: color-mix(in oklch, var(--primary-400) 40%, transparent);
+  }
+
+  /* Selected item hover: slightly lighter primary shade with 30% opacity (light theme) */
+  .menu-item-hover[data-selected="true"]:hover:not([data-disabled="true"]):not(:disabled) {
+    background-color: color-mix(in oklch, var(--primary-300) 30%, transparent);
+  }
+
+  /* Dark theme: increase selected hover opacity */
+  .dark .menu-item-hover[data-selected="true"]:hover:not([data-disabled="true"]):not(:disabled) {
+    background-color: color-mix(in oklch, var(--primary-300) 50%, transparent);
+  }
+
+  /* Focus state: same as hover for consistency (light theme) */
+  .menu-item-hover:focus-visible:not([data-selected="true"]) {
+    background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 20%, transparent);
+    outline: none;
+  }
+
+  /* Dark theme: increase focus opacity */
+  .dark .menu-item-hover:focus-visible:not([data-selected="true"]) {
+    background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 50%, transparent);
+    outline: none;
+  }
+
+  .menu-item-hover[data-selected="true"]:focus-visible {
+    background-color: color-mix(in oklch, var(--primary-300) 30%, transparent);
+    outline: none;
+  }
+
+  /* Dark theme: increase selected focus opacity */
+  .dark .menu-item-hover[data-selected="true"]:focus-visible {
+    background-color: color-mix(in oklch, var(--primary-300) 50%, transparent);
+    outline: none;
+  }
+
+  /* Backward compatibility: select-item-hover uses same styles */
+  .select-item-hover {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .select-item-hover:hover {
+    background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 20%, transparent);
+  }
+
+  /* Dark theme: increase opacity for better visibility */
+  .dark .select-item-hover:hover {
+    background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 50%, transparent);
+  }
+
+  .select-item-hover[data-selected="true"] {
+    background-color: color-mix(in oklch, var(--primary-400) 20%, transparent);
+  }
+
+  /* Dark theme: increase selected state opacity */
+  .dark .select-item-hover[data-selected="true"] {
+    background-color: color-mix(in oklch, var(--primary-400) 40%, transparent);
+  }
+
+  .select-item-hover[data-selected="true"]:hover {
+    background-color: color-mix(in oklch, var(--primary-300) 30%, transparent);
+  }
+
+  /* Dark theme: increase selected hover opacity */
+  .dark .select-item-hover[data-selected="true"]:hover {
+    background-color: color-mix(in oklch, var(--primary-300) 50%, transparent);
+  }
+
+  /* ============================================
+     Calendar Date Range Selection - Corner Radius Animations
+     ============================================ */
+
+  /* When only start date is selected: left corners rounded (top-left, bottom-left) */
+  .rdp-day.day-range-start-only {
+    border-top-left-radius: calc(var(--radius) - 2px) !important;
+    border-bottom-left-radius: calc(var(--radius) - 2px) !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    transition: border-radius 0.2s ease-in-out;
+  }
+
+  /* When only end date is selected: right corners rounded (top-right, bottom-right) */
+  .rdp-day.day-range-end-only {
+    border-top-right-radius: calc(var(--radius) - 2px) !important;
+    border-bottom-right-radius: calc(var(--radius) - 2px) !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    transition: border-radius 0.2s ease-in-out;
+  }
+
+  /* Range start: left corners rounded */
+  .rdp-day.day-range-start {
+    border-top-left-radius: calc(var(--radius) - 2px);
+    border-bottom-left-radius: calc(var(--radius) - 2px);
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    transition: border-radius 0.2s ease-in-out;
+  }
+
+  /* Range end: right corners rounded */
+  .rdp-day.day-range-end {
+    border-top-right-radius: calc(var(--radius) - 2px);
+    border-bottom-right-radius: calc(var(--radius) - 2px);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    transition: border-radius 0.2s ease-in-out;
+  }
+
+  /* Range middle: no border radius, use primary color with opacity */
+  .rdp-day.day-range-middle {
+    border-radius: 0;
+    transition: border-radius 0.2s ease-in-out;
+    background-color: color-mix(in oklch, var(--primary) 20%, transparent) !important;
+    color: var(--primary-foreground);
+  }
+
+  /* Range start and end: use primary color with higher opacity */
+  .rdp-day.day-range-start,
+  .rdp-day.day-range-end {
+    background-color: color-mix(in oklch, var(--primary) 40%, transparent) !important;
+    color: var(--primary-foreground);
+  }
+
+  /* Range start-only and end-only: use primary color with higher opacity */
+  .rdp-day.day-range-start-only,
+  .rdp-day.day-range-end-only {
+    background-color: color-mix(in oklch, var(--primary) 40%, transparent) !important;
+    color: var(--primary-foreground);
+  }
+
+  /* Single selected day in range mode (when only one date selected) */
+  .rdp-day[aria-selected="true"]:not(.day-range-start):not(.day-range-end):not(.day-range-middle) {
+    transition: border-radius 0.2s ease-in-out;
+  }
+
+  /* ============================================
+     Calendar Day Hover - Match Select UI Design
+     ============================================ */
+
+  /* Calendar day hover: same background but darker shade, opacity 60% */
+  .calendar-day-hover:hover:not([aria-selected="true"]):not(.day-today) {
+    background-color: color-mix(in oklch, color-mix(in oklch, var(--popover) 80%, oklch(0 0 0)) 60%, transparent) !important;
+  }
+
+  /* Today hover - darker shade with opacity */
+  .calendar-day-hover.day-today:hover {
+    background-color: color-mix(in oklch, color-mix(in oklch, var(--accent) 80%, oklch(0 0 0)) 60%, transparent) !important;
+  }
+
+  /* Today styling: opacity with normal text color, higher z-index */
+  .rdp-day.day-today {
+    background-color: color-mix(in oklch, var(--accent) 60%, transparent) !important;
+    color: var(--foreground) !important;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Ensure today appears above range background - remove cell background when today is present */
+  .rdp-cell:has(.day-today) {
+    background-color: transparent !important;
+  }
+
+  /* Today when selected (single date) - keep today styling above selection */
+  .rdp-day.day-today[aria-selected="true"]:not(.day-range-start):not(.day-range-end):not(.day-range-middle) {
+    background-color: color-mix(in oklch, var(--primary) 40%, transparent) !important;
+    color: var(--foreground) !important;
+    z-index: 11;
+  }
+
+  /* Today in range - today should be visible above range */
+  .rdp-day.day-today.day-range-start,
+  .rdp-day.day-today.day-range-end,
+  .rdp-day.day-today.day-range-middle,
+  .rdp-day.day-today.day-range-start-only,
+  .rdp-day.day-today.day-range-end-only {
+    background-color: color-mix(in oklch, var(--accent) 60%, transparent) !important;
+    color: var(--foreground) !important;
+    z-index: 11;
+  }
+
+
+  /* Sidebar Hover-Expand Utilities */
+  .sidebar-hover-expand-wrapper {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .sidebar-hover-expand-wrapper:hover .sidebar-hover-expand {
+    width: var(--sidebar-width) !important;
+    z-index: 60;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar-hover-expand {
+    position: relative;
+    width: var(--sidebar-width-icon) !important;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 50;
+    overflow: hidden;
+  }
+
+  .sidebar-hover-expand-collapsed {
+    width: var(--sidebar-width-icon) !important;
+  }
+
+  .sidebar-hover-expand-expanded {
+    width: var(--sidebar-width) !important;
+  }
+
+  /* Mobile: Overlay behavior for hover-expand */
+  @media (max-width: 768px) {
+    .sidebar-hover-expand-wrapper {
+      position: relative;
+    }
+
+    .sidebar-hover-expand {
+      position: fixed !important;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 50;
+      width: var(--sidebar-width-mobile) !important;
+    }
+
+    .sidebar-hover-expand.mobile-open {
+      transform: translateX(0);
+      z-index: 60;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Overlay backdrop for mobile */
+    .sidebar-hover-expand.mobile-open::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+      pointer-events: auto;
+    }
+  }
+
+  /* Sidebar transition utilities */
+  .sidebar-transition {
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Ensure content area adjusts when sidebar expands */
+  .sidebar-hover-expand + main {
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Badge with Avatar - Enhanced styling with button-like effects */
+.badge-with-avatar {
+  position: relative;
+  overflow: visible;
+}
+
+.badge-with-avatar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.badge-with-avatar[data-has-avatar="true"] {
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.15) inset,
+    0 1px 1px 0 rgba(0, 0, 0, 0.075),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 2px 4px rgba(0, 0, 0, 0.05);
+  border-width: 1.5px;
+}
+
+.badge-with-avatar[data-has-avatar="true"]:hover {
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.2) inset,
+    0 2px 2px 0 rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 4px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+  transition: all 0.15s ease-in-out;
+}
+
+/* Enhanced avatar styling - now handled by Avatar component with button-like effects */
+
+/* Disabled Badge - More prominent border */
+.badge-disabled {
+  border-width: 2px !important;
+  border-color: color-mix(in oklch, var(--foreground) 40%, var(--border)) !important;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.badge-disabled[data-has-avatar="true"] {
+  border-width: 2.5px !important;
+  border-color: color-mix(in oklch, var(--foreground) 50%, var(--border)) !important;
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--foreground) 15%, transparent),
+    0 1px 2px 0 rgba(0, 0, 0, 0.08) inset,
+    0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.badge-disabled img {
+  opacity: 0.7;
+  filter: grayscale(20%);
+}
+
+/* Badge Remove Button - Enhanced visibility */
+.badge-remove-button {
+  min-width: 18px;
+  min-height: 18px;
+}
+
+/* Secondary badge outline - Enhanced border and text visibility */
+.badge-secondary-outline {
+  border-width: 2px !important;
+  border-color: color-mix(in oklch, var(--foreground) 50%, var(--border)) !important;
+  color: color-mix(in oklch, var(--foreground) 90%, transparent) !important;
+}
+
+.badge-secondary-outline:hover {
+  border-color: color-mix(in oklch, var(--foreground) 60%, var(--border)) !important;
+  color: var(--foreground) !important;
+}
+
+/* Secondary badge remove button - more prominent */
+[class*="border-secondary"] .badge-remove-button,
+[class*="bg-secondary"] .badge-remove-button {
+  color: color-mix(in oklch, var(--foreground) 95%, transparent) !important;
+  background-color: color-mix(in oklch, var(--foreground) 8%, transparent) !important;
+  border: 1px solid color-mix(in oklch, var(--foreground) 15%, transparent) !important;
+}
+
+[class*="border-secondary"] .badge-remove-button:hover,
+[class*="bg-secondary"] .badge-remove-button:hover {
+  color: var(--foreground) !important;
+  background-color: color-mix(in oklch, var(--foreground) 15%, transparent) !important;
+  border-color: color-mix(in oklch, var(--foreground) 25%, transparent) !important;
+  transform: scale(1.1);
+}
+
+/* Outline style secondary - even more contrast */
+[class*="border-secondary"][class*="bg-transparent"] .badge-remove-button {
+  background-color: color-mix(in oklch, var(--foreground) 12%, transparent) !important;
+  border-color: color-mix(in oklch, var(--foreground) 20%, transparent) !important;
+}
+
+/* Accent Glow Badge - Inverted colors for better contrast */
+.badge-accent-glow {
+  /* Light mode: Use darker accent (from dark mode palette) for better contrast */
+  background-color: color-mix(in oklch, oklch(0.49 0.20 145.4) 20%, transparent) !important;
+  color: oklch(0.49 0.20 145.4) !important;
+  box-shadow: 0 1px 2px 0 color-mix(in oklch, oklch(0.49 0.20 145.4) 30%, transparent) !important;
+}
+
+.badge-accent-glow:hover {
+  background-color: color-mix(in oklch, oklch(0.49 0.20 145.4) 25%, transparent) !important;
+}
+
+/* Ring color for light mode */
+.badge-accent-glow[class*="ring-"] {
+  --tw-ring-color: color-mix(in oklch, oklch(0.49 0.20 145.4) 30%, transparent) !important;
+}
+
+.dark .badge-accent-glow {
+  /* Dark mode: Use lighter accent (from light mode palette) for better contrast */
+  background-color: color-mix(in oklch, oklch(0.94 0.127 158.1) 10%, transparent) !important;
+  color: oklch(0.94 0.127 158.1) !important;
+  box-shadow: 0 1px 2px 0 color-mix(in oklch, oklch(0.94 0.127 158.1) 20%, transparent) !important;
+}
+
+.dark .badge-accent-glow:hover {
+  background-color: color-mix(in oklch, oklch(0.94 0.127 158.1) 15%, transparent) !important;
+}
+
+/* Ring color for dark mode */
+.dark .badge-accent-glow[class*="ring-"] {
+  --tw-ring-color: color-mix(in oklch, oklch(0.94 0.127 158.1) 20%, transparent) !important;
 }
 

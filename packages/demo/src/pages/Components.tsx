@@ -18,6 +18,7 @@ import { AvatarShowcase } from "../components/showcase/AvatarShowcase";
 import { TooltipShowcase } from "../components/showcase/TooltipShowcase";
 import { TableShowcase } from "../components/showcase/TableShowcase";
 import { OverlaysShowcase } from "../components/showcase/OverlaysShowcase";
+import { TableOfContentsShowcase } from "../components/showcase/TableOfContentsShowcase";
 import { Button } from "@ctesibius/meccs-ui";
 import { Settings, Package, ChevronRight, Home, HomeIcon } from "lucide-react";
 import { useDesignSystem } from "@ctesibius/meccs-ui";
@@ -121,6 +122,7 @@ const componentCategories: ComponentCategory[] = [
     components: [
       { id: "tabs", name: "Tabs", description: "Tab navigation" },
       { id: "accordion", name: "Accordion", description: "Collapsible content" },
+      { id: "table-of-contents", name: "Table of Contents", description: "Document navigation with scroll spy" },
       { id: "breadcrumb", name: "Breadcrumb", description: "Navigation trail" },
       { id: "pagination", name: "Pagination", description: "Page navigation" }
     ]
@@ -216,13 +218,13 @@ const Components = () => {
     return `/* Input Component CSS - OKLCH */
 .input {
   display: flex;
-  height: 2.5rem;
+  height: var(--spacing-10);
   width: 100%;
   border-radius: ${radius};
-  border: 1px solid oklch(0.9 0.0 0);
+  border: var(--border-width) var(--border-style) oklch(0.9 0.0 0);
   background-color: oklch(1.0 0.0 0);
-  padding: 0 0.75rem;
-  font-size: 0.875rem;
+  padding: 0 var(--spacing-3);
+  font-size: var(--font-size-sm);
   transition: all 0.2s;
 }
 
@@ -251,22 +253,22 @@ const Components = () => {
   border: 1px solid oklch(0.9 0.0 0);
   background-color: oklch(1.0 0.0 0);
   box-shadow: 0 1px 3px 0 color-mix(in oklch, oklch(0.15 0.0 0) 10%, transparent);
-  padding: 1.5rem;
+  padding: var(--spacing-6);
 }
 
 .card-header {
-  margin-bottom: 1rem;
+  margin-bottom: var(--spacing-4);
 }
 
 .card-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-2);
 }
 
 .card-description {
   color: oklch(0.45 0.0 0);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
 }`;
   };
 
@@ -294,8 +296,8 @@ const Components = () => {
   align-items: center;
   justify-content: center;
   border-radius: ${radius};
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   transition: all ${animationDuration} ${animationEasing};
   border: 1px solid transparent;
   cursor: pointer;
@@ -384,25 +386,25 @@ const Components = () => {
 
 /* Button Sizes */
 .btn-sm {
-  height: 2rem;
-  padding: 0 0.75rem;
-  font-size: 0.75rem;
+  height: var(--spacing-8);
+  padding: 0 var(--spacing-3);
+  font-size: var(--font-size-xs);
 }
 
 .btn-default {
-  height: 2.5rem;
-  padding: 0 1rem;
+  height: calc(var(--spacing-8) + var(--spacing-2));
+  padding: 0 var(--spacing-4);
 }
 
 .btn-lg {
-  height: 2.75rem;
-  padding: 0 2rem;
-  font-size: 1rem;
+  height: calc(var(--spacing-10) + var(--spacing-2));
+  padding: 0 var(--spacing-8);
+  font-size: var(--font-size-base);
 }
 
 .btn-icon {
-  height: 2.5rem;
-  width: 2.5rem;
+  height: calc(var(--spacing-8) + var(--spacing-2));
+  width: calc(var(--spacing-8) + var(--spacing-2));
   padding: 0;
 }
 
@@ -704,6 +706,9 @@ ${flowingIntensity > 0 ? `
 
       case "accordion":
         return <AccordionShowcase />;
+
+      case "table-of-contents":
+        return <TableOfContentsShowcase />;
 
       case "breadcrumb":
         return <BreadcrumbShowcase />;

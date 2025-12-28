@@ -1,7 +1,9 @@
 <style>
   /* Keep Storybook canvas + docs background in sync with design tokens */
   html,
+  html.dark,
   body,
+  body.dark,
   #root,
   #storybook-root,
   #docs-root,
@@ -11,6 +13,14 @@
     background-color: var(--background) !important;
     color: var(--foreground);
     transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Ensure dark mode applies to all Storybook containers */
+  html.dark body,
+  html.dark #root,
+  html.dark #storybook-root,
+  html.dark #docs-root {
+    background-color: var(--background) !important;
   }
 
   /* Docs typography */
@@ -66,4 +76,144 @@
   .docblock-code-toggle button:hover {
     background-color: var(--muted) !important;
   }
+
+  /* Canvas/Story container */
+  .os-host,
+  .os-host-overflow,
+  .os-host-resize-disabled,
+  .os-host-scrollbar-horizontal-hidden,
+  .os-host-scrollbar-vertical-hidden,
+  .os-host-transition {
+    background-color: var(--background) !important;
+  }
+
+  /* Story canvas background */
+  .sb-story,
+  .sb-main-padded,
+  [data-is-story="true"],
+  .sb-show-main,
+  .os-host,
+  .os-host-overflow {
+    background-color: var(--background) !important;
+  }
+
+  /* Canvas area in docs */
+  .sbdocs-content,
+  .sbdocs-wrapper {
+    background-color: var(--background) !important;
+  }
+
+  /* Story preview container */
+  .docs-story,
+  .sbdocs-preview .docs-story,
+  .sbdocs-preview {
+    background-color: var(--background) !important;
+  }
+
+  /* Storybook main canvas area */
+  .sb-show-main,
+  .sb-main-padded,
+  .sb-story,
+  [data-is-story="true"],
+  .os-host,
+  .os-host-overflow,
+  .os-host-resize-disabled {
+    background-color: var(--background) !important;
+  }
+
+  /* Canvas wrapper */
+  .os-host > .os-padding,
+  .os-host > .os-viewport {
+    background-color: var(--background) !important;
+  }
+
+  /* Code blocks - Light mode with proper contrast */
+  .sbdocs pre,
+  .sbdocs pre code {
+    background-color: var(--fill-base-300) !important;
+    color: var(--text-base-600) !important;
+    border: 1px solid var(--border) !important;
+  }
+
+  /* Inline code - Light mode */
+  .sbdocs code:not(pre code) {
+    background-color: var(--fill-base-300) !important;
+    color: var(--text-base-600) !important;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+  }
+
+  /* Syntax highlighting tokens - Light mode (override Storybook's default dark colors) */
+  html:not(.dark) .sbdocs pre code,
+  html:not(.dark) .sbdocs pre code *,
+  html:not(.dark) .sbdocs code * {
+    color: var(--text-base-600) !important;
+  }
+
+  /* Specific token overrides for light mode */
+  html:not(.dark) .sbdocs pre .token.keyword,
+  html:not(.dark) .sbdocs pre .token.operator,
+  html:not(.dark) .sbdocs pre .token.punctuation {
+    color: oklch(0.25 0.15 240) !important; /* Dark blue for keywords */
+  }
+
+  html:not(.dark) .sbdocs pre .token.string,
+  html:not(.dark) .sbdocs pre .token.attr-value {
+    color: oklch(0.35 0.15 120) !important; /* Dark green for strings */
+  }
+
+  html:not(.dark) .sbdocs pre .token.function,
+  html:not(.dark) .sbdocs pre .token.class-name {
+    color: oklch(0.30 0.15 280) !important; /* Dark purple for functions */
+  }
+
+  html:not(.dark) .sbdocs pre .token.comment {
+    color: oklch(0.50 0 0) !important; /* Medium gray for comments */
+  }
+
+  html:not(.dark) .sbdocs pre .token.tag,
+  html:not(.dark) .sbdocs pre .token.attr-name {
+    color: oklch(0.30 0.15 20) !important; /* Dark red/orange for tags */
+  }
+
+  /* Dark mode code blocks */
+  html.dark .sbdocs pre,
+  html.dark .sbdocs code,
+  html.dark .sbdocs pre code {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+  }
+
+  html.dark .sbdocs code:not(pre code) {
+    background-color: var(--muted) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* Ensure dark mode is applied */
+  html.dark .sb-show-main,
+  html.dark .sb-main-padded,
+  html.dark .sb-story,
+  html.dark [data-is-story="true"],
+  html.dark .os-host,
+  html.dark .sbdocs-wrapper,
+  html.dark .sbdocs-content {
+    background-color: var(--background) !important;
+  }
+
+  /* Reduce story container height in docs to minimize white space */
+  .docs-story,
+  .sbdocs-preview .docs-story {
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .sbdocs-preview {
+    min-height: auto !important;
+  }
+
+  /* Remove excessive padding from story containers */
+  .docs-story > div {
+    min-height: auto !important;
+  }
 </style>
+

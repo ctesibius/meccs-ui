@@ -47,6 +47,18 @@ when making changes to UI components, always run "npm run build:ui"
 - Use `border`, `border-2`, etc. with border colors from design tokens
 - Border colors: `border-border`, `border-input`
 
+### Menu Item Hover & Selected States
+
+- ALWAYS use `.menu-item-hover` class for menu items (Select, Dropdown, Popover items)
+- Use `data-selected="true"` attribute to indicate selected state
+- Use `data-disabled="true"` or `:disabled` for disabled states
+- NEVER use custom hover classes like `hover:bg-muted` or `hover:bg-accent` for menu items
+- The `.menu-item-hover` class provides:
+  - Subtle hover: 20% opacity (light theme), 50% opacity (dark theme)
+  - Selected state: primary-400 with 20% opacity (light), 40% opacity (dark)
+  - Selected hover: primary-300 with 30% opacity (light), 50% opacity (dark)
+  - Automatic focus-visible states matching hover behavior
+
 ## Component Structure Requirements
 
 1. **Import utilities**: All components must import `cn` from `@/lib/utils`
@@ -102,6 +114,23 @@ const Button = ({ variant = "default" }) => (
   />
 );
 
+// ✅ CORRECT - Menu item with consistent hover/selected states
+const MenuItem = ({ selected, disabled, children, ...props }) => (
+  <div
+    className={cn("menu-item-hover", "px-2 py-1.5 rounded-sm")}
+    data-selected={selected ? "true" : undefined}
+    data-disabled={disabled ? "true" : undefined}
+    {...props}
+  >
+    {children}
+  </div>
+);
+
+// ❌ WRONG - Custom hover classes for menu items
+const BadMenuItem = () => (
+  <div className="hover:bg-muted focus:bg-accent">Item</div>
+);
+
 // ❌ WRONG - Hardcoded colors
 const BadCard = () => (
   <div className="bg-[#ffffff] text-[#000000] rounded-[8px]" />
@@ -124,6 +153,15 @@ Common CSS variables to use via Tailwind classes:
 - Radius: `--radius`
 - Shadows: `--shadow-sm`, `--shadow`, `--shadow-md`, `--shadow-lg`, `--shadow-xl`
 - Typography: `--font-size-*`, `--font-weight-*`, `--line-height-*`
+
+## Utility Classes Reference
+
+Reusable utility classes defined in `index.css`:
+
+- `.menu-item-hover` - Consistent hover/selected states for menu items (Select, Dropdown, Popover)
+  - Automatically handles hover, selected, focus, and disabled states
+  - Theme-aware opacity (20% light, 50% dark for hover)
+  - Use with `data-selected="true"` for selected items
 
 ## Purpose
 

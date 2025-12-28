@@ -4,7 +4,7 @@ export default {
   darkMode: ["class"],
   content: [
     "./src/**/*.{ts,tsx}",
-    "../ui/src/**/*.{ts,tsx}" // Include library components
+    "../ui/src/**/*.{ts,tsx}",
   ],
   prefix: "",
   theme: {
@@ -78,53 +78,10 @@ export default {
           ring: "var(--sidebar-ring)",
         },
       },
-      fontFamily: {
-        sans: ["var(--font-family-sans)", "sans-serif"],
-        mono: ["var(--font-family-mono)", "monospace"],
-      },
-      fontSize: {
-        xs: "var(--font-size-xs)",
-        sm: "var(--font-size-sm)",
-        base: "var(--font-size-base)",
-        lg: "var(--font-size-lg)",
-        xl: "var(--font-size-xl)",
-        "2xl": "var(--font-size-2xl)",
-        "3xl": "var(--font-size-3xl)",
-        "4xl": "var(--font-size-4xl)",
-        "5xl": "var(--font-size-5xl)",
-        "6xl": "var(--font-size-6xl)",
-      },
-      fontWeight: {
-        normal: "var(--font-weight-normal)",
-        medium: "var(--font-weight-medium)",
-        semibold: "var(--font-weight-semibold)",
-        bold: "var(--font-weight-bold)",
-      },
-      lineHeight: {
-        none: "var(--line-height-none)",
-        tight: "var(--line-height-tight)",
-        normal: "var(--line-height-normal)",
-        relaxed: "var(--line-height-relaxed)",
-      },
-      letterSpacing: {
-        tighter: "var(--letter-spacing-tighter)",
-        tight: "var(--letter-spacing-tight)",
-        normal: "var(--letter-spacing-normal)",
-        wide: "var(--letter-spacing-wide)",
-        wider: "var(--letter-spacing-wider)",
-      },
       borderRadius: {
         lg: "var(--radius)",
-        md: "var(--radius-md)",
-        sm: "var(--radius-sm)",
-        xl: "var(--radius-xl)",
-      },
-      boxShadow: {
-        sm: "var(--shadow-sm)",
-        DEFAULT: "var(--shadow)",
-        md: "var(--shadow-md)",
-        lg: "var(--shadow-lg)",
-        xl: "var(--shadow-xl)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
         "accordion-down": {

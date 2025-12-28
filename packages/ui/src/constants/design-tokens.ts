@@ -34,16 +34,16 @@ export const DEFAULT_DARK_PRIMARY_L = 0.60;
 export const DEFAULT_DARK_PRIMARY_C = 0.25;
 export const DEFAULT_DARK_PRIMARY_H = 240;
 
-// Accent Colors
+// Accent Colors - Teal/Green Theme (matches CSS)
 // Used by: CSS (defaults) + DesignSystemContext (can override)
-export const DEFAULT_ACCENT_L = 0.70;
-export const DEFAULT_ACCENT_C = 0.20;
-export const DEFAULT_ACCENT_H = 280; // Purple/blue accent
+export const DEFAULT_ACCENT_L = 0.94;
+export const DEFAULT_ACCENT_C = 0.127;
+export const DEFAULT_ACCENT_H = 158.1; // Teal/green accent
 
-// Dark mode accent (vibrant purple)
-export const DEFAULT_DARK_ACCENT_L = 0.65;
-export const DEFAULT_DARK_ACCENT_C = 0.22;
-export const DEFAULT_DARK_ACCENT_H = 280;
+// Dark mode accent (teal/green)
+export const DEFAULT_DARK_ACCENT_L = 0.49;
+export const DEFAULT_DARK_ACCENT_C = 0.20;
+export const DEFAULT_DARK_ACCENT_H = 145.4;
 
 // ============================================================================
 // SEMANTIC & UI COLORS - Used by CSS ONLY (not configurable via DesignSystemContext)

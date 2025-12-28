@@ -4,11 +4,13 @@ import Logo from "../components/Logo";
 import { Navbar } from "../components/blocks/navbar";
 import { Sidebar } from "../components/blocks/sidebar";
 import { MainContent } from "../components/blocks/main";
+import { PopoverMenuBlock } from "../components/blocks/PopoverMenuBlock";
 
 export default function Blocks() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [activeSection, setActiveSection] = useState<string>("home");
   const [portfolioView, setPortfolioView] = useState<"all" | "active" | "archived">("all");
+  const [selectedBlock, setSelectedBlock] = useState<"dashboard" | "popover-menu">("dashboard");
 
   const handleSectionChange = (section: string) => {
     setActiveSection(section);
@@ -35,12 +37,35 @@ export default function Blocks() {
     <Layout>
       <div className="w-full px-4 py-8 flex flex-col h-full min-h-0 mr-0">
         <div className="mb-6 flex-shrink-0">
-          <h1 className="text-3xl font-bold mb-2">Dashboard Block Showcase</h1>
-          <p className="text-muted-foreground">
-            A complete project management dashboard built with meccs-ui components
+          <h1 className="text-3xl font-bold mb-2">Block Showcase</h1>
+          <p className="text-muted-foreground mb-4">
+            Pre-built UI blocks and patterns built with meccs-ui components
           </p>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setSelectedBlock("dashboard")}
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                selectedBlock === "dashboard"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground hover:bg-muted/80"
+              }`}
+            >
+              Dashboard Block
+            </button>
+            <button
+              onClick={() => setSelectedBlock("popover-menu")}
+              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                selectedBlock === "popover-menu"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground hover:bg-muted/80"
+              }`}
+            >
+              Popover Menu Block
+            </button>
+          </div>
         </div>
         <div className="border border-border rounded-lg overflow-hidden bg-background shadow-lg flex-1 min-h-0 flex flex-col w-full">
+          {selectedBlock === "dashboard" ? (
           <div className="w-full h-full border border-border rounded-lg bg-background flex flex-col overflow-hidden">
             {/* Webpage container */}
             <div className="flex h-full relative">
@@ -81,6 +106,11 @@ export default function Blocks() {
               </div>
             </div>
           </div>
+          ) : (
+            <div className="w-full h-full overflow-auto">
+              <PopoverMenuBlock />
+            </div>
+          )}
         </div>
       </div>
     </Layout>

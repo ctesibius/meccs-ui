@@ -100,10 +100,12 @@ SheetOverlay.displayName = "SheetOverlay";
 
 interface SheetContentProps extends React.HTMLAttributes<HTMLDivElement> {
   side?: "top" | "right" | "bottom" | "left";
+  showOverlay?: boolean;
+  onMouseDown?: React.MouseEventHandler<HTMLDivElement>;
 }
 
 const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
-  ({ className, children, side = "right", ...props }, ref) => {
+  ({ className, children, side = "right", showOverlay = true, onMouseDown, ...props }, ref) => {
     const context = useContext(SheetContext);
     if (!context) {
       throw new Error("SheetContent must be used within a Sheet");
@@ -133,7 +135,7 @@ const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
 
     return (
       <SheetPortal>
-        <SheetOverlay ref={overlayRef} />
+        {showOverlay && <SheetOverlay ref={overlayRef} />}
         <div
           ref={contentRef as React.Ref<HTMLDivElement>}
           className={cn(
@@ -141,6 +143,13 @@ const SheetContent = React.forwardRef<HTMLDivElement, SheetContentProps>(
             sideClasses[side],
             className
           )}
+          onMouseDown={(e) => {
+            // Call custom onMouseDown handler first (e.g., from sidebar to stop propagation)
+            onMouseDown?.(e);
+            // Also stop propagation here to prevent click-outside from firing
+            // This ensures menu items inside SheetContent don't trigger close
+            e.stopPropagation();
+          }}
           {...props}
         >
           {children}

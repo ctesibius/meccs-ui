@@ -1,11 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "../../ui/src/styles/index.css";
 
-@layer base {
-  body {
-    background: var(--background);
-    color: var(--foreground);
-  }
+/* Customize sidebar width - make it narrower */
+:root {
+  --sidebar-width: 12rem; /* Default is 16rem, making it 12rem (192px) */
+  --sidebar-width-icon: 3rem; /* Keep icon width the same */
 }
-

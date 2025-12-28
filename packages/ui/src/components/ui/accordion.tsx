@@ -21,6 +21,7 @@ const AccordionContext = createContext<AccordionContextValue | undefined>(undefi
 interface AccordionItemContextValue {
   value: string;
   hasChildren?: boolean;
+  hasAccordionContent?: boolean;
 }
 
 const AccordionItemContext = createContext<AccordionItemContextValue | null>(null);
@@ -132,10 +133,15 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
     // We'll set this in AccordionContent and update via context
     const [hasChildren, setHasChildren] = React.useState<boolean | undefined>(undefined);
 
+    // Check if AccordionContent exists in children (to distinguish leaf nodes from items with content)
+    const hasAccordionContent = React.Children.toArray(children).some(
+      (child) => React.isValidElement(child) && child.type === AccordionContent
+    );
+
     // No default borders - users can add borders via className if needed
     // For example: className="border-b border-border" for separators
     return (
-      <AccordionItemContext.Provider value={{ value, hasChildren }}>
+      <AccordionItemContext.Provider value={{ value, hasChildren, hasAccordionContent }}>
         <div
           ref={ref}
           className={cn(
@@ -180,7 +186,14 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
     }
 
     // Auto-hide indicator if item has no children (unless explicitly set)
-    const shouldHideIndicator = hideIndicator || (itemContext?.hasChildren === false);
+    // Show indicator if AccordionContent exists (hasAccordionContent === true)
+    // Hide indicator if:
+    // 1. explicitly hidden via prop, OR
+    // 2. no AccordionContent exists (hasAccordionContent === false = leaf node), OR
+    // 3. AccordionContent exists but detected no nested accordions (hasChildren === false)
+    const shouldHideIndicator = hideIndicator ||
+      !itemContext?.hasAccordionContent ||
+      (itemContext?.hasAccordionContent && itemContext?.hasChildren === false);
 
     const isOpen = context.type === "single"
       ? context.value === resolvedValue
@@ -261,26 +274,14 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
       ? (
           <div
             className="absolute inset-y-0 w-1 rounded-full bg-primary z-10"
-            style={{ left: `${Math.max(connectorLeft - 4, 0)}px` }}
+            style={{ left: `${Math.max(connectorLeft - 2, 0)}px` }}
             aria-hidden="true"
           />
         )
       : null;
 
-    // Hover state bar - muted color bar when hovering (same structure as active bar)
-    // Always render for nested items, but only visible on hover when not active
-    const treeHoverBar = isTreeVariant && isNestedItem
-      ? (
-          <div
-            className={cn(
-              "absolute inset-y-0 w-1 rounded-full bg-muted-foreground/50 transition-opacity z-10",
-              isOpen ? "opacity-0" : "opacity-0 group-hover:opacity-100"
-            )}
-            style={{ left: `${Math.max(connectorLeft - 4, 0)}px` }}
-            aria-hidden="true"
-          />
-        )
-      : null;
+    // Hover state bar - removed (only background hover effect remains)
+    const treeHoverBar = null;
 
     // Active state background - starts at the active bar position, not from the left edge
     const treeActiveBackground = isTreeVariant && isNestedItem && isOpen
@@ -288,7 +289,7 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
           <div
             className="absolute inset-y-0 bg-primary/10"
             style={{
-              left: `${Math.max(connectorLeft - 4, 0)}px`,
+              left: `${Math.max(connectorLeft, 0)}px`,
               right: 0
             }}
             aria-hidden="true"
@@ -297,14 +298,14 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
       : null;
 
     // Hover state background for tree variant
-    // For nested items: starts at the left border (connectorLeft - 4px), same as active background
+    // For nested items: starts at the tree vertical line position (connectorLeft)
     // For parent items: starts from left edge (normal hover)
     const treeHoverBackground = isTreeVariant
       ? (
           <div
             className="absolute inset-y-0 bg-muted/30 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
             style={{
-              left: isNestedItem ? `${Math.max(connectorLeft - 4, 0)}px` : '0px',
+              left: isNestedItem ? `${Math.max(connectorLeft, 0)}px` : '0px',
               right: 0
             }}
             aria-hidden="true"
@@ -413,10 +414,12 @@ const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>
     }
 
     // Check if content has nested accordions and notify parent
+    const [hasNested, setHasNested] = React.useState<boolean>(false);
     React.useEffect(() => {
+      const hasNestedAccordions = hasNestedAccordion(children);
+      setHasNested(hasNestedAccordions);
       if (onHasChildrenChange) {
-        const hasNested = hasNestedAccordion(children);
-        onHasChildrenChange(hasNested);
+        onHasChildrenChange(hasNestedAccordions);
       }
     }, [children, onHasChildrenChange]);
 
@@ -483,7 +486,16 @@ const AccordionContent = React.forwardRef<HTMLDivElement, AccordionContentProps>
         }}
         {...props}
       >
-        <div ref={innerRef} className={cn("pb-2 pt-0 px-4 py-2 text-muted-foreground", className)}>
+        <div
+          ref={innerRef}
+          className={cn(
+            // Only apply padding when content doesn't contain nested accordions
+            // This prevents double padding when nesting accordions (like in sidebar menus)
+            !hasNested && "pb-2 pt-0 px-4 py-2",
+            "text-muted-foreground",
+            className
+          )}
+        >
               <TreeContext.Provider value={{ level: nextLevel, parentValue: resolvedValue, isParentExpanded: isOpen }}>
             {/* Vertical connector line for tree variant only - positioned absolutely to span all children */}
               {/* Position adjusts dynamically for infinite levels */}

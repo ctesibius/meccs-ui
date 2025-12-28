@@ -1,5 +1,6 @@
 import * as React from "react";
 import { useState, createContext, useContext } from "react";
+import { Menu, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -88,4 +89,52 @@ const CollapsibleContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes
 );
 CollapsibleContent.displayName = "CollapsibleContent";
 
-export { Collapsible, CollapsibleTrigger, CollapsibleContent };
+interface CollapsibleIconProps extends React.HTMLAttributes<HTMLDivElement> {
+  className?: string;
+  size?: number;
+}
+
+const CollapsibleIcon = React.forwardRef<HTMLDivElement, CollapsibleIconProps>(
+  ({ className, size = 20, ...props }, ref) => {
+    const context = useContext(CollapsibleContext);
+    if (!context) {
+      throw new Error("CollapsibleIcon must be used within a Collapsible");
+    }
+
+    return (
+      <div
+        ref={ref}
+        className={cn("relative inline-flex items-center justify-center", className)}
+        {...props}
+      >
+        {/* Animated burger icon that transforms to X */}
+        <div className="relative w-5 h-5">
+          {/* Top line */}
+          <span
+            className={cn(
+              "absolute top-0 left-0 w-full h-0.5 bg-current transition-all duration-300 ease-in-out",
+              context.open && "top-1/2 -translate-y-1/2 rotate-45"
+            )}
+          />
+          {/* Middle line */}
+          <span
+            className={cn(
+              "absolute top-1/2 left-0 w-full h-0.5 -translate-y-1/2 bg-current transition-all duration-300 ease-in-out",
+              context.open && "opacity-0"
+            )}
+          />
+          {/* Bottom line */}
+          <span
+            className={cn(
+              "absolute bottom-0 left-0 w-full h-0.5 bg-current transition-all duration-300 ease-in-out",
+              context.open && "bottom-1/2 translate-y-1/2 -rotate-45"
+            )}
+          />
+        </div>
+      </div>
+    );
+  }
+);
+CollapsibleIcon.displayName = "CollapsibleIcon";
+
+export { Collapsible, CollapsibleTrigger, CollapsibleContent, CollapsibleIcon };

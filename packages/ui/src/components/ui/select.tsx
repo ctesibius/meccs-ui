@@ -1,37 +1,73 @@
 import * as React from "react";
-import { useState, createContext, useContext } from "react";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { useState, createContext, useContext, useMemo } from "react";
+import { Check, ChevronDown, Search, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Portal } from "@/hooks/use-portal";
-import { usePosition } from "@/hooks/use-position";
-import { useClickOutside } from "@/hooks/use-click-outside";
-import { useKeyboard } from "@/hooks/use-keyboard";
+import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { Badge } from "./badge";
+
+export interface SelectOption {
+  value: string;
+  label: string;
+  disabled?: boolean;
+}
 
 interface SelectContextValue {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  value: string;
-  onValueChange: (value: string) => void;
+  value: string | string[];
+  onValueChange: (value: string | string[]) => void;
   triggerRef: React.MutableRefObject<HTMLElement | null>;
+  searchable?: boolean;
+  multiple?: boolean;
+  searchValue: string;
+  onSearchChange: (value: string) => void;
+  options?: SelectOption[];
+  filteredOptions?: SelectOption[];
+  maxDisplay?: number;
 }
 
 const SelectContext = createContext<SelectContextValue | undefined>(undefined);
 
 interface SelectProps extends React.HTMLAttributes<HTMLDivElement> {
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
+  value?: string | string[];
+  defaultValue?: string | string[];
+  onValueChange?: (value: string | string[]) => void;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
+  /**
+   * Enable search functionality
+   */
+  searchable?: boolean;
+  /**
+   * Enable multiple selection
+   */
+  multiple?: boolean;
+  /**
+   * Array of options for declarative API (alternative to composable SelectItem)
+   */
+  options?: SelectOption[];
+  /**
+   * Placeholder text for the search input (only when searchable is true)
+   */
+  searchPlaceholder?: string;
+  /**
+   * Text to display when no results are found (only when searchable is true)
+   */
+  emptyText?: string;
+  /**
+   * Maximum number of items to display as badges (only when multiple is true)
+   */
+  maxDisplay?: number;
 }
 
 const Select = React.forwardRef<HTMLDivElement, SelectProps>(
-  ({ className, value, defaultValue, onValueChange, open, defaultOpen = false, onOpenChange, disabled = false, ...props }, ref) => {
-    const [internalValue, setInternalValue] = useState(defaultValue || "");
+  ({ className, value, defaultValue, onValueChange, open, defaultOpen = false, onOpenChange, disabled = false, searchable = false, multiple = false, options, searchPlaceholder = "Search...", emptyText = "No option found.", maxDisplay = 3, ...props }, ref) => {
+    const [internalValue, setInternalValue] = useState<string | string[]>(multiple ? (defaultValue as string[] || []) : (defaultValue || ""));
     const [internalOpen, setInternalOpen] = useState(defaultOpen);
+    const [searchValue, setSearchValue] = useState("");
     const triggerRef = React.useRef<HTMLElement>(null);
 
     const isControlled = value !== undefined;
@@ -40,12 +76,16 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
     const currentValue = isControlled ? value : internalValue;
     const isOpen = isOpenControlled ? open : internalOpen;
 
-    const handleValueChange = (newValue: string) => {
+    const handleValueChange = (newValue: string | string[]) => {
       if (!isControlled) {
         setInternalValue(newValue);
       }
       onValueChange?.(newValue);
-      setInternalOpen(false);
+      // Only close dropdown for single select
+      if (!multiple) {
+        setInternalOpen(false);
+        setSearchValue(""); // Clear search when value changes
+      }
     };
 
     const handleOpenChange = (newOpen: boolean) => {
@@ -53,18 +93,42 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
         setInternalOpen(newOpen);
       }
       onOpenChange?.(newOpen);
+      if (!newOpen) {
+        setSearchValue(""); // Clear search when closed
+      }
     };
 
+    // Filter options when searchable
+    const filteredOptions = useMemo(() => {
+      if (!searchable || !options || !searchValue) {
+        return options;
+      }
+      const searchLower = searchValue.toLowerCase();
+      return options.filter(option =>
+        option.label.toLowerCase().includes(searchLower) ||
+        option.value.toLowerCase().includes(searchLower)
+      );
+    }, [searchable, options, searchValue]);
+
     return (
-      <SelectContext.Provider value={{
-        open: isOpen,
-        onOpenChange: handleOpenChange,
-        value: currentValue,
-        onValueChange: handleValueChange,
-        triggerRef
-      }}>
-        <div ref={ref} className={cn("", className)} {...props} />
-      </SelectContext.Provider>
+      <Popover open={isOpen} onOpenChange={handleOpenChange}>
+        <SelectContext.Provider value={{
+          open: isOpen,
+          onOpenChange: handleOpenChange,
+          value: currentValue,
+          onValueChange: handleValueChange,
+          triggerRef,
+          searchable,
+          multiple,
+          searchValue,
+          onSearchChange: setSearchValue,
+          options,
+          filteredOptions,
+          maxDisplay
+        }}>
+          <div ref={ref} className={cn("relative", className)} {...props} />
+        </SelectContext.Provider>
+      </Popover>
     );
   }
 );
@@ -92,27 +156,33 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
       };
     }, [ref, context.triggerRef]);
 
-    const handleClick = () => {
-      if (!disabled) {
-        context.onOpenChange(!context.open);
-      }
-    };
+    const isOpen = context.open;
 
     return (
-      <button
-        ref={combinedRef}
-        type="button"
-        className={cn(
-          "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-transparent px-3 py-2 text-sm text-foreground shadow-sm transition-[color,box-shadow] outline-none focus:border-ring focus:ring-2 focus:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
-          className
-        )}
-        onClick={handleClick}
-        disabled={disabled}
-        {...props}
-      >
-        {children}
-        <ChevronDown size={16} className="shrink-0 opacity-50" />
-      </button>
+      <PopoverTrigger asChild>
+        <button
+          ref={combinedRef}
+          type="button"
+          className={cn(
+            "flex h-auto min-h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-transparent px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-all duration-200 focus:border-ring focus:ring-2 focus:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
+            context.multiple && "py-1.5",
+            className
+          )}
+          disabled={disabled}
+          {...props}
+        >
+          <div className="flex-1 min-w-0 overflow-hidden">
+            {children}
+          </div>
+          <ChevronDown
+            size={16}
+            className={cn(
+              "shrink-0 transition-transform duration-200 opacity-50",
+              isOpen && "rotate-180"
+            )}
+          />
+        </button>
+      </PopoverTrigger>
     );
   }
 );
@@ -129,7 +199,95 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
       throw new Error("SelectValue must be used within a Select");
     }
 
-    const displayValue = context.value || placeholder;
+    // Handle multiple mode
+    if (context.multiple && Array.isArray(context.value)) {
+      const selectedValues = context.value;
+      if (selectedValues.length === 0) {
+        return (
+          <span
+            ref={ref}
+            className={cn(
+              "flex items-center gap-2 truncate text-muted-foreground",
+              className
+            )}
+            {...props}
+          >
+            {placeholder}
+          </span>
+        );
+      }
+
+      const selectedOptions = context.options?.filter(opt => selectedValues.includes(opt.value)) || [];
+      const maxDisplay = context.maxDisplay || 3;
+
+      if (selectedOptions.length <= maxDisplay) {
+        return (
+          <div ref={ref} className={cn("flex flex-wrap gap-1 flex-1 min-w-0 overflow-hidden", className)} {...props}>
+            {selectedOptions.map((option) => (
+              <Badge
+                key={option.value}
+                variant="secondary"
+                className="shrink-0"
+              >
+                {option.label}
+                <button
+                  className="ml-1 rounded-full outline-none ring-offset-background focus:ring-2 focus:ring-ring focus:ring-offset-2 shrink-0"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      const newValue = (context.value as string[]).filter(v => v !== option.value);
+                      context.onValueChange(newValue);
+                    }
+                  }}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const newValue = (context.value as string[]).filter(v => v !== option.value);
+                    context.onValueChange(newValue);
+                  }}
+                >
+                  <X className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+                </button>
+              </Badge>
+            ))}
+          </div>
+        );
+      }
+
+      // Show count with truncated list of selected items
+      const displayedLabels = selectedOptions.slice(0, 2).map(opt => opt.label);
+      const remainingCount = selectedOptions.length - displayedLabels.length;
+      const displayText = displayedLabels.length > 0
+        ? `${selectedOptions.length} selected (${displayedLabels.join(", ")}${remainingCount > 0 ? `, +${remainingCount} more` : ""})`
+        : `${selectedOptions.length} selected`;
+
+      return (
+        <span
+          ref={ref}
+          className={cn(
+            "flex items-center gap-2 truncate",
+            className
+          )}
+          {...props}
+        >
+          {displayText}
+        </span>
+      );
+    }
+
+    // Single select mode
+    let displayValue = (context.value as string) || placeholder;
+    if (context.value && context.options) {
+      const selectedOption = context.options.find(opt => opt.value === context.value);
+      if (selectedOption) {
+        displayValue = selectedOption.label;
+      }
+    }
 
     return (
       <span
@@ -137,7 +295,9 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
         className={cn(
           "flex items-center gap-2 truncate",
           !context.value && "text-muted-foreground",
-          className
+          className,
+          // Apply font-semibold after className to ensure it's not overridden
+          context.value && "font-semibold"
         )}
         {...props}
       >
@@ -148,54 +308,81 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
 );
 SelectValue.displayName = "SelectValue";
 
-interface SelectContentProps extends React.HTMLAttributes<HTMLDivElement> {}
+interface SelectContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  searchPlaceholder?: string;
+  emptyText?: string;
+  /**
+   * Whether to automatically match the trigger width. Defaults to true.
+   * Set to false to use custom width via style prop or className.
+   */
+  matchTriggerWidth?: boolean;
+}
 
 const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
-  ({ className, children, ...props }, ref) => {
+  ({ className, children, searchPlaceholder, emptyText, style, matchTriggerWidth = true, ...props }, ref) => {
     const context = useContext(SelectContext);
     if (!context) {
       throw new Error("SelectContent must be used within a Select");
     }
 
-    const contentRef = React.useRef<HTMLDivElement>(null);
+    const [triggerWidth, setTriggerWidth] = React.useState<number | undefined>(undefined);
 
-    const position = usePosition(context.triggerRef, contentRef, {
-      placement: 'bottom-start',
-      offset: 4,
-      enabled: context.open,
-    });
+    React.useEffect(() => {
+      if (matchTriggerWidth && context.open && context.triggerRef.current) {
+        const triggerElement = context.triggerRef.current;
+        const width = triggerElement.offsetWidth;
+        if (width > 0) {
+          setTriggerWidth(width);
+        }
+      } else {
+        setTriggerWidth(undefined);
+      }
+    }, [context.open, context.triggerRef, matchTriggerWidth]);
 
-    useClickOutside({
-      ref: contentRef,
-      handler: () => context.onOpenChange(false),
-      enabled: context.open,
-    });
-
-    useKeyboard({
-      Escape: () => context.onOpenChange(false),
-    }, { enabled: context.open });
-
-    if (!context.open) return null;
+    // Merge width style with any existing style prop
+    // Only apply trigger width if matchTriggerWidth is true and no width is provided in style
+    const mergedStyle = React.useMemo(() => {
+      const hasCustomWidth = style?.width !== undefined;
+      return {
+        ...style,
+        // Only apply trigger width if enabled and no custom width is provided
+        ...(matchTriggerWidth && !hasCustomWidth && triggerWidth !== undefined && { width: `${triggerWidth}px` }),
+      };
+    }, [style, triggerWidth, matchTriggerWidth]);
 
     return (
-      <Portal>
-        <div
-          ref={contentRef}
-          className={cn(
-            "z-50 max-h-96 min-w-[8rem] overflow-auto rounded-md border border-border bg-popover text-popover-foreground shadow-lg",
-            className
-          )}
-          style={{
-            position: 'fixed',
-            top: position.top,
-            left: position.left,
-            transformOrigin: position.transformOrigin,
-          }}
-          {...props}
-        >
-          {children}
-        </div>
-      </Portal>
+      <PopoverContent
+        ref={ref}
+        side="bottom"
+        align="start"
+        sideOffset={4}
+        className={cn(
+          "z-50 max-h-96 min-w-[8rem] overflow-auto p-1",
+          className
+        )}
+        style={mergedStyle}
+        {...props}
+      >
+        {context.searchable && (
+          <div className="flex items-center border-b px-3">
+            <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
+            <input
+              type="text"
+              value={context.searchValue}
+              onChange={(e) => context.onSearchChange(e.target.value)}
+              placeholder={searchPlaceholder || "Search..."}
+              className="flex h-9 w-full rounded-md bg-transparent py-2 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+              autoFocus
+            />
+          </div>
+        )}
+        {children}
+        {context.searchable && context.filteredOptions && context.filteredOptions.length === 0 && (
+          <div className="py-6 text-center text-sm text-muted-foreground">
+            {emptyText || "No option found."}
+          </div>
+        )}
+      </PopoverContent>
     );
   }
 );
@@ -212,26 +399,84 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
       throw new Error("SelectItem must be used within a Select");
     }
 
-    const isSelected = context.value === value;
+    const isSelected = context.multiple
+      ? Array.isArray(context.value) && context.value.includes(value)
+      : context.value === value;
 
-    const handleClick = () => {
-      context.onValueChange(value);
+    const itemRef = React.useRef<HTMLDivElement>(null);
+    const [itemIndex, setItemIndex] = React.useState(0);
+
+    React.useEffect(() => {
+      if (itemRef.current && context.open) {
+        const parent = itemRef.current.parentElement;
+        if (parent) {
+          const items = Array.from(parent.children);
+          const index = items.indexOf(itemRef.current);
+          setItemIndex(index);
+        }
+      }
+    }, [context.open]);
+
+    const combinedRef = React.useCallback((node: HTMLDivElement | null) => {
+      itemRef.current = node;
+      if (typeof ref === 'function') {
+        ref(node);
+      } else if (ref) {
+        (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+      }
+    }, [ref]);
+
+    const handleClick = (e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (context.multiple) {
+        const currentValues = Array.isArray(context.value) ? context.value : [];
+        const newValue = currentValues.includes(value)
+          ? currentValues.filter(v => v !== value)
+          : [...currentValues, value];
+        context.onValueChange(newValue);
+      } else {
+        context.onValueChange(value);
+      }
     };
 
     return (
       <div
-        ref={ref}
+        ref={combinedRef}
         className={cn(
-          "relative flex cursor-default select-none items-center rounded py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground",
+          "relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 text-sm outline-none transition-all duration-200 menu-item-hover",
+          context.multiple ? "pl-2" : "pl-8",
+          isSelected && "font-medium",
           className
         )}
+        data-selected={isSelected ? "true" : undefined}
         onClick={handleClick}
+        style={{
+          animation: context.open ? `select-item-slide 0.2s ease forwards` : undefined,
+          animationDelay: context.open ? `${itemIndex * 0.05}s` : undefined,
+        }}
         {...props}
       >
-        <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-          {isSelected && <Check className="h-4 w-4" />}
-        </span>
-        {children}
+        {context.multiple ? (
+          <div
+            className={cn(
+              "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+              isSelected
+                ? "bg-primary text-primary-foreground"
+                : "opacity-50 [&_svg]:invisible"
+            )}
+          >
+            <Check className="h-4 w-4" />
+          </div>
+        ) : (
+          <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+            {isSelected && (
+              <Check
+                className="h-4 w-4 transition-all duration-200"
+              />
+            )}
+          </span>
+        )}
+        <span className="relative block">{children}</span>
       </div>
     );
   }
@@ -279,15 +524,47 @@ SelectSeparator.displayName = "SelectSeparator";
 const SelectScrollUpButton = () => null;
 const SelectScrollDownButton = () => null;
 
+// Helper component to render options array when using declarative API
+const SelectOptions = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  (props, ref) => {
+    const context = useContext(SelectContext);
+    if (!context) {
+      throw new Error("SelectOptions must be used within a Select");
+    }
+
+    if (!context.filteredOptions) {
+      return null;
+    }
+
+    return (
+      <>
+        {context.filteredOptions.map((option) => (
+          <SelectItem
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+          >
+            {option.label}
+          </SelectItem>
+        ))}
+      </>
+    );
+  }
+);
+SelectOptions.displayName = "SelectOptions";
+
 export {
   Select,
   SelectContent,
   SelectGroup,
   SelectItem,
   SelectLabel,
+  SelectOptions,
   SelectScrollDownButton,
   SelectScrollUpButton,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
 };
+
+export type { SelectOption };

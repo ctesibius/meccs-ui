@@ -102,80 +102,37 @@ const DesignSystemContext = createContext<DesignSystemContextType | undefined>(u
 export function DesignSystemProvider({ children }: { children: ReactNode }) {
   const [tokens, setTokens] = useState<DesignTokens>(defaultTokens);
 
+  // Single effect to update CSS variables - handles both initial mount and theme changes
   useEffect(() => {
     const root = document.documentElement;
 
-    // Listen for theme changes
-    const observer = new MutationObserver(() => {
+    // Function to update all CSS variables based on current theme
+    const updateCSSVariables = () => {
       const isDark = root.classList.contains('dark');
 
-      // Update primary colors based on theme
+      // Update primary colors (OKLCH) - theme-aware
       const primaryL = isDark ? tokens.darkPrimaryL : tokens.primaryL;
       const primaryC = isDark ? tokens.darkPrimaryC : tokens.primaryC;
       const primaryH = isDark ? tokens.darkPrimaryH : tokens.primaryH;
+
+      // Hover: darker in light mode (-0.04), lighter in dark mode (+0.06)
+      const primaryHoverL = isDark ? Math.min(primaryL + 0.06, 1) : Math.max(primaryL - 0.04, 0);
+
       root.style.setProperty('--primary', `oklch(${primaryL} ${primaryC} ${primaryH})`);
-      root.style.setProperty('--primary-hover', `oklch(${Math.max(primaryL - 0.1, 0)} ${primaryC} ${primaryH})`);
+      root.style.setProperty('--primary-hover', `oklch(${primaryHoverL} ${primaryC} ${primaryH})`);
       root.style.setProperty('--brand-primary', `oklch(${primaryL} ${primaryC} ${primaryH})`);
       root.style.setProperty('--ring', `oklch(${primaryL} ${primaryC} ${primaryH})`);
 
-      // Update accent colors based on theme
+      // Update accent colors (OKLCH) - theme-aware
       const accentL = isDark ? tokens.darkAccentL : tokens.accentL;
       const accentC = isDark ? tokens.darkAccentC : tokens.accentC;
       const accentH = isDark ? tokens.darkAccentH : tokens.accentH;
+
+      // Hover: darker in light mode (-0.04), lighter in dark mode (+0.06)
+      const accentHoverL = isDark ? Math.min(accentL + 0.06, 1) : Math.max(accentL - 0.04, 0);
+
       root.style.setProperty('--accent', `oklch(${accentL} ${accentC} ${accentH})`);
-      root.style.setProperty('--accent-hover', `oklch(${Math.max(accentL - 0.1, 0)} ${accentC} ${accentH})`);
-      root.style.setProperty('--brand-accent', `oklch(${accentL} ${accentC} ${accentH})`);
-
-      // Update UI colors based on theme
-      const bgL = isDark ? tokens.darkBackgroundL : tokens.backgroundL;
-      const bgC = isDark ? tokens.darkBackgroundC : tokens.backgroundC;
-      const bgH = isDark ? tokens.darkBackgroundH : tokens.backgroundH;
-      root.style.setProperty('--background', `oklch(${bgL} ${bgC} ${bgH})`);
-
-      const cardL = isDark ? tokens.darkCardL : tokens.cardL;
-      const cardC = isDark ? tokens.darkCardC : tokens.cardC;
-      const cardH = isDark ? tokens.darkCardH : tokens.cardH;
-      root.style.setProperty('--card', `oklch(${cardL} ${cardC} ${cardH})`);
-
-      const borderL = isDark ? tokens.darkBorderL : tokens.borderL;
-      const borderC = isDark ? tokens.darkBorderC : tokens.borderC;
-      const borderH = isDark ? tokens.darkBorderH : tokens.borderH;
-      root.style.setProperty('--border', `oklch(${borderL} ${borderC} ${borderH})`);
-      root.style.setProperty('--input', `oklch(${borderL} ${borderC} ${borderH})`);
-    });
-
-    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
-
-    return () => observer.disconnect();
-  }, [tokens]);
-
-  useEffect(() => {
-    const root = document.documentElement;
-
-    // Determine current theme
-    const isDark = document.documentElement.classList.contains('dark');
-
-    // Update primary colors (OKLCH) - theme-aware
-    const primaryL = isDark ? tokens.darkPrimaryL : tokens.primaryL;
-    const primaryC = isDark ? tokens.darkPrimaryC : tokens.primaryC;
-    const primaryH = isDark ? tokens.darkPrimaryH : tokens.primaryH;
-
-    root.style.setProperty('--primary', `oklch(${primaryL} ${primaryC} ${primaryH})`);
-    // Hover: darker in light mode (-0.04), lighter in dark mode (+0.06)
-    const primaryHoverL = isDark ? Math.min(primaryL + 0.06, 1) : Math.max(primaryL - 0.04, 0);
-    root.style.setProperty('--primary-hover', `oklch(${primaryHoverL} ${primaryC} ${primaryH})`);
-    root.style.setProperty('--brand-primary', `oklch(${primaryL} ${primaryC} ${primaryH})`);
-    root.style.setProperty('--ring', `oklch(${primaryL} ${primaryC} ${primaryH})`);
-
-    // Update accent colors (OKLCH) - theme-aware
-    const accentL = isDark ? tokens.darkAccentL : tokens.accentL;
-    const accentC = isDark ? tokens.darkAccentC : tokens.accentC;
-    const accentH = isDark ? tokens.darkAccentH : tokens.accentH;
-
-    root.style.setProperty('--accent', `oklch(${accentL} ${accentC} ${accentH})`);
-    // Hover: darker in light mode (-0.04), lighter in dark mode (+0.06)
-    const accentHoverL = isDark ? Math.min(accentL + 0.06, 1) : Math.max(accentL - 0.04, 0);
-    root.style.setProperty('--accent-hover', `oklch(${accentHoverL} ${accentC} ${accentH})`);
+      root.style.setProperty('--accent-hover', `oklch(${accentHoverL} ${accentC} ${accentH})`);
     root.style.setProperty('--brand-accent', `oklch(${accentL} ${accentC} ${accentH})`);
 
     // Update UI colors based on theme
@@ -202,6 +159,19 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
     // Calculate muted-foreground (light: 0.45, dark: 0.64)
     const mutedForegroundL = isDark ? 0.64 : 0.45;
     root.style.setProperty('--muted-foreground', `oklch(${mutedForegroundL} 0 0)`);
+    };
+
+    // Initial update
+    updateCSSVariables();
+
+    // Listen for theme changes via MutationObserver
+    const observer = new MutationObserver(() => {
+      updateCSSVariables();
+    });
+
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+    return () => observer.disconnect();
   }, [tokens]);
 
   const updateToken = (key: keyof DesignTokens, value: number | string) => {

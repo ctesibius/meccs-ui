@@ -105,7 +105,7 @@ interface PopoverContentProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
-  ({ className, side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, preferredPosition = 'trigger', showArrow = true, children, ...props }, ref) => {
+  ({ className, side = "bottom", align = "center", sideOffset = 4, alignOffset = 0, preferredPosition = 'trigger', showArrow = true, children, style, ...props }, ref) => {
     const context = useContext(PopoverContext);
     if (!context) {
       throw new Error("PopoverContent must be used within a Popover");
@@ -122,6 +122,7 @@ const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
       placement: effectivePlacement as any,
       offset: sideOffset,
       enabled: context.open,
+      autoFlip: true, // Enable overflow detection and auto-flip
     });
 
     useClickOutside({
@@ -132,36 +133,37 @@ const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
 
     if (!context.open) return null;
 
-    // Determine arrow side based on placement
-    const arrowSide = effectivePlacement.split('-')[0] as "top" | "bottom" | "left" | "right";
+    // Check if width is provided in style prop
+    const hasCustomWidth = style?.width !== undefined;
+
+    // Merge positioning styles with any provided style prop
+    const mergedStyle = {
+      position: 'fixed',
+      top: position.top,
+      left: position.left,
+      transformOrigin: position.transformOrigin,
+      zIndex: 9999,
+      pointerEvents: 'auto',
+      ...style,
+    };
 
     return (
       <Portal>
         <div
           ref={contentRef}
           className={cn(
-            "z-50 w-72 rounded-md border bg-popover text-popover-foreground shadow-md outline-none animate-in fade-in-0 zoom-in-95",
-            "relative",
+            "z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-lg outline-none animate-in fade-in-0 zoom-in-95",
+            "relative p-4",
+            // Only apply default width if no custom width is provided
+            !hasCustomWidth && "w-72",
             className
           )}
-          style={{
-            position: 'fixed',
-            top: position.top,
-            left: position.left,
-            transformOrigin: position.transformOrigin,
-          }}
+          style={mergedStyle}
+          onClick={(e) => e.stopPropagation()}
+          onMouseDown={(e) => e.stopPropagation()}
           {...props}
         >
           {children}
-          {showArrow && (
-            <div
-              className="absolute w-3 h-3 bg-popover border-t border-l rotate-45 pointer-events-none"
-              style={{
-                [arrowSide === 'top' ? 'bottom' : arrowSide === 'bottom' ? 'top' : arrowSide === 'left' ? 'right' : 'left']: '-6px',
-                [arrowSide === 'top' || arrowSide === 'bottom' ? 'left' : 'top']: '1rem',
-              }}
-            />
-          )}
         </div>
       </Portal>
     );

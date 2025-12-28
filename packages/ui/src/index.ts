@@ -11,6 +11,8 @@ export * from './components/ui/breadcrumb';
 export * from './components/ui/button';
 export * from './components/ui/calendar';
 export * from './components/ui/card';
+export * from './components/ui/date-picker';
+export * from './components/ui/date-range-picker';
 export * from './components/ui/carousel';
 export * from './components/ui/chart';
 export * from './components/ui/line-chart';
@@ -30,23 +32,21 @@ export * from './components/ui/context-menu';
 export * from './components/ui/dialog';
 export * from './components/ui/drawer';
 export * from './components/ui/dropdown-menu';
-export * from './components/ui/field';
-export * from './components/ui/fieldset';
-export * from './components/ui/form';
+export * from './components/ui/file-upload';
 export * from './components/ui/group';
 export * from './components/ui/hover-card';
 export * from './components/ui/input';
-export * from './components/ui/input-otp';
 export * from './components/ui/label';
 export * from './components/ui/number-field';
-export * from './components/ui/menubar';
 export * from './components/ui/navigation-menu';
 export * from './components/ui/pagination';
 export * from './components/ui/popover';
 export * from './components/ui/progress';
 export * from './components/ui/radio-group';
+export * from './components/ui/rating';
 export * from './components/ui/resizable';
 export * from './components/ui/scroll-area';
+export * from './components/ui/search';
 export * from './components/ui/select';
 export * from './components/ui/separator';
 export * from './components/ui/sheet';
@@ -57,10 +57,15 @@ export * from './components/ui/slot';
 export * from './components/ui/sonner';
 export * from './components/ui/switch';
 export * from './components/ui/table';
+export * from './components/ui/data-table';
+export * from './components/ui/data-table-advanced';
+export * from './components/ui/table-of-contents';
 export * from './components/ui/tabs';
 export * from './components/ui/textarea';
 export * from './components/ui/toast';
 export * from './components/ui/toaster';
+export * from './components/ui/theme-toggle';
+export * from './components/ui/timeline';
 export * from './components/ui/toggle';
 export * from './components/ui/toggle-group';
 export * from './components/ui/tooltip';
@@ -68,16 +73,20 @@ export * from './components/ui/use-toast';
 
 // Export contexts
 export * from './contexts/DesignSystemContext';
+export * from './contexts/ThemeContext';
 
 // Export hooks
 export * from './hooks/use-click-outside';
 export * from './hooks/use-controlled';
 export * from './hooks/use-focus-trap';
 export * from './hooks/use-keyboard';
+export * from './hooks/use-keyboard-shortcut';
+export * from './hooks/use-list-navigation';
 export * from './hooks/use-mobile';
 export * from './hooks/use-portal';
 export * from './hooks/use-position';
 export * from './hooks/use-slider-with-input';
+export * from './hooks/use-scroll-spy';
 export * from './hooks/use-theme';
 export * from './hooks/use-toast';
 
@@ -87,6 +96,9 @@ export * from './lib/colorThemeUtils';
 
 // Export design token constants
 export * from './constants/design-tokens';
+
+// Export blocks
+export * from './blocks';
 
 // Import styles
 import './styles/index.css';

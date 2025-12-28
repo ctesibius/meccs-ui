@@ -3,6 +3,7 @@ import { VariantProps, cva } from "class-variance-authority";
 import { PanelLeft } from "lucide-react";
 
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Portal } from "@/hooks/use-portal";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,10 +15,8 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 const SIDEBAR_COOKIE_NAME = "sidebar:state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = "16rem";
-const SIDEBAR_WIDTH_MOBILE = "18rem";
-const SIDEBAR_WIDTH_ICON = "3rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
+
 
 type SidebarContext = {
   state: "expanded" | "collapsed";
@@ -49,11 +48,16 @@ const SidebarProvider = React.forwardRef<
   }
 >(({ defaultOpen = true, open: openProp, onOpenChange: setOpenProp, className, style, children, ...props }, ref) => {
   const isMobile = useIsMobile();
+  // Mobile-first: start collapsed on mobile
   const [openMobile, setOpenMobile] = React.useState(false);
+
 
   // This is the internal state of the sidebar.
   // We use openProp and setOpenProp for control from outside the component.
-  const [_open, _setOpen] = React.useState(defaultOpen);
+  const [_open, _setOpen] = React.useState(() => {
+    // Mobile-first: default to collapsed on mobile
+    return isMobile ? false : defaultOpen;
+  });
   const open = openProp ?? _open;
   const setOpen = React.useCallback(
     (value: boolean | ((value: boolean) => boolean)) => {
@@ -69,6 +73,44 @@ const SidebarProvider = React.forwardRef<
     },
     [setOpenProp, open],
   );
+
+  // Track previous isMobile value to detect transitions
+  const prevIsMobileRef = React.useRef(isMobile);
+  // Store desktop sidebar state before transitioning to mobile
+  const desktopStateBeforeMobileRef = React.useRef<boolean | null>(null);
+
+  // Handle mobile/desktop transitions
+  React.useEffect(() => {
+    const wasMobile = prevIsMobileRef.current;
+    const isTransitioningToMobile = isMobile && !wasMobile;
+    const isTransitioningToDesktop = !isMobile && wasMobile;
+
+    // Transitioning TO mobile: save desktop state and collapse
+    if (isTransitioningToMobile) {
+      // Save current desktop state before collapsing
+      desktopStateBeforeMobileRef.current = open;
+      // Collapse on mobile
+      setOpenMobile(false);
+      // Also collapse desktop state if not controlled
+      if (openProp === undefined) {
+        setOpen(false);
+      }
+    }
+
+    // Transitioning TO desktop: restore desktop state
+    if (isTransitioningToDesktop) {
+      // Close mobile sheet
+      setOpenMobile(false);
+      // Restore desktop state if we have a stored state and not controlled
+      if (desktopStateBeforeMobileRef.current !== null && openProp === undefined) {
+        setOpen(desktopStateBeforeMobileRef.current);
+        desktopStateBeforeMobileRef.current = null; // Clear after restore
+      }
+    }
+
+    // Update ref for next comparison
+    prevIsMobileRef.current = isMobile;
+  }, [isMobile, openProp, setOpen, openMobile, open]);
 
   // Helper to toggle the sidebar.
   const toggleSidebar = React.useCallback(() => {
@@ -111,8 +153,9 @@ const SidebarProvider = React.forwardRef<
         <div
           style={
             {
-              "--sidebar-width": SIDEBAR_WIDTH,
-              "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
+              // Use CSS variables from index.css (with defaults), allow override via style prop
+              "--sidebar-width": "var(--sidebar-width, 16rem)",
+              "--sidebar-width-icon": "var(--sidebar-width-icon, 3rem)",
               ...style,
             } as React.CSSProperties
           }
@@ -137,6 +180,100 @@ const Sidebar = React.forwardRef<
   }
 >(({ side = "left", variant = "sidebar", collapsible = "offcanvas", className, children, ...props }, ref) => {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+  const sidebarContainerRef = React.useRef<HTMLDivElement>(null);
+  const gapDivRef = React.useRef<HTMLDivElement>(null);
+
+  // Apply inline styles for reliable offcanvas positioning and icon mode width
+  React.useEffect(() => {
+    if (!sidebarContainerRef.current) return;
+
+    // Get CSS variables from parent (SidebarProvider)
+    const parent = sidebarContainerRef.current.closest('[style*="--sidebar-width"]') as HTMLElement;
+    const root = document.documentElement;
+    const sidebarWidth = parent
+      ? getComputedStyle(parent).getPropertyValue('--sidebar-width').trim() || '16rem'
+      : getComputedStyle(root).getPropertyValue('--sidebar-width').trim() || '16rem';
+    const sidebarWidthIcon = parent
+      ? getComputedStyle(parent).getPropertyValue('--sidebar-width-icon').trim() || '3rem'
+      : getComputedStyle(root).getPropertyValue('--sidebar-width-icon').trim() || '3rem';
+
+    // Handle offcanvas positioning
+    if (collapsible === "offcanvas") {
+      const shouldBeOffscreen = state === "collapsed";
+      // Force sidebar width to match CSS variable for offcanvas
+      sidebarContainerRef.current.style.width = sidebarWidth;
+      // Get the actual computed width after setting it
+      const computedWidth = window.getComputedStyle(sidebarContainerRef.current).width;
+      const widthValue = parseFloat(computedWidth) || 0;
+      if (side === "left") {
+        if (shouldBeOffscreen) {
+          sidebarContainerRef.current.style.transform = `translateX(-${widthValue}px)`;
+          sidebarContainerRef.current.style.left = "0";
+          // Slight opacity fade when offscreen for smoother transition
+          sidebarContainerRef.current.style.opacity = "0.95";
+        } else {
+          sidebarContainerRef.current.style.transform = "translateX(0)";
+          sidebarContainerRef.current.style.left = "0";
+          sidebarContainerRef.current.style.opacity = "1";
+        }
+        sidebarContainerRef.current.style.right = "";
+      } else {
+        if (shouldBeOffscreen) {
+          sidebarContainerRef.current.style.transform = `translateX(${widthValue}px)`;
+          sidebarContainerRef.current.style.right = "0";
+          // Slight opacity fade when offscreen for smoother transition
+          sidebarContainerRef.current.style.opacity = "0.95";
+        } else {
+          sidebarContainerRef.current.style.transform = "translateX(0)";
+          sidebarContainerRef.current.style.right = "0";
+          sidebarContainerRef.current.style.opacity = "1";
+        }
+        sidebarContainerRef.current.style.left = "";
+      }
+    }
+    // Handle icon mode width
+    else if (collapsible === "icon") {
+      if (state === "collapsed") {
+        if (variant === "floating" || variant === "inset") {
+          // For floating/inset: icon width + padding (1rem = 16px, so spacing.4 = 1rem = 16px, + 2px = 18px total)
+          sidebarContainerRef.current.style.width = `calc(${sidebarWidthIcon} + 1rem + 2px)`;
+        } else {
+          sidebarContainerRef.current.style.width = sidebarWidthIcon;
+        }
+      } else {
+        sidebarContainerRef.current.style.width = sidebarWidth;
+      }
+      // Reset transform for icon mode
+      sidebarContainerRef.current.style.transform = "";
+    } else {
+      // Reset for other modes
+      sidebarContainerRef.current.style.width = "";
+      sidebarContainerRef.current.style.transform = "";
+    }
+
+    // Handle gap div width
+    if (gapDivRef.current) {
+      let gapWidth = "";
+      if (collapsible === "offcanvas") {
+        // Offcanvas mode: gap pushes content when expanded, 0 when collapsed
+        gapWidth = state === "collapsed" ? "0" : sidebarWidth;
+      } else if (collapsible === "icon") {
+        if (state === "collapsed") {
+          if (variant === "floating" || variant === "inset") {
+            gapWidth = `calc(${sidebarWidthIcon} + 1rem)`;
+          } else {
+            gapWidth = sidebarWidthIcon;
+          }
+        } else {
+          gapWidth = sidebarWidth;
+        }
+      } else {
+        gapWidth = sidebarWidth;
+      }
+      gapDivRef.current.style.width = gapWidth;
+    }
+
+  }, [state, collapsible, side, variant]);
 
   if (collapsible === "none") {
     return (
@@ -151,18 +288,29 @@ const Sidebar = React.forwardRef<
   }
 
   if (isMobile) {
+    const handleSheetOpenChange = (newOpen: boolean) => {
+      setOpenMobile(newOpen);
+    };
+
+    const handleSheetContentMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+      // Stop propagation to prevent Sheet's click-outside from firing
+      e.stopPropagation();
+    };
+
     return (
-      <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
+      <Sheet open={openMobile} onOpenChange={handleSheetOpenChange} {...props}>
         <SheetContent
           data-sidebar="sidebar"
           data-mobile="true"
           className="w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
           style={
             {
-              "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+              "--sidebar-width": "var(--sidebar-width-mobile, var(--sidebar-width, 18rem))",
             } as React.CSSProperties
           }
           side={side}
+          showOverlay={false}
+          onMouseDown={handleSheetContentMouseDown}
         >
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
@@ -173,33 +321,55 @@ const Sidebar = React.forwardRef<
   return (
     <div
       ref={ref}
-      className="group peer hidden text-sidebar-foreground md:block"
+      className="group peer hidden text-sidebar-foreground md:block shrink-0"
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
       data-side={side}
+      style={{
+        // Constrain wrapper width to match gap div width
+        width: collapsible === "offcanvas" && state === "expanded"
+          ? "var(--sidebar-width, 16rem)"
+          : collapsible === "offcanvas" && state === "collapsed"
+            ? "0"
+            : collapsible === "icon" && state === "expanded"
+              ? "var(--sidebar-width, 16rem)"
+              : collapsible === "icon" && state === "collapsed"
+                ? variant === "floating" || variant === "inset"
+                  ? "calc(var(--sidebar-width-icon, 3rem) + 1rem)"
+                  : "var(--sidebar-width-icon, 3rem)"
+                : "var(--sidebar-width, 16rem)",
+      }}
     >
       {/* This is what handles the sidebar gap on desktop */}
       <div
+        ref={gapDivRef}
         className={cn(
-          "relative h-svh w-[--sidebar-width] bg-transparent transition-[width] duration-200 ease-linear",
-          "group-data-[collapsible=offcanvas]:w-0",
+          "relative h-svh bg-transparent transition-[width] duration-300 ease-in-out shrink-0",
           "group-data-[side=right]:rotate-180",
-          variant === "floating" || variant === "inset"
-            ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4))]"
-            : "group-data-[collapsible=icon]:w-[--sidebar-width-icon]",
         )}
+        style={
+          // Initial width to prevent content overlap on first render
+          collapsible === "offcanvas" && state === "expanded"
+            ? { width: "var(--sidebar-width, 16rem)" }
+            : collapsible === "icon" && state === "expanded"
+              ? { width: "var(--sidebar-width, 16rem)" }
+              : collapsible === "icon" && state === "collapsed"
+                ? { width: "var(--sidebar-width-icon, 3rem)" }
+                : undefined
+        }
       />
       <div
+        ref={sidebarContainerRef}
         className={cn(
-          "fixed inset-y-0 z-10 hidden h-svh w-[--sidebar-width] transition-[left,right,width] duration-200 ease-linear md:flex",
-          side === "left"
-            ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
-            : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
+          "fixed inset-y-0 z-10 hidden h-svh transition-[transform,width,opacity] duration-300 ease-in-out md:flex",
+          // Base width - will be overridden by inline styles for icon mode
+          collapsible === "offcanvas" ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-width)]",
+          side === "left" ? "left-0" : "right-0",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
-            ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4)_+2px)]"
-            : "group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[side=left]:border-r group-data-[side=right]:border-l",
+            ? "p-2"
+            : "group-data-[side=left]:border-r group-data-[side=right]:border-l",
           className,
         )}
         {...props}
@@ -218,7 +388,7 @@ Sidebar.displayName = "Sidebar";
 
 const SidebarTrigger = React.forwardRef<React.ElementRef<typeof Button>, React.ComponentProps<typeof Button>>(
   ({ className, onClick, ...props }, ref) => {
-    const { toggleSidebar } = useSidebar();
+    const { toggleSidebar, isMobile, openMobile } = useSidebar();
 
     return (
       <Button
@@ -229,8 +399,10 @@ const SidebarTrigger = React.forwardRef<React.ElementRef<typeof Button>, React.C
         className={cn("h-7 w-7", className)}
         onClick={(event) => {
           onClick?.(event);
+          // SidebarTrigger just activates the edge click - same as SidebarRail
           toggleSidebar();
         }}
+        title="Click sidebar edge to toggle"
         {...props}
       >
         <PanelLeft />
@@ -243,23 +415,99 @@ SidebarTrigger.displayName = "SidebarTrigger";
 
 const SidebarRail = React.forwardRef<HTMLButtonElement, React.ComponentProps<"button">>(
   ({ className, ...props }, ref) => {
-    const { toggleSidebar } = useSidebar();
+    const { toggleSidebar, state } = useSidebar();
+    const railRef = React.useRef<HTMLButtonElement>(null);
+    const floatingButtonRef = React.useRef<HTMLButtonElement>(null);
+    const [railStyle, setRailStyle] = React.useState<React.CSSProperties>({});
+    const [isOffcanvas, setIsOffcanvas] = React.useState(false);
+    const [side, setSide] = React.useState<"left" | "right">("left");
+    const [showHoverRail, setShowHoverRail] = React.useState(false);
+
+    // Determine if we're in offcanvas mode by checking the DOM
+    React.useEffect(() => {
+      if (railRef.current) {
+        const wrapper = railRef.current.closest('.group.peer') as HTMLElement;
+        const offcanvas = wrapper?.getAttribute('data-collapsible') === 'offcanvas';
+        const sidebarSide = (wrapper?.getAttribute('data-side') || 'left') as "left" | "right";
+        setIsOffcanvas(offcanvas);
+        setSide(sidebarSide);
+
+        if (offcanvas) {
+          // For offcanvas, position flush with the edge
+          setRailStyle({
+            right: sidebarSide === 'left' ? '0' : 'auto',
+            left: sidebarSide === 'right' ? '0' : 'auto',
+            transform: 'translateX(0)',
+          });
+        } else {
+          // For icon mode, use default centered positioning
+          setRailStyle({});
+        }
+      }
+    }, [state]);
+
+    const shouldShowFloating = isOffcanvas && state === "collapsed" && side === "left";
+
+    // When collapsed in offcanvas mode, show floating button at top-left AND hover area on left edge
+    if (shouldShowFloating) {
+
+      return (
+        <>
+          {/* Hover area on left edge - reveals rail on hover */}
+          <Portal>
+            <div
+              className="fixed left-0 top-0 bottom-0 w-4 z-[9998] sm:block hidden"
+              style={{ zIndex: 9998 }}
+              onMouseEnter={() => {
+                setShowHoverRail(true);
+              }}
+              onMouseLeave={() => {
+                setShowHoverRail(false);
+              }}
+            >
+              <button
+                data-sidebar="rail-hover"
+                aria-label="Expand Sidebar"
+                onClick={() => {
+                  toggleSidebar();
+                }}
+                title="Expand Sidebar"
+                className={cn(
+                  "absolute inset-y-0 right-0 w-4 transition-all ease-linear after:absolute after:inset-y-0 after:w-[2px] after:bg-sidebar-border hover:after:bg-sidebar-border",
+                  showHoverRail ? "opacity-100" : "opacity-0",
+                )}
+              />
+            </div>
+          </Portal>
+        </>
+      );
+    }
 
     return (
       <button
-        ref={ref}
+        ref={(el) => {
+          if (typeof ref === 'function') ref(el);
+          else if (ref) ref.current = el;
+          railRef.current = el;
+        }}
         data-sidebar="rail"
         aria-label="Toggle Sidebar"
         tabIndex={-1}
-        onClick={toggleSidebar}
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleSidebar();
+        }}
         title="Toggle Sidebar"
+        style={railStyle}
         className={cn(
-          "absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] group-data-[side=left]:-right-4 group-data-[side=right]:left-0 hover:after:bg-sidebar-border sm:flex",
+          "absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear after:absolute after:inset-y-0 after:w-[2px] hover:after:bg-sidebar-border sm:flex",
+          // Default positioning (for icon mode): centered on edge with translate
+          Object.keys(railStyle).length === 0 && "-translate-x-1/2 after:left-1/2 group-data-[side=left]:-right-4 group-data-[side=right]:left-0",
+          // Offcanvas mode: positioned at the edge, no translate (handled by inline style)
+          Object.keys(railStyle).length > 0 && "after:left-full hover:bg-sidebar",
+          // Cursor styles
           "[[data-side=left]_&]:cursor-w-resize [[data-side=right]_&]:cursor-e-resize",
           "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
-          "group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full group-data-[collapsible=offcanvas]:hover:bg-sidebar",
-          "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
-          "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
           className,
         )}
         {...props}
@@ -305,6 +553,95 @@ const SidebarHeader = React.forwardRef<HTMLDivElement, React.ComponentProps<"div
   return <div ref={ref} data-sidebar="header" className={cn("flex flex-col gap-2 p-2", className)} {...props} />;
 });
 SidebarHeader.displayName = "SidebarHeader";
+
+type SidebarBrandProps = React.ComponentProps<"div"> & {
+  logo?: string | React.ReactNode;
+  appName?: string;
+  companyName?: string;
+  logoFallback?: string; // Text fallback if logo is not provided (e.g., "UI", "M")
+  showLogo?: boolean;
+  showAppName?: boolean;
+  showCompanyName?: boolean;
+  logoClassName?: string;
+  appNameClassName?: string;
+  companyNameClassName?: string;
+};
+
+const SidebarBrand = React.forwardRef<HTMLDivElement, SidebarBrandProps>(
+  (
+    {
+      logo,
+      appName,
+      companyName,
+      logoFallback,
+      showLogo = true,
+      showAppName = true,
+      showCompanyName = true,
+      logoClassName,
+      appNameClassName,
+      companyNameClassName,
+      className,
+      ...props
+    },
+    ref,
+  ) => {
+    const { state } = useSidebar();
+    const isCollapsed = state === "collapsed";
+
+    // Determine what to show based on state
+    const shouldShowLogo = showLogo;
+    const shouldShowAppName = showAppName && !isCollapsed;
+    const shouldShowCompanyName = showCompanyName && !isCollapsed;
+
+    return (
+      <div
+        ref={ref}
+        data-sidebar="brand"
+        className={cn(
+          "flex items-center gap-2 py-1.5",
+          isCollapsed ? "justify-center px-0" : "px-2",
+          className,
+        )}
+        {...props}
+      >
+        {/* Logo */}
+        {shouldShowLogo && (
+          <div
+            className={cn(
+              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground",
+              logoClassName,
+            )}
+          >
+            {typeof logo === "string" ? (
+              <img src={logo} alt={appName || "Logo"} className="h-full w-full rounded-lg object-cover" />
+            ) : logo ? (
+              logo
+            ) : logoFallback ? (
+              <span className="text-sm font-semibold">{logoFallback}</span>
+            ) : (
+              <span className="text-sm font-semibold">{appName?.[0]?.toUpperCase() || "A"}</span>
+            )}
+          </div>
+        )}
+
+        {/* App Name and Company Name - hidden when collapsed */}
+        {!isCollapsed && (shouldShowAppName || shouldShowCompanyName) && (
+          <div className="flex min-w-0 flex-1 flex-col">
+            {shouldShowAppName && appName && (
+              <span className={cn("text-sm font-semibold truncate", appNameClassName)}>{appName}</span>
+            )}
+            {shouldShowCompanyName && companyName && (
+              <span className={cn("text-xs text-muted-foreground truncate", companyNameClassName)}>
+                {companyName}
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  },
+);
+SidebarBrand.displayName = "SidebarBrand";
 
 const SidebarFooter = React.forwardRef<HTMLDivElement, React.ComponentProps<"div">>(({ className, ...props }, ref) => {
   return <div ref={ref} data-sidebar="footer" className={cn("flex flex-col gap-2 p-2", className)} {...props} />;
@@ -440,9 +777,29 @@ const SidebarMenuButton = React.forwardRef<
     isActive?: boolean;
     tooltip?: string | React.ComponentProps<typeof TooltipContent>;
   } & VariantProps<typeof sidebarMenuButtonVariants>
->(({ asChild = false, isActive = false, variant = "default", size = "default", tooltip, className, ...props }, ref) => {
+>(({ asChild = false, isActive = false, variant = "default", size = "default", tooltip, className, onClick, ...props }, ref) => {
   const Comp = asChild ? Slot : "button";
-  const { isMobile, state } = useSidebar();
+  const { isMobile, state, setOpenMobile, openMobile } = useSidebar();
+
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    // Stop event propagation to prevent Sheet's click-outside from firing
+    e.stopPropagation();
+    onClick?.(e);
+    // Auto-collapse sidebar on mobile after menu item selection
+    // Only close if this is a navigation action (not just opening a submenu)
+    // We check if the onClick handler was provided (indicating it's a navigation item)
+    if (isMobile && onClick) {
+      // Longer delay to allow navigation/state updates and user to see the action
+      setTimeout(() => {
+        setOpenMobile(false);
+      }, 300);
+    }
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>) => {
+    // Stop event propagation to prevent Sheet's click-outside from firing on mousedown
+    e.stopPropagation();
+  };
 
   const button = (
     <Comp
@@ -451,6 +808,8 @@ const SidebarMenuButton = React.forwardRef<
       data-size={size}
       data-active={isActive}
       className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
+      onClick={handleClick}
+      onMouseDown={handleMouseDown}
       {...props}
     />
   );
@@ -586,8 +945,28 @@ const SidebarMenuSubButton = React.forwardRef<
     size?: "sm" | "md";
     isActive?: boolean;
   }
->(({ asChild = false, size = "md", isActive, className, ...props }, ref) => {
+>(({ asChild = false, size = "md", isActive, className, onClick, ...props }, ref) => {
   const Comp = asChild ? Slot : "a";
+  const { isMobile, setOpenMobile, openMobile } = useSidebar();
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Stop event propagation to prevent Sheet's click-outside from firing
+    e.stopPropagation();
+    onClick?.(e);
+    // Auto-collapse sidebar on mobile after submenu item selection
+    // Only close if this is a navigation action (onClick handler provided)
+    if (isMobile && onClick) {
+      // Longer delay to allow navigation/state updates
+      setTimeout(() => {
+        setOpenMobile(false);
+      }, 300);
+    }
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Stop event propagation to prevent Sheet's click-outside from firing on mousedown
+    e.stopPropagation();
+  };
 
   return (
     <Comp
@@ -603,6 +982,8 @@ const SidebarMenuSubButton = React.forwardRef<
         "group-data-[collapsible=icon]:hidden",
         className,
       )}
+      onClick={handleClick}
+      onMouseDown={handleMouseDown}
       {...props}
     />
   );
@@ -611,6 +992,7 @@ SidebarMenuSubButton.displayName = "SidebarMenuSubButton";
 
 export {
   Sidebar,
+  SidebarBrand,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,

@@ -3,7 +3,9 @@ import { mergeConfig } from 'vite';
 import { resolve } from 'path';
 
 const config: StorybookConfig = {
-  stories: ['../src/stories/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  stories: [
+    "../src/stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"
+  ],
   addons: [
     '@storybook/addon-essentials',
     '@storybook/addon-interactions',
@@ -37,7 +39,9 @@ const config: StorybookConfig = {
       propFilter: (prop) => (prop.parent ? !/node_modules/.test(prop.parent.fileName) : true),
     },
   },
+  core: {
+    disableTelemetry: true,
+  },
 };
 
 export default config;
-

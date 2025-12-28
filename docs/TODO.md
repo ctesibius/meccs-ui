@@ -58,7 +58,6 @@
 - [ ] **context-menu** - Right-click menus (skeleton only)
 - [ ] **hover-card** - Hover-able cards (skeleton only)
 - [ ] **navigation-menu** - Menu navigation (skeleton only)
-- [ ] **menubar** - Menu bars (skeleton only)
 - [ ] **command** - Command palette (skeleton only)
 - [ ] **resizable** - Resizable panels (skeleton only)
 - [ ] **calendar** - Date picker (skeleton only)

@@ -1,6 +1,93 @@
 import * as React from "react";
-
 import { cn } from "@/lib/utils";
+
+// Switch-specific styles - component-level CSS
+// Uses design system CSS variables from index.css, with component-specific customizations
+const switchStyles = `
+  @supports (-webkit-appearance: none) or (-moz-appearance: none) {
+    .switch-component {
+      /* Map design system tokens to switch-specific variables */
+      --switch-active: var(--primary);
+      --switch-active-inner: var(--primary-foreground);
+      --switch-focus: 2px color-mix(in oklch, var(--primary) 30%, transparent);
+      --switch-border: var(--border);
+      --switch-border-hover: var(--primary);
+      --switch-background: var(--input);
+      --switch-thumb-unchecked: var(--background);
+      --switch-disabled: var(--muted);
+      --switch-disabled-inner: color-mix(in oklch, var(--muted) 60%, transparent);
+
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      height: 21px;
+      width: 38px;
+      outline: none;
+      display: inline-block;
+      vertical-align: top;
+      position: relative;
+      margin: 0;
+      cursor: pointer;
+      border: 1px solid var(--bc, var(--switch-border));
+      background: var(--b, var(--switch-background));
+      border-radius: 11px;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.2s ease;
+    }
+
+    .switch-component:after {
+      content: "";
+      display: block;
+      left: 2px;
+      top: 50%;
+      transform: translateY(-50%) translateX(var(--x, 0));
+      position: absolute;
+      border-radius: 50%;
+      width: 17px;
+      height: 17px;
+      background: var(--ab, var(--switch-border));
+      transition: transform var(--d-t, 0.3s) var(--d-t-e, ease), background 0.3s ease, opacity 0.2s ease;
+    }
+
+    .switch-component[data-state="checked"] {
+      --b: var(--switch-active);
+      --bc: var(--switch-active);
+      --ab: var(--switch-active-inner);
+      /* Switch width: 38px, thumb: 17px, padding: 2px each side */
+      /* Checked position: 38px - 17px - 2px = 19px from left */
+      /* Translation from initial 2px: 19px - 2px = 17px */
+      --x: 17px;
+      --d-t: 0.6s;
+      --d-t-e: cubic-bezier(0.2, 0.85, 0.32, 1.2);
+    }
+
+    .switch-component[data-state="unchecked"] {
+      --ab: var(--switch-thumb-unchecked);
+    }
+
+    .switch-component:disabled {
+      --b: var(--switch-disabled);
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .switch-component:disabled[data-state="checked"] {
+      --b: var(--switch-disabled-inner);
+      --bc: var(--switch-border);
+    }
+
+    .switch-component:hover:not([data-state="checked"]):not(:disabled) {
+      --bc: var(--switch-border-hover);
+    }
+
+    .switch-component:focus-visible {
+      box-shadow: 0 0 0 var(--switch-focus);
+      outline: none;
+    }
+
+    .switch-component:disabled:not([data-state="checked"]):after {
+      opacity: 0.4;
+    }
+  }
+`;
 
 interface SwitchProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {
   checked?: boolean;
@@ -9,12 +96,13 @@ interface SwitchProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>
 }
 
 const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
-  ({ className, checked, defaultChecked = false, onCheckedChange, onClick, ...props }, ref) => {
+  ({ className, checked, defaultChecked = false, onCheckedChange, onClick, disabled, ...props }, ref) => {
     const [internalChecked, setInternalChecked] = React.useState(defaultChecked);
     const isControlled = checked !== undefined;
     const isChecked = isControlled ? checked : internalChecked;
 
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+      if (disabled) return;
       const newChecked = !isChecked;
       if (!isControlled) {
         setInternalChecked(newChecked);
@@ -24,39 +112,21 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
     };
 
     return (
-      <button
-        ref={ref}
-        type="button"
-        role="switch"
-        aria-checked={isChecked}
-        data-state={isChecked ? "checked" : "unchecked"}
-        className={cn(
-          "peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 shadow-lg transition-all duration-300 ease-out",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          "hover:shadow-xl active:shadow-md active:scale-[0.98]",
-          isChecked
-            ? "bg-primary border-primary/80 shadow-[0_3px_10px_rgba(0,0,0,0.15),0_1px_3px_rgba(0,0,0,0.08)]"
-            : "bg-input border-border/60 shadow-[0_2px_6px_rgba(0,0,0,0.12),0_1px_2px_rgba(0,0,0,0.08)]",
-          className
-        )}
-        onClick={handleClick}
-        {...props}
-      >
-        <span
-          className={cn(
-            "pointer-events-none block h-5 w-5 rounded-full transition-all duration-300 ease-out",
-            "bg-gradient-to-b from-white to-gray-50",
-            "shadow-[0_3px_8px_rgba(0,0,0,0.25),0_1px_3px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.95)]",
-            "border border-gray-300",
-            "dark:from-gray-700 dark:to-gray-800 dark:border-gray-600",
-            "dark:shadow-[0_3px_8px_rgba(0,0,0,0.4),0_1px_3px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.1)]",
-            isChecked
-              ? "translate-x-5 shadow-[0_4px_12px_rgba(0,0,0,0.3),0_2px_4px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,1)]"
-              : "translate-x-0.5"
-          )}
+      <>
+        <style>{switchStyles}</style>
+        <button
+          ref={ref}
+          type="button"
+          role="switch"
+          aria-checked={isChecked}
+          aria-disabled={disabled}
+          data-state={isChecked ? "checked" : "unchecked"}
+          className={cn("switch-component", className)}
+          onClick={handleClick}
+          disabled={disabled}
+          {...props}
         />
-      </button>
+      </>
     );
   }
 );
