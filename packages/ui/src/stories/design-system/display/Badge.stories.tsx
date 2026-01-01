@@ -9,8 +9,17 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'A versatile badge component with multiple variants, styles, shapes, icons, images, and dismissible functionality.',
+        component: 'A versatile badge component with multiple variants, styles, shapes, icons, images, and dismissible functionality. Use the Color Theme toolbar control to switch between Blue and Green themes.',
       },
+    },
+    designTokens: {
+      colors: ['--primary', '--primary-foreground', '--secondary', '--secondary-foreground', '--destructive', '--destructive-foreground', '--success', '--success-foreground', '--warning', '--warning-foreground', '--info', '--info-foreground', '--accent', '--accent-foreground', '--border', '--background', '--foreground'],
+      spacing: ['--spacing-1', '--spacing-2'],
+      typography: ['--font-size-xs', '--font-size-sm', '--font-weight-medium'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/badge.tsx',
+      styles: 'packages/ui/src/styles/index.css',
     },
   },
   tags: ['autodocs'],
@@ -21,7 +30,7 @@ const meta = {
     },
     style: {
       control: 'select',
-      options: ['solid', 'outline', 'subtle', 'glow'],
+      options: ['solid', 'outline', 'subtle', 'glow', 'flat'],
     },
     shape: {
       control: 'select',
@@ -96,6 +105,15 @@ export const Styles: Story = {
           <Badge variant="warning" style="glow">Glow Warning</Badge>
         </div>
       </div>
+      <div>
+        <h4 className="text-sm font-semibold mb-2">Flat Style</h4>
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="default" style="flat">Flat Default</Badge>
+          <Badge variant="success" style="flat">Flat Success</Badge>
+          <Badge variant="destructive" style="flat">Flat Destructive</Badge>
+          <Badge variant="warning" style="flat">Flat Warning</Badge>
+        </div>
+      </div>
     </div>
   ),
 };
@@ -139,7 +157,7 @@ export const WithIcons: Story = {
       <div>
         <h4 className="text-sm font-semibold mb-2">With Icon URLs</h4>
         <div className="flex flex-wrap gap-2">
-          <Badge icon="https://via.placeholder.com/16" iconSize={16}>With Image Icon</Badge>
+          <Badge icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%23e0e0e0'/%3E%3C/svg%3E" iconSize={16}>With Image Icon</Badge>
         </div>
       </div>
     </div>
@@ -152,9 +170,9 @@ export const WithImages: Story = {
       <div>
         <h4 className="text-sm font-semibold mb-2">With Avatar Images</h4>
         <div className="flex flex-wrap gap-2">
-          <Badge image="https://via.placeholder.com/20" imageSize={20}>User</Badge>
-          <Badge variant="success" image="https://via.placeholder.com/24" imageSize={24}>Team Member</Badge>
-          <Badge variant="accent" image="https://via.placeholder.com/28" imageSize={28}>Admin</Badge>
+          <Badge image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23e0e0e0'/%3E%3C/svg%3E" imageSize={20}>User</Badge>
+          <Badge variant="success" image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect width='24' height='24' fill='%23e0e0e0'/%3E%3C/svg%3E" imageSize={24}>Team Member</Badge>
+          <Badge variant="accent" image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='%23e0e0e0'/%3E%3C/svg%3E" imageSize={28}>Admin</Badge>
         </div>
       </div>
     </div>
@@ -211,6 +229,7 @@ export const Combinations: Story = {
               <Badge variant={variant} style="outline">{variant} outline</Badge>
               <Badge variant={variant} style="subtle">{variant} subtle</Badge>
               <Badge variant={variant} style="glow">{variant} glow</Badge>
+              <Badge variant={variant} style="flat">{variant} flat</Badge>
             </div>
           ))}
         </div>
@@ -222,6 +241,7 @@ export const Combinations: Story = {
           <Badge variant="success" shape="pill" style="outline">Pill Outline</Badge>
           <Badge variant="destructive" shape="pill" style="subtle">Pill Subtle</Badge>
           <Badge variant="warning" shape="pill" style="glow">Pill Glow</Badge>
+          <Badge variant="info" shape="pill" style="flat">Pill Flat</Badge>
         </div>
       </div>
       <div>
@@ -233,7 +253,7 @@ export const Combinations: Story = {
           <Badge variant="info" icon={<Info className="w-4 h-4" />} onRemove={() => {}} style="outline">
             Dismissible Info
           </Badge>
-          <Badge variant="accent" image="https://via.placeholder.com/20" imageSize={20} shape="pill">
+          <Badge variant="accent" image="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23e0e0e0'/%3E%3C/svg%3E" imageSize={20} shape="pill">
             User Badge
           </Badge>
         </div>

@@ -30,6 +30,7 @@
     "node_modules",
     "dist",
     "**/*.test.*",
-    "**/*.stories.*"
+    "**/*.stories.*",
+    "src/**/deprecated/**"
   ]
 }

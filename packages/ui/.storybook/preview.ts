@@ -1,9 +1,25 @@
 import type { Preview } from '@storybook/react-vite';
 import { withThemeByClassName } from '@storybook/addon-themes';
 import { withProviders } from './decorators';
+import { withColorTheme } from './color-theme-decorator';
 import '../src/styles/index.css';
 
 const preview: Preview = {
+  globalTypes: {
+    colorTheme: {
+      description: 'Color theme for components',
+      defaultValue: 'blue',
+      toolbar: {
+        title: 'Color Theme',
+        icon: 'paintbrush',
+        items: [
+          { value: 'blue', title: 'Blue Theme', icon: 'circle', left: '🔵' },
+          { value: 'green', title: 'Green Theme', icon: 'circle', left: '🟢' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
   parameters: {
     controls: {
       matchers: {
@@ -55,6 +71,7 @@ const preview: Preview = {
       defaultTheme: 'light',
       parentSelector: 'html',
     }),
+    withColorTheme,
     withProviders,
   ],
 };

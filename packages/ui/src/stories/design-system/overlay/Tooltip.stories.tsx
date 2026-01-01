@@ -12,14 +12,17 @@ const meta = {
         component: 'A tooltip component with multiple variants for displaying helpful information on hover.',
       },
     },
-  },
-  tags: ['autodocs'],
-  argTypes: {
-    variant: {
-      control: 'select',
-      options: ['default', 'classic-1', 'classic-2', 'classic-3', 'classic-4', 'classic-5', 'round', 'round-2', 'round-3', 'round-4', 'round-5', 'curved'],
+    designTokens: {
+      colors: ['--background', '--foreground', '--popover', '--popover-foreground', '--muted-foreground'],
+      spacing: ['--spacing-2', '--spacing-4'],
+      typography: ['--font-size-sm'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/tooltip.tsx',
+      styles: 'packages/ui/src/styles/index.css',
     },
   },
+  tags: ['autodocs'],
 } satisfies Meta<typeof Tooltip>;
 
 export default meta;

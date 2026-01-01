@@ -11,30 +11,51 @@ const meta = {
         component: 'A versatile input component with built-in floating labels, size variants, and error states.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--input', '--primary', '--destructive', '--muted-foreground'],
+      spacing: ['--spacing-1', '--spacing-2', '--spacing-3', '--spacing-4'],
+      typography: ['--font-size-sm', '--font-size-xs'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/input.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
   argTypes: {
     size: {
       control: 'select',
       options: ['sm', 'default', 'lg'],
+      description: 'Size variant of the input',
     },
     type: {
       control: 'select',
       options: ['text', 'email', 'password', 'number', 'tel', 'url', 'search', 'file'],
+      description: 'Input type',
+    },
+    label: {
+      control: 'text',
+      description: 'Label text for the input',
+    },
+    placeholder: {
+      control: 'text',
+      description: 'Placeholder text',
     },
     required: {
       control: 'boolean',
+      description: 'Whether the input is required',
     },
     disabled: {
       control: 'boolean',
+      description: 'Whether the input is disabled',
     },
     error: {
       control: 'boolean',
-      description: 'Indicates an error state.',
+      description: 'Indicates an error state',
     },
     helperText: {
       control: 'text',
-      description: 'Helper text displayed below the input.',
+      description: 'Helper text displayed below the input',
     },
   },
 } satisfies Meta<typeof Input>;

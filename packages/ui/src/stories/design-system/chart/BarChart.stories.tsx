@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BarChart, BarChartConfig } from '@/components/ui/bar-chart';
+import { BarChart } from '@/components/ui/bar-chart';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { mockBarChartData, mockBarChartConfig } from '@/stories/mockdata';
 
 const meta = {
   title: 'Design System/Chart/BarChart',
@@ -12,6 +13,14 @@ const meta = {
         component: 'A bar chart component for comparing categorical data.',
       },
     },
+    designTokens: {
+      colors: ['--chart-1', '--chart-2', '--background', '--foreground', '--border'],
+      spacing: ['--spacing-2', '--spacing-4'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/bar-chart.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
 } satisfies Meta<typeof BarChart>;
@@ -19,28 +28,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const chartData = [
-  { month: 'January', desktop: 186, mobile: 80 },
-  { month: 'February', desktop: 305, mobile: 200 },
-  { month: 'March', desktop: 237, mobile: 120 },
-  { month: 'April', desktop: 273, mobile: 190 },
-];
-
-const chartConfig: BarChartConfig = {
-  desktop: {
-    label: 'Desktop',
-    color: 'hsl(var(--chart-1))',
-  },
-  mobile: {
-    label: 'Mobile',
-    color: 'hsl(var(--chart-2))',
-  },
-};
-
 export const Default: Story = {
   render: () => (
-    <ChartContainer config={chartConfig} className="h-[300px] w-full">
-      <BarChart data={chartData}>
+    <ChartContainer config={mockBarChartConfig} className="h-[300px] w-full">
+      <BarChart data={mockBarChartData}>
         <ChartTooltip content={<ChartTooltipContent />} />
       </BarChart>
     </ChartContainer>
@@ -49,8 +40,8 @@ export const Default: Story = {
 
 export const Horizontal: Story = {
   render: () => (
-    <ChartContainer config={chartConfig} className="h-[300px] w-full">
-      <BarChart data={chartData} layout="horizontal">
+    <ChartContainer config={mockBarChartConfig} className="h-[300px] w-full">
+      <BarChart data={mockBarChartData} layout="horizontal">
         <ChartTooltip content={<ChartTooltipContent />} />
       </BarChart>
     </ChartContainer>
@@ -59,8 +50,8 @@ export const Horizontal: Story = {
 
 export const Stacked: Story = {
   render: () => (
-    <ChartContainer config={chartConfig} className="h-[300px] w-full">
-      <BarChart data={chartData} stack>
+    <ChartContainer config={mockBarChartConfig} className="h-[300px] w-full">
+      <BarChart data={mockBarChartData} stack>
         <ChartTooltip content={<ChartTooltipContent />} />
       </BarChart>
     </ChartContainer>

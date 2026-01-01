@@ -129,6 +129,326 @@ import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from '@ctesi
 </InputOTP>
 ```
 
+## Validation
+
+The meccs-ui library provides comprehensive validation utilities for all input types. Use these validation functions and hooks to implement consistent validation across your forms.
+
+### Validation Functions
+
+Import validation functions from `@ctesibius/meccs-ui`:
+
+```typescript
+import { 
+  validateEmail, 
+  validatePassword, 
+  validateNumber, 
+  validateText, 
+  validateBoolean,
+  validateDate,
+  validateUrl,
+  validatePhone,
+  getPasswordStrength
+} from '@ctesibius/meccs-ui';
+```
+
+### Email Input Validation
+
+```typescript
+import { Input } from '@ctesibius/meccs-ui';
+import { validateEmail } from '@ctesibius/meccs-ui';
+import { useState } from 'react';
+
+function EmailInput() {
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState<string>();
+
+  const handleBlur = () => {
+    const result = validateEmail(email, { required: true });
+    if (!result.isValid) {
+      setError(result.error);
+    } else {
+      setError(undefined);
+    }
+  };
+
+  return (
+    <Input
+      label="Email"
+      type="email"
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
+      onBlur={handleBlur}
+      error={!!error}
+      helperText={error}
+      required
+    />
+  );
+}
+```
+
+### Password Input Validation
+
+```typescript
+import { Input } from '@ctesibius/meccs-ui';
+import { validatePassword, getPasswordStrength } from '@ctesibius/meccs-ui';
+import { useState } from 'react';
+import { Progress } from '@ctesibius/meccs-ui';
+
+function PasswordInput() {
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string>();
+  const [showPassword, setShowPassword] = useState(false);
+
+  const passwordStrength = getPasswordStrength(password);
+
+  const handleBlur = () => {
+    const result = validatePassword(password, {
+      required: true,
+      minLength: 8,
+      requireUppercase: true,
+      requireNumber: true,
+      requireSpecialChar: true
+    });
+    if (!result.isValid) {
+      setError(result.error);
+    } else {
+      setError(undefined);
+    }
+  };
+
+  return (
+    <div className="space-y-2">
+      <Input
+        label="Password"
+        type={showPassword ? "text" : "password"}
+        value={password}
+        onChange={(e) => {
+          setPassword(e.target.value);
+          setError(undefined);
+        }}
+        onBlur={handleBlur}
+        error={!!error}
+        helperText={error}
+        required
+      />
+      {password && (
+        <div className="space-y-1">
+          <Progress value={passwordStrength.strength} className="h-2" />
+          <p className="text-xs text-muted-foreground">
+            Password strength: <span className={passwordStrength.color.replace("bg-", "text-")}>
+              {passwordStrength.label}
+            </span>
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+```
+
+### Number Input Validation
+
+```typescript
+import { Input } from '@ctesibius/meccs-ui';
+import { validateNumber } from '@ctesibius/meccs-ui';
+import { useState } from 'react';
+
+function NumberInput() {
+  const [value, setValue] = useState('');
+  const [error, setError] = useState<string>();
+
+  const handleBlur = () => {
+    const result = validateNumber(value, {
+      required: true,
+      min: 0,
+      max: 100,
+      integer: true,
+      positive: true
+    });
+    if (!result.isValid) {
+      setError(result.error);
+    } else {
+      setError(undefined);
+    }
+  };
+
+  return (
+    <Input
+      label="Age"
+      type="number"
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      onBlur={handleBlur}
+      error={!!error}
+      helperText={error}
+      required
+    />
+  );
+}
+```
+
+### Text Input Validation
+
+```typescript
+import { Input } from '@ctesibius/meccs-ui';
+import { validateText } from '@ctesibius/meccs-ui';
+import { useState } from 'react';
+
+function TextInput() {
+  const [name, setName] = useState('');
+  const [error, setError] = useState<string>();
+
+  const handleBlur = () => {
+    const result = validateText(name, {
+      required: true,
+      minLength: 2,
+      maxLength: 50,
+      pattern: /^[a-zA-Z\s]+$/,
+      patternMessage: 'Name can only contain letters and spaces'
+    });
+    if (!result.isValid) {
+      setError(result.error);
+    } else {
+      setError(undefined);
+    }
+  };
+
+  return (
+    <Input
+      label="Full Name"
+      value={name}
+      onChange={(e) => setName(e.target.value)}
+      onBlur={handleBlur}
+      error={!!error}
+      helperText={error}
+      required
+    />
+  );
+}
+```
+
+### Using Validation Hooks
+
+For a more React-friendly approach, use the validation hooks:
+
+#### Single Field Hook
+
+```typescript
+import { Input } from '@ctesibius/meccs-ui';
+import { useEmailValidation } from '@ctesibius/meccs-ui';
+
+function EmailInput() {
+  const { value, error, isValid, setValue, validate } = useEmailValidation('', {
+    required: true
+  });
+
+  return (
+    <Input
+      label="Email"
+      type="email"
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      onBlur={validate}
+      error={!isValid}
+      helperText={error}
+      required
+    />
+  );
+}
+```
+
+#### Multi-Field Form Hook
+
+```typescript
+import { Input } from '@ctesibius/meccs-ui';
+import { useValidation, validateEmail, validatePassword } from '@ctesibius/meccs-ui';
+import { Button } from '@ctesibius/meccs-ui';
+import { useState } from 'react';
+
+function LoginForm() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const { fields, validateField, isFormValid } = useValidation();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const emailResult = validateField('email', email, (val) => 
+      validateEmail(val, { required: true })
+    );
+    
+    const passwordResult = validateField('password', password, (val) =>
+      validatePassword(val, { required: true, minLength: 6 })
+    );
+
+    if (emailResult.isValid && passwordResult.isValid) {
+      // Submit form
+      console.log('Form is valid!');
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <Input
+        label="Email"
+        type="email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        onBlur={() => validateField('email', email, (val) => 
+          validateEmail(val, { required: true })
+        )}
+        error={!fields.email?.isValid}
+        helperText={fields.email?.error}
+        required
+      />
+      
+      <Input
+        label="Password"
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        onBlur={() => validateField('password', password, (val) =>
+          validatePassword(val, { required: true, minLength: 6 })
+        )}
+        error={!fields.password?.isValid}
+        helperText={fields.password?.error}
+        required
+      />
+      
+      <Button type="submit" disabled={!isFormValid}>
+        Sign In
+      </Button>
+    </form>
+  );
+}
+```
+
+### Available Validation Functions
+
+| Function | Purpose | Common Options |
+|----------|---------|----------------|
+| `validateEmail` | Email validation | `required`, `customMessage` |
+| `validatePassword` | Password validation | `required`, `minLength`, `maxLength`, `requireUppercase`, `requireLowercase`, `requireNumber`, `requireSpecialChar` |
+| `getPasswordStrength` | Calculate password strength | Returns `strength` (0-100), `label`, `color` |
+| `validateNumber` | Number validation | `required`, `min`, `max`, `integer`, `positive` |
+| `validateText` | Text validation | `required`, `minLength`, `maxLength`, `pattern`, `patternMessage` |
+| `validateBoolean` | Boolean validation | `required`, `mustBeTrue` |
+| `validateDate` | Date validation | `required`, `minDate`, `maxDate` |
+| `validateUrl` | URL validation | `required`, `protocols` |
+| `validatePhone` | Phone validation | `required`, `pattern` |
+
+### Validation Hooks
+
+| Hook | Purpose | Returns |
+|------|---------|---------|
+| `useValidation` | Multi-field form validation | `fields`, `validateField`, `validateAll`, `isFormValid`, etc. |
+| `useFieldValidation` | Single field validation | `value`, `error`, `isValid`, `setValue`, `validate`, `reset` |
+| `useEmailValidation` | Email field hook | Same as `useFieldValidation` with email validator |
+| `usePasswordValidation` | Password field hook | Same as `useFieldValidation` with password validator |
+| `useNumberValidation` | Number field hook | Same as `useFieldValidation` with number validator |
+| `useTextValidation` | Text field hook | Same as `useFieldValidation` with text validator |
+| `useBooleanValidation` | Boolean field hook | Same as `useFieldValidation` with boolean validator |
+
 ## Accessibility
 
 - Proper label association via `aria-labelledby`

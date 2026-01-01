@@ -12,20 +12,36 @@ const meta = {
         component: 'A tabs component with 11 variants, 3 sizes, and horizontal/vertical orientations.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--primary', '--primary-foreground', '--muted', '--muted-foreground', '--accent', '--accent-foreground'],
+      spacing: ['--spacing-2', '--spacing-4'],
+      typography: ['--font-size-sm', '--font-weight-medium'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/tabs.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
   argTypes: {
     variant: {
       control: 'select',
       options: ['default', 'underline', 'enclosed', 'soft', 'solid', 'line', 'boxed', 'segmented', 'bar-top', 'bar-bottom', 'bar-left', 'bar-right'],
+      description: 'Tab style variant',
     },
     size: {
       control: 'select',
       options: ['sm', 'default', 'lg'],
+      description: 'Tab size',
     },
     orientation: {
       control: 'select',
       options: ['horizontal', 'vertical'],
+      description: 'Tab orientation',
+    },
+    defaultValue: {
+      control: 'text',
+      description: 'Default selected tab value',
     },
   },
 } satisfies Meta<typeof Tabs>;
@@ -34,8 +50,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => (
-    <Tabs defaultValue="account">
+  args: {
+    variant: 'default',
+    size: 'default',
+    orientation: 'horizontal',
+    defaultValue: 'account',
+  },
+  render: (args) => (
+    <Tabs {...args}>
       <TabsList>
         <TabsTrigger value="account">Account</TabsTrigger>
         <TabsTrigger value="password">Password</TabsTrigger>

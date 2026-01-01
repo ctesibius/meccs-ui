@@ -187,8 +187,8 @@ const Sidebar = React.forwardRef<
   React.useEffect(() => {
     if (!sidebarContainerRef.current) return;
 
-    // Get CSS variables from parent (SidebarProvider)
-    const parent = sidebarContainerRef.current.closest('[style*="--sidebar-width"]') as HTMLElement;
+    // Get CSS variables from parent (SidebarProvider) or root
+    const parent = sidebarContainerRef.current.closest('.group\\/sidebar-wrapper') as HTMLElement;
     const root = document.documentElement;
     const sidebarWidth = parent
       ? getComputedStyle(parent).getPropertyValue('--sidebar-width').trim() || '16rem'
@@ -205,6 +205,7 @@ const Sidebar = React.forwardRef<
       // Get the actual computed width after setting it
       const computedWidth = window.getComputedStyle(sidebarContainerRef.current).width;
       const widthValue = parseFloat(computedWidth) || 0;
+
       if (side === "left") {
         if (shouldBeOffscreen) {
           sidebarContainerRef.current.style.transform = `translateX(-${widthValue}px)`;
@@ -229,6 +230,15 @@ const Sidebar = React.forwardRef<
           sidebarContainerRef.current.style.opacity = "1";
         }
         sidebarContainerRef.current.style.left = "";
+      }
+
+      // Update gap div width
+      if (gapDivRef.current) {
+        if (shouldBeOffscreen) {
+          gapDivRef.current.style.width = "0";
+        } else {
+          gapDivRef.current.style.width = sidebarWidth;
+        }
       }
     }
     // Handle icon mode width
@@ -276,9 +286,17 @@ const Sidebar = React.forwardRef<
   }, [state, collapsible, side, variant]);
 
   if (collapsible === "none") {
+    // For collapsible="none", use the className width if provided, otherwise use --sidebar-width
+    // This allows nested sidebars to have fixed widths via className (e.g., !w-[calc(var(--sidebar-width-icon)+1px)])
     return (
       <div
-        className={cn("flex h-full w-[--sidebar-width] flex-col bg-sidebar text-sidebar-foreground", className)}
+        data-sidebar="sidebar"
+        className={cn(
+          "flex h-full flex-col bg-sidebar text-sidebar-foreground",
+          // Only apply default width if className doesn't already specify width
+          !className?.includes("w-") && "w-[--sidebar-width]",
+          className
+        )}
         ref={ref}
         {...props}
       >
@@ -365,6 +383,7 @@ const Sidebar = React.forwardRef<
           "fixed inset-y-0 z-10 hidden h-svh transition-[transform,width,opacity] duration-300 ease-in-out md:flex",
           // Base width - will be overridden by inline styles for icon mode
           collapsible === "offcanvas" ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-width)]",
+          // Positioning
           side === "left" ? "left-0" : "right-0",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
@@ -372,6 +391,9 @@ const Sidebar = React.forwardRef<
             : "group-data-[side=left]:border-r group-data-[side=right]:border-l",
           className,
         )}
+        style={{
+          ...(props.style as React.CSSProperties),
+        }}
         {...props}
       >
         <div

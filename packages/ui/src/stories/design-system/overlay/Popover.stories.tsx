@@ -13,8 +13,27 @@ const meta = {
         component: 'A popover component for displaying content in a floating overlay.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--popover', '--popover-foreground', '--muted-foreground'],
+      spacing: ['--spacing-2', '--spacing-4'],
+      typography: ['--font-size-sm', '--font-weight-medium'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/popover.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
+  argTypes: {
+    open: {
+      control: 'boolean',
+      description: 'Controlled open state',
+    },
+    defaultOpen: {
+      control: 'boolean',
+      description: 'Default open state',
+    },
+  },
 } satisfies Meta<typeof Popover>;
 
 export default meta;

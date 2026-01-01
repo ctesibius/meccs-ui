@@ -12,6 +12,15 @@ const meta = {
         component: 'A dropdown menu component for displaying a list of actions.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--popover', '--popover-foreground', '--muted', '--muted-foreground', '--accent', '--accent-foreground', '--destructive', '--destructive-foreground'],
+      spacing: ['--spacing-1', '--spacing-2', '--spacing-4'],
+      typography: ['--font-size-sm', '--font-weight-medium'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/dropdown-menu.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
 } satisfies Meta<typeof DropdownMenu>;

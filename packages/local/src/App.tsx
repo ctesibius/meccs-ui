@@ -1,11 +1,7 @@
 import * as React from "react";
-import { ThemeProvider } from "next-themes";
-import { WorkspaceDashboardBlock } from "@ctesibius/meccs-ui";
+import { ThemeProvider, ThreeColumnLayout, useThreeColumnLayout } from "@ctesibius/meccs-ui";
 import {
-  Sidebar,
-  SidebarBrand,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupLabel,
   SidebarGroupContent,
@@ -16,20 +12,9 @@ import {
   SidebarMenuSub,
   SidebarMenuSubItem,
   SidebarMenuSubButton,
-  SidebarRail,
 } from "@ctesibius/meccs-ui/components/ui/sidebar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@ctesibius/meccs-ui/components/ui/dropdown-menu";
 import { Select, SelectContent, SelectItem, SelectOptions, SelectTrigger, SelectValue } from "@ctesibius/meccs-ui/components/ui/select";
-import { Avatar, AvatarFallback } from "@ctesibius/meccs-ui/components/ui/avatar";
-import { Button } from "@ctesibius/meccs-ui/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleIcon, CollapsibleTrigger } from "@ctesibius/meccs-ui/components/ui/collapsible";
-import { useSidebar } from "@ctesibius/meccs-ui/components/ui/sidebar";
 import { DesignSystemProvider, TooltipProvider } from "@ctesibius/meccs-ui";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
@@ -44,6 +29,7 @@ import {
   type DropdownMenuItem,
 } from "./data/mockData";
 import { DashboardPage } from "./pages/DashboardPage";
+import { ProjectDetailPage } from "./pages/ProjectDetailPage";
 import {
   AnalyticsOverviewPage,
   AnalyticsReportsPage,
@@ -62,23 +48,30 @@ import {
 } from "./pages/DocumentsPage";
 import { CalendarPage } from "./pages/CalendarPage";
 import { NotificationsPage } from "./pages/NotificationsPage";
+import { TableOfContentsPage } from "./pages/TableOfContentsPage";
+import { DebugToggle } from "./components/DebugToggle";
+import { SonnerToaster } from "@ctesibius/meccs-ui/components/ui/sonner";
 
-// Welcome Header Component with animated burger icon
-const WelcomeHeader = () => {
-  const { open, toggleSidebar } = useSidebar();
-
-  return (
-    <Collapsible open={open} onOpenChange={(isOpen) => {
-      if (isOpen !== open) {
-        toggleSidebar();
-      }
-    }}>
-      <CollapsibleTrigger className="flex items-center gap-3 mb-4 hover:opacity-80 transition-opacity w-full text-left">
-        <CollapsibleIcon className="text-foreground shrink-0" />
-        <h1 className="text-2xl font-bold">Welcome to Your Dashboard</h1>
-      </CollapsibleTrigger>
-    </Collapsible>
-  );
+// Helper function to get page title
+const getPageTitle = (pageId: string): string => {
+  const titleMap: Record<string, string> = {
+    "dashboard": "Dashboard",
+    "analytics-overview": "Analytics Overview",
+    "analytics-reports": "Analytics Reports",
+    "analytics-insights": "Analytics Insights",
+    "projects-all": "All Projects",
+    "projects-active": "Active Projects",
+    "projects-archived": "Archived Projects",
+    "projects-templates": "Project Templates",
+    "project-detail": "Project Details",
+    "documents-all": "All Documents",
+    "documents-recent": "Recent Documents",
+    "documents-shared": "Shared Documents",
+    "calendar": "Calendar",
+    "notifications": "Notifications",
+    "table-of-contents": "Table of Contents",
+  };
+  return titleMap[pageId] || "Dashboard";
 };
 
 // Page mapping - maps pageId to React component
@@ -91,56 +84,108 @@ const pageMap: Record<string, React.ComponentType> = {
   "projects-active": ActiveProjectsPage,
   "projects-archived": ArchivedProjectsPage,
   "projects-templates": ProjectTemplatesPage,
+  "project-detail": ProjectDetailPage,
   "documents-all": AllDocumentsPage,
   "documents-recent": RecentDocumentsPage,
   "documents-shared": SharedDocumentsPage,
   "calendar": CalendarPage,
   "notifications": NotificationsPage,
+  "table-of-contents": TableOfContentsPage,
 };
 
-const App = () => {
-  const [selectedWorkspace, setSelectedWorkspace] = useState("1");
-  const [openSubMenus, setOpenSubMenus] = useState<Record<string, boolean>>({});
-  const [currentPageId, setCurrentPageId] = useState<string>("dashboard");
+// Sidebar content component for each navbar item
+const SidebarContentComponent = ({
+  navbarItemId,
+  selectedWorkspace,
+  setSelectedWorkspace,
+  openSubMenus,
+  setOpenSubMenus,
+  currentPageId,
+}: {
+  navbarItemId: string;
+  selectedWorkspace: string;
+  setSelectedWorkspace: (id: string) => void;
+  openSubMenus: Record<string, boolean>;
+  setOpenSubMenus: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
+  currentPageId: string;
+}) => {
+  const { setContent } = useThreeColumnLayout();
 
-  const currentWorkspace = mockWorkspaces.find((w) => w.id === selectedWorkspace) || mockWorkspaces[0];
-  const CurrentPage = pageMap[currentPageId] || DashboardPage;
-
-  const toggleSubMenu = (id: string) => {
-    setOpenSubMenus((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const handleMenuItemClick = (item: MenuItem) => {
-    if (item.onClick) {
-      item.onClick();
-    }
-    // If item has subItems, toggle the submenu
-    if (item.subItems && item.subItems.length > 0) {
-      toggleSubMenu(item.id);
-    } else if (item.pageId) {
-      // Navigate to page if it has a pageId
-      setCurrentPageId(item.pageId);
-    }
-  };
+  // Find the menu item for this navbar item
+  const menuItem = mockMenuItems.find((item) => item.id === navbarItemId);
+  if (!menuItem) return null;
 
   const handleSubMenuItemClick = (subItem: { onClick?: () => void; pageId?: string }) => {
     if (subItem.onClick) {
       subItem.onClick();
     }
     if (subItem.pageId) {
-      // Navigate to submenu page
-      setCurrentPageId(subItem.pageId);
+      setContent(subItem.pageId);
     }
   };
 
-  const handleDropdownItemClick = (item: DropdownMenuItem) => {
+  const handleDirectItemClick = (item: MenuItem) => {
     if (item.onClick) {
       item.onClick();
     }
+    if (item.pageId) {
+      setContent(item.pageId);
+    }
   };
 
-  const sidebar = (
-    <Sidebar>
+  // Render sidebar content specific to this navbar item
+  const renderSidebarContent = () => {
+    // If this item has subItems, show them
+    if (menuItem.subItems && menuItem.subItems.length > 0) {
+      return (
+        <SidebarGroup>
+          <SidebarGroupLabel>{menuItem.label}</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {menuItem.subItems.map((subItem) => {
+                const isActive = currentPageId === subItem.pageId;
+                return (
+                  <SidebarMenuItem key={subItem.id}>
+                    <SidebarMenuSubButton
+                      onClick={() => handleSubMenuItemClick(subItem)}
+                      isActive={isActive}
+                    >
+                      {subItem.icon && <subItem.icon className="h-4 w-4" />}
+                      <span>{subItem.label}</span>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      );
+    }
+
+    // If this is a direct item (no subItems), show it as active
+    const isActive = currentPageId === menuItem.pageId;
+    return (
+      <SidebarGroup>
+        <SidebarGroupLabel>{menuItem.label}</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={() => handleDirectItemClick(menuItem)}
+                isActive={isActive}
+              >
+                <menuItem.icon className="h-4 w-4" />
+                <span>{menuItem.label}</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    );
+  };
+
+  return (
+    <SidebarContent>
       <SidebarHeader>
         <div className="flex items-center gap-2 px-2">
           <div className="flex-1">
@@ -177,113 +222,76 @@ const App = () => {
         </div>
       </SidebarHeader>
 
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Main</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {mockMenuItems.map((item) => {
-                const Icon = item.icon;
-                const hasSubItems = item.subItems && item.subItems.length > 0;
-
-                if (hasSubItems) {
-                  return (
-                    <Collapsible
-                      key={item.id}
-                      open={openSubMenus[item.id]}
-                      onOpenChange={(open) => setOpenSubMenus((prev) => ({ ...prev, [item.id]: open }))}
-                    >
-                      <SidebarMenuItem>
-                        <SidebarMenuButton onClick={() => handleMenuItemClick(item)}>
-                          <Icon className="h-4 w-4" />
-                          <span>{item.label}</span>
-                          <ChevronRight
-                            className={cn("ml-auto h-4 w-4 transition-transform", openSubMenus[item.id] && "rotate-90")}
-                          />
-                        </SidebarMenuButton>
-                        <CollapsibleContent>
-                          <SidebarMenuSub>
-                            {item.subItems?.map((subItem) => (
-                              <SidebarMenuSubItem key={subItem.id}>
-                                <SidebarMenuSubButton
-                                  onClick={() => handleSubMenuItemClick(subItem)}
-                                  isActive={currentPageId === subItem.pageId}
-                                >
-                                  {subItem.icon && <subItem.icon className="h-4 w-4" />}
-                                  <span>{subItem.label}</span>
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                            ))}
-                          </SidebarMenuSub>
-                        </CollapsibleContent>
-                      </SidebarMenuItem>
-                    </Collapsible>
-                  );
-                }
-
-                // Check if this item or any of its subitems is active
-                const isItemActive = currentPageId === item.pageId ||
-                  item.subItems?.some((subItem) => currentPageId === subItem.pageId);
-
-                return (
-                  <SidebarMenuItem key={item.id}>
-                    <SidebarMenuButton
-                      isActive={isItemActive || (item.isActive && currentPageId === "dashboard")}
-                      onClick={() => handleMenuItemClick(item)}
-                    >
-                      <Icon className="h-4 w-4" />
-                      <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-
-      <SidebarFooter>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="w-full justify-start gap-3 h-auto p-2 hover:bg-sidebar-accent">
-              <Avatar className="h-8 w-8">
-                <AvatarFallback>{mockUserProfile.avatarFallback}</AvatarFallback>
-              </Avatar>
-              <div className="flex-1 text-left min-w-0">
-                <div className="text-sm font-medium truncate">{mockUserProfile.name}</div>
-                <div className="text-xs text-muted-foreground truncate">{mockUserProfile.email}</div>
-              </div>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
-            {mockUserProfileMenu.map((item) => {
-              if (item.separator) {
-                return <DropdownMenuSeparator key={item.id} />;
-              }
-              const Icon = item.icon;
-              return (
-                <DropdownMenuItem key={item.id} onClick={() => handleDropdownItemClick(item)}>
-                  <Icon className="mr-2 h-4 w-4" />
-                  <span>{item.label}</span>
-                </DropdownMenuItem>
-              );
-            })}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarFooter>
-
-      {/* SidebarRail provides the clickable border to expand/collapse */}
-      <SidebarRail />
-    </Sidebar>
+      {renderSidebarContent()}
+    </SidebarContent>
   );
+};
+
+const App = () => {
+  const [selectedWorkspace, setSelectedWorkspace] = useState("1");
+  const [openSubMenus, setOpenSubMenus] = useState<Record<string, boolean>>({});
+  const [currentPageId, setCurrentPageId] = useState<string>("dashboard");
+
+  // Create navbar items from menu items (icon-only)
+  // Icons are sized by ThreeColumnLayout block (h-4 w-4), no need to specify here
+  const navbarItems = mockMenuItems.map((item) => ({
+    id: item.id,
+    icon: <item.icon />,
+    label: item.label,
+  }));
+
+  // Create sidebar content map - each navbar item has its own sidebar content
+  const sidebarContent: Record<string, React.ReactNode> = {};
+  mockMenuItems.forEach((item) => {
+    sidebarContent[item.id] = (
+      <SidebarContentComponent
+        navbarItemId={item.id}
+        selectedWorkspace={selectedWorkspace}
+        setSelectedWorkspace={setSelectedWorkspace}
+        openSubMenus={openSubMenus}
+        setOpenSubMenus={setOpenSubMenus}
+        currentPageId={currentPageId}
+      />
+    );
+  });
+
+  // Create content map - maps pageId to page component
+  const contentMap: Record<string, React.ReactNode> = {};
+  Object.entries(pageMap).forEach(([pageId, PageComponent]) => {
+    contentMap[pageId] = <PageComponent />;
+  });
+
+  // Convert mockUserProfileMenu to SettingsMenuItem format
+  const settingsMenuItems = mockUserProfileMenu.map((item) => ({
+    id: item.id,
+    label: item.label,
+    icon: item.icon,
+    onClick: item.onClick,
+    separator: item.separator,
+  }));
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider defaultTheme="system" enableSystem>
       <DesignSystemProvider>
         <TooltipProvider>
-          <WorkspaceDashboardBlock sidebar={sidebar}>
-            <CurrentPage />
-          </WorkspaceDashboardBlock>
+          <ThreeColumnLayout
+            navbarItems={navbarItems}
+            sidebarContent={sidebarContent}
+            contentMap={contentMap}
+            defaultNavbarItemId="dashboard"
+            defaultContentId="dashboard"
+            onContentChange={(contentId) => {
+              setCurrentPageId(contentId);
+            }}
+            settingsMenuItems={settingsMenuItems}
+            userProfile={mockUserProfile}
+            header={{
+              title: getPageTitle(currentPageId),
+              showSidebarTrigger: true, // Show trigger to collapse/expand sidebar
+            }}
+          />
+          <SonnerToaster />
+          <DebugToggle />
         </TooltipProvider>
       </DesignSystemProvider>
     </ThemeProvider>

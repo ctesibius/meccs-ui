@@ -6,10 +6,11 @@ A table of contents component with automatic heading detection, scroll spy, and 
 
 ## Visual Design
 
-- **Variants**: `default`, `circuit`, `progress`
+- **Variants**: `normal`, `circuit`
+  - `normal`: Fumadocs default style with left border and thumb indicator
+  - `circuit`: Clerk-style with continuous line structure and animated thumb
 - Auto-detection of headings
 - Scroll spy for active section
-- Tree structure with indentation
 - Click to scroll
 
 ## Use Cases
@@ -34,7 +35,7 @@ A table of contents component with automatic heading detection, scroll spy, and 
 | smoothScroll | `boolean` | - | Enable smooth scrolling |
 | enableScrollSpy | `boolean` | - | Enable scroll spy |
 | title | `string` | - | TOC title |
-| variant | `"default" \| "circuit" \| "progress"` | `"default"` | Visual variant |
+| variant | `"normal" \| "circuit"` | `"normal"` | Visual variant |
 
 ### TOCItem
 

@@ -9,7 +9,7 @@ export default defineConfig({
     dts({
       insertTypesEntry: true,
       include: ["src/**/*"],
-      exclude: ["src/**/*.stories.*", "src/**/*.test.*"]
+      exclude: ["src/**/*.stories.*", "src/**/*.test.*", "src/**/deprecated/**"]
     })
   ],
   build: {

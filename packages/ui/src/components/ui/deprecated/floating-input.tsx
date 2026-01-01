@@ -167,7 +167,7 @@ const FloatingInput = React.forwardRef<HTMLInputElement, FloatingInputProps>(
               props.type === "search" &&
                 "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",
               props.type === "file" &&
-                "text-muted-foreground file:me-3 file:rounded-md file:border file:border-input file:bg-background file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-foreground file:shadow-xs file:transition-colors file:hover:bg-accent file:cursor-pointer disabled:file:cursor-not-allowed"
+                "text-muted-foreground file:me-3 file:rounded-md file:border file:border-input file:bg-background file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-foreground file:shadow-xs file:transition-colors file:hover:bg-accent file:cursor-pointer"
             )}
             placeholder={inputPlaceholder}
             aria-invalid={error}

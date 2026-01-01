@@ -1,0 +1,40 @@
+/* Motion System - Transitions & Animation
+ *
+ * Motion (also called "Animation" or "Transitions") defines how
+ * elements change state over time. Consistent motion creates
+ * smooth, polished user experiences.
+ *
+ * Principles:
+ * - Fast: Immediate feedback (0.15s)
+ * - Base: Standard interactions (0.2s)
+ * - Slow: Deliberate changes (0.3s)
+ * - Slower: Dramatic transitions (0.5s)
+ */
+
+@layer base {
+  :root {
+    /* ============================================
+       Transition Durations
+       ============================================ */
+
+    --transition-fast: 0.15s;    /* Immediate feedback */
+    --transition-base: 0.2s;      /* Standard interactions */
+    --transition-slow: 0.3s;      /* Deliberate changes */
+    --transition-slower: 0.5s;   /* Dramatic transitions */
+
+    /* ============================================
+       Easing Functions
+       ============================================
+
+       Easing curves define acceleration/deceleration:
+       - ease: Standard easing (most common)
+       - bounce: Playful, bouncy animations
+       - smooth: Smooth, fluid motion
+    */
+
+    --easing-ease: cubic-bezier(0.4, 0, 0.2, 1);           /* Standard */
+    --easing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Playful */
+    --easing-smooth: cubic-bezier(0.37, 1.95, 0.66, 0.56);  /* Fluid */
+  }
+}
+

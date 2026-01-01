@@ -1,0 +1,89 @@
+---
+title: Components
+description: Overview of available components
+---
+
+# Components
+
+meccs-ui provides a comprehensive set of UI components for building modern web applications.
+
+## Button
+
+The Button component is a versatile element for user interactions.
+
+```tsx
+import { Button } from '@meccs-ui/core';
+
+<Button>Click me</Button>
+```
+
+### Button Variants
+
+Buttons come in different variants:
+
+- **Default**: Standard button style
+- **Outline**: Button with border only
+- **Ghost**: Minimal styling
+- **Link**: Text button style
+
+### Button Sizes
+
+Buttons support multiple sizes:
+
+- **Small**: Compact button
+- **Medium**: Default size
+- **Large**: Larger button
+
+## Card
+
+Cards are used to display content in a contained format.
+
+```tsx
+import { Card } from '@meccs-ui/core';
+
+<Card>
+  <CardHeader>
+    <CardTitle>Card Title</CardTitle>
+  </CardHeader>
+  <CardContent>
+    Card content goes here
+  </CardContent>
+</Card>
+```
+
+## Input
+
+Input components for form handling.
+
+```tsx
+import { Input } from '@meccs-ui/core';
+
+<Input placeholder="Enter text..." />
+```
+
+### Input Types
+
+Different input types are supported:
+
+- **Text**: Standard text input
+- **Email**: Email validation
+- **Password**: Masked input
+- **Number**: Numeric input only
+
+### Input States
+
+Inputs can have different states:
+
+- **Default**: Normal state
+- **Error**: Shows error message
+- **Disabled**: Non-interactive
+- **Read-only**: Display only
+
+## More Components
+
+- Dialog
+- Dropdown
+- Select
+- Table
+- And many more...
+

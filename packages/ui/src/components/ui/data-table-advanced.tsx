@@ -37,6 +37,24 @@ export interface AdvancedColumnDef<TData, TValue> extends ColumnDef<TData, TValu
   };
 }
 
+// Helper function to safely get column ID from ColumnDef
+function getColumnId<TData, TValue>(col: ColumnDef<TData, TValue> | AdvancedColumnDef<TData, TValue>): string {
+  if (col.id) return col.id;
+  // Type assertion needed because accessorKey exists at runtime but TypeScript doesn't always recognize it
+  const colWithAccessor = col as ColumnDef<TData, TValue> & { accessorKey?: string };
+  if (typeof colWithAccessor.accessorKey === 'string') {
+    return colWithAccessor.accessorKey;
+  }
+  return '';
+}
+
+// Helper function to check if column matches an ID
+function columnMatchesId<TData, TValue>(col: ColumnDef<TData, TValue> | AdvancedColumnDef<TData, TValue>, id: string): boolean {
+  if (col.id === id) return true;
+  const colWithAccessor = col as ColumnDef<TData, TValue> & { accessorKey?: string };
+  return typeof colWithAccessor.accessorKey === 'string' && colWithAccessor.accessorKey === id;
+}
+
 // Conditional formatting rule
 export type ConditionalFormatRule<TData> = {
   columnId: string;
@@ -198,7 +216,7 @@ export function DataTableAdvanced<TData, TValue>({
   const [columnOrder, setColumnOrder] = React.useState<string[]>(
     initialColumnOrder || (advancedColumns || []).map((col) => {
       if (!col) return '';
-      const colId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+      const colId = getColumnId(col);
       return colId || '';
     }).filter(Boolean)
   );
@@ -208,7 +226,7 @@ export function DataTableAdvanced<TData, TValue>({
   // Process columns to apply formatting, renderers, and conditional formatting
   const processedColumns = React.useMemo<ColumnDef<TData, TValue>[]>(() => {
     return (advancedColumns || []).filter(Boolean).map((col) => {
-      const columnId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+      const columnId = getColumnId(col);
 
       // Create enhanced cell renderer
       const originalCell = col.cell;
@@ -374,7 +392,7 @@ export function DataTableAdvanced<TData, TValue>({
 
     columnOrder.forEach((columnId) => {
       const index = remaining.findIndex(
-        (col) => col.id === columnId || (typeof col.accessorKey === 'string' && col.accessorKey === columnId)
+        (col) => col && columnMatchesId(col, columnId)
       );
       if (index !== -1) {
         ordered.push(remaining.splice(index, 1)[0]);

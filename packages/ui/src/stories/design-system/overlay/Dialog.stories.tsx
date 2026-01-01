@@ -12,8 +12,31 @@ const meta = {
         component: 'A modal dialog component for displaying content in an overlay.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--card', '--card-foreground', '--muted-foreground', '--primary', '--destructive'],
+      spacing: ['--spacing-4', '--spacing-6'],
+      typography: ['--font-size-sm', '--font-size-base', '--font-weight-medium', '--font-weight-semibold'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/dialog.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
+  argTypes: {
+    open: {
+      control: 'boolean',
+      description: 'Controlled open state',
+    },
+    defaultOpen: {
+      control: 'boolean',
+      description: 'Default open state',
+    },
+    modal: {
+      control: 'boolean',
+      description: 'Whether the dialog is modal (blocks interaction with rest of page)',
+    },
+  },
 } satisfies Meta<typeof Dialog>;
 
 export default meta;

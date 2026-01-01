@@ -9,8 +9,17 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'A versatile button component with multiple variants, sizes, states, icons, and active states.',
+        component: 'A versatile button component with multiple variants, sizes, states, icons, and active states. Use the Color Theme toolbar control to switch between Blue and Green themes.',
       },
+    },
+    designTokens: {
+      colors: ['--primary', '--primary-foreground', '--destructive', '--destructive-foreground', '--success', '--success-foreground', '--warning', '--warning-foreground', '--info', '--info-foreground', '--secondary', '--secondary-foreground', '--accent', '--accent-foreground', '--border', '--background', '--foreground'],
+      spacing: ['--spacing-2', '--spacing-3', '--spacing-4', '--spacing-8'],
+      typography: ['--font-size-sm', '--font-weight-medium'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/button.tsx',
+      styles: 'packages/ui/src/styles/index.css',
     },
   },
   tags: ['autodocs'],

@@ -12,18 +12,57 @@ const meta = {
         component: 'A multi-line text input component for longer text entries.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--input', '--muted-foreground'],
+      spacing: ['--spacing-2', '--spacing-3', '--spacing-4'],
+      typography: ['--font-size-sm'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/textarea.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
+  argTypes: {
+    rows: {
+      control: 'number',
+      description: 'Number of visible text lines',
+    },
+    cols: {
+      control: 'number',
+      description: 'Number of visible text columns',
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Whether the textarea is disabled',
+    },
+    readOnly: {
+      control: 'boolean',
+      description: 'Whether the textarea is read-only',
+    },
+    required: {
+      control: 'boolean',
+      description: 'Whether the textarea is required',
+    },
+    placeholder: {
+      control: 'text',
+      description: 'Placeholder text',
+    },
+  },
 } satisfies Meta<typeof Textarea>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => (
+  args: {
+    placeholder: 'Enter your message here...',
+    rows: 4,
+  },
+  render: (args) => (
     <div className="w-[350px] space-y-2">
       <Label htmlFor="message">Message</Label>
-      <Textarea id="message" placeholder="Enter your message here..." />
+      <Textarea id="message" {...args} />
     </div>
   ),
 };

@@ -12,6 +12,15 @@ const meta = {
         component: 'A hover card component that displays content on hover.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--popover', '--popover-foreground', '--muted-foreground', '--border'],
+      spacing: ['--spacing-2', '--spacing-4'],
+      typography: ['--font-size-sm', '--font-weight-medium', '--font-weight-semibold'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/hover-card.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
 } satisfies Meta<typeof HoverCard>;

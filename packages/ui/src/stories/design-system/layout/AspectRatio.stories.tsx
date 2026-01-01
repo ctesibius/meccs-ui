@@ -79,7 +79,7 @@ export const WithImage: Story = {
     <div className="w-[450px] space-y-4">
       <AspectRatio ratio={16 / 9}>
         <img
-          src="https://via.placeholder.com/800x450"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='%23e0e0e0'/%3E%3C/svg%3E"
           alt="Placeholder"
           className="h-full w-full rounded-lg object-cover"
         />

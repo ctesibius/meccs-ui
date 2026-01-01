@@ -84,3 +84,44 @@ export const LongContent: Story = {
   ),
 };
 
+export const WithFadeMask: Story = {
+  render: () => (
+    <div className="space-y-4">
+      <div>
+        <p className="text-sm text-muted-foreground mb-2">
+          ScrollArea with fade mask effect enabled by default (like TOC). The content fades out at the edges when scrolling.
+        </p>
+        <ScrollArea className="h-[300px] w-[350px] rounded-md border p-4">
+          <div className="space-y-4">
+            {Array.from({ length: 50 }, (_, i) => (
+              <div key={i} className="p-4 border rounded">
+                <h4 className="font-semibold">Section {i + 1}</h4>
+                <p className="text-sm text-muted-foreground">
+                  This is content for section {i + 1}. Scroll to see the fade mask effect at the top and bottom edges.
+                </p>
+              </div>
+            ))}
+          </div>
+        </ScrollArea>
+      </div>
+      <div>
+        <p className="text-sm text-muted-foreground mb-2">
+          ScrollArea with fade mask disabled using <code className="text-xs bg-muted px-1 py-0.5 rounded">fadeMask={"{false}"}</code>.
+        </p>
+        <ScrollArea fadeMask={false} className="h-[300px] w-[350px] rounded-md border p-4">
+          <div className="space-y-4">
+            {Array.from({ length: 50 }, (_, i) => (
+              <div key={i} className="p-4 border rounded">
+                <h4 className="font-semibold">Section {i + 1}</h4>
+                <p className="text-sm text-muted-foreground">
+                  This is content for section {i + 1}. No fade mask effect here.
+                </p>
+              </div>
+            ))}
+          </div>
+        </ScrollArea>
+      </div>
+    </div>
+  ),
+};
+

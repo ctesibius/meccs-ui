@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useMemo, createContext, useContext } from 
 import { cn } from "@/lib/utils";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 
-// Tree indentation constants (matching Accordion)
+// Indentation constants for nested items
 const TREE_INDENT_BASE = 36; // px padding for level 1 children
 const TREE_INDENT_INCREMENT = 24; // additional padding per nested level
 
@@ -16,19 +16,15 @@ export interface TOCItem {
 
 interface TableOfContentsContextValue {
   activeId: string | null;
+  visibleIds: string[];
   onItemClick: (id: string) => void;
   scrollOffset: number;
   smoothScroll: boolean;
-  variant: "default" | "circuit" | "progress";
+  variant: "normal" | "circuit";
 }
 
 const TableOfContentsContext = createContext<TableOfContentsContextValue | undefined>(undefined);
 
-interface TreeItemContextValue {
-  level: number;
-}
-
-const TreeItemContext = createContext<TreeItemContextValue | undefined>(undefined);
 
 interface TableOfContentsProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
@@ -70,7 +66,7 @@ interface TableOfContentsProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
    * Visual variant of the TOC
    */
-  variant?: "default" | "circuit" | "progress";
+  variant?: "normal" | "circuit";
 }
 
 /**
@@ -157,7 +153,7 @@ const TableOfContents = React.forwardRef<HTMLDivElement, TableOfContentsProps>(
       smoothScroll = true,
       enableScrollSpy = true,
       title = "On this page",
-      variant = "default",
+      variant = "normal",
       ...props
     },
     ref
@@ -187,8 +183,9 @@ const TableOfContents = React.forwardRef<HTMLDivElement, TableOfContentsProps>(
       enabled: enableScrollSpy && !isControlled && items.length > 0,
     });
 
-    // Determine active ID
+    // Determine active ID and visible IDs
     const activeId = isControlled ? controlledActiveId : scrollSpy.activeId;
+    const visibleIds = isControlled ? (controlledActiveId ? [controlledActiveId] : []) : scrollSpy.visibleIds;
 
     // Handle item click
     const handleItemClick = (id: string) => {
@@ -256,6 +253,7 @@ const TableOfContents = React.forwardRef<HTMLDivElement, TableOfContentsProps>(
       <TableOfContentsContext.Provider
         value={{
           activeId,
+          visibleIds,
           onItemClick: handleItemClick,
           scrollOffset,
           smoothScroll,
@@ -265,7 +263,8 @@ const TableOfContents = React.forwardRef<HTMLDivElement, TableOfContentsProps>(
         <div
           ref={ref}
           className={cn(
-            "relative min-h-0 text-sm overflow-auto",
+            "relative min-h-0 text-sm",
+            "overflow-auto",
             "[scrollbar-width:none]",
             "[mask-image:linear-gradient(to_bottom,transparent,white_16px,white_calc(100%-16px),transparent)]",
             className
@@ -279,11 +278,9 @@ const TableOfContents = React.forwardRef<HTMLDivElement, TableOfContentsProps>(
           )}
           <nav className="py-3">
             {variant === "circuit" ? (
-              <CircuitTableOfContentsList items={flatItems} activePathIds={activePathIds} />
-            ) : variant === "progress" ? (
-              <ProgressTableOfContentsList items={items} />
+              <CircuitTableOfContentsList items={flatItems} activePathIds={activePathIds} visibleIds={visibleIds} />
             ) : (
-              <TableOfContentsList items={items} level={0} />
+              <NormalTableOfContentsList items={items} visibleIds={visibleIds} />
             )}
           </nav>
         </div>
@@ -293,171 +290,19 @@ const TableOfContents = React.forwardRef<HTMLDivElement, TableOfContentsProps>(
 );
 TableOfContents.displayName = "TableOfContents";
 
-interface TableOfContentsListProps {
+// Normal Variant Components (Fumadocs default style)
+
+interface NormalTableOfContentsListProps {
   items: TOCItem[];
-  level: number;
+  visibleIds?: string[];
 }
 
-const TableOfContentsList = React.memo(({ items, level }: TableOfContentsListProps) => {
-  return (
-    <TreeItemContext.Provider value={{ level }}>
-      <ul className={cn(level === 0 ? "space-y-1" : "space-y-0.5")}>
-        {items.map((item) => (
-          <TableOfContentsItem key={item.id} item={item} />
-        ))}
-      </ul>
-    </TreeItemContext.Provider>
-  );
-});
-TableOfContentsList.displayName = "TableOfContentsList";
-
-// Circuit Variant Components
-
-interface CircuitTableOfContentsListProps {
-  items: (TOCItem & { parentId?: string })[];
-  activePathIds: Set<string>;
-}
-
-const CircuitTableOfContentsList = React.memo(({ items, activePathIds }: CircuitTableOfContentsListProps) => {
-  return (
-    <div className="flex flex-col">
-      {items.map((item, index) => {
-        const prevItem = items[index - 1];
-        const prevLevel = prevItem ? prevItem.level : item.level;
-
-        return (
-          <CircuitTableOfContentsItem
-            key={item.id}
-            item={item}
-            prevLevel={prevLevel}
-            isOnActivePath={activePathIds.has(item.id)}
-          />
-        );
-      })}
-    </div>
-  );
-});
-CircuitTableOfContentsList.displayName = "CircuitTableOfContentsList";
-
-interface CircuitTableOfContentsItemProps {
-  item: TOCItem;
-  prevLevel: number;
-  isOnActivePath: boolean;
-}
-
-const CircuitTableOfContentsItem = React.memo(({ item, prevLevel, isOnActivePath }: CircuitTableOfContentsItemProps) => {
+const NormalTableOfContentsList = React.memo(({ items, visibleIds = [] }: NormalTableOfContentsListProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const context = useContext(TableOfContentsContext);
-  const { activeId, onItemClick } = context!;
+  const { activeId } = context!;
 
-  const isActive = activeId === item.id;
-
-  // Indentation logic
-  const basePadding = 16;
-  const levelIndent = 16;
-  const paddingLeft = basePadding + (item.level - 1) * levelIndent;
-
-  // Calculate path
-  const levelDiff = prevLevel - item.level; // 0: same, -1: increase (deeper), +1: decrease (shallower)
-
-  // Construct SVG Path
-  // We draw relative to the current item's vertical line position (X = 0 in SVG)
-  // If level increased (diff < 0): Previous line was at X - 16. Start at -16, go to 0.
-  // If level decreased (diff > 0): Previous line was at X + 16. Start at 16, go to 0.
-
-  let d = "";
-  if (levelDiff === 0) {
-    // Same level: vertical line
-    d = "M 0 0 V 100%";
-  } else if (levelDiff < 0) {
-    // Level Increase (Deeper)
-    // Start from left (-16), go to 0
-    // Use a curve or diagonal
-    d = "M -16 0 L 0 16 V 100%";
-  } else {
-    // Level Decrease (Shallower)
-    // Start from right (+16 * diff), go to 0
-    const startX = levelDiff * 16;
-    // For large jumps, we might want a steeper angle or just diagonal
-    d = `M ${startX} 0 L 0 ${Math.min(startX, 16)} V 100%`;
-  }
-
-  // Handle first item (no prev line coming in)
-  // If it's the very first item, we might want to just start at 0
-  // But prevLevel is passed as item.level for first item, so levelDiff is 0. Correct.
-
-  return (
-    <a
-      href={`#${item.id}`}
-      onClick={(e) => {
-        e.preventDefault();
-        onItemClick(item.id);
-      }}
-      className={cn(
-        "relative py-1.5 text-sm transition-colors [overflow-wrap:anywhere] first:pt-0 last:pb-0 block group",
-        isActive ? "text-primary font-medium" : "text-muted-foreground hover:text-foreground"
-      )}
-      style={{ paddingInlineStart: `${paddingLeft}px` }}
-      data-active={isActive}
-    >
-      {/* Circuit Trace SVG */}
-      <div
-        className="absolute left-0 top-0 bottom-0 pointer-events-none"
-        style={{ width: `${paddingLeft}px` }}
-        aria-hidden="true"
-      >
-        <svg
-          width="100%"
-          height="100%"
-          className="absolute inset-0 overflow-visible"
-          preserveAspectRatio="none"
-        >
-          <path
-            d={d}
-            fill="none"
-            className={cn(
-              "transition-colors duration-300",
-              isOnActivePath
-                ? "stroke-primary"
-                : "stroke-border/50"
-            )}
-            strokeWidth="1.5"
-            vectorEffect="non-scaling-stroke"
-            // Transform to align with the current level's vertical line
-            transform={`translate(${paddingLeft - 10}, 0)`}
-            style={{ stroke: isOnActivePath ? undefined : 'hsl(var(--border))' }}
-          />
-        </svg>
-      </div>
-
-      {/* Solid Active Bar (The requested "futuristic bar") */}
-      {isActive && (
-        <div
-          className="absolute inset-y-0 w-[2px] bg-primary"
-          style={{ left: `${paddingLeft - 10}px` }}
-        />
-      )}
-
-      {item.label}
-    </a>
-  );
-});
-CircuitTableOfContentsItem.displayName = "CircuitTableOfContentsItem";
-
-// Progress Variant Components (Hakim's Progress Nav Concept)
-
-interface ProgressTableOfContentsListProps {
-  items: TOCItem[];
-}
-
-const ProgressTableOfContentsList = React.memo(({ items }: ProgressTableOfContentsListProps) => {
-  const navRef = useRef<HTMLElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
-  const itemRefs = useRef<Map<string, { listItem: HTMLLIElement; anchor: HTMLAnchorElement }>>(new Map());
-  const pathDataRef = useRef<Map<string, { start: number; end: number }>>(new Map());
-  const [refsReady, setRefsReady] = useState(false);
-  const context = useContext(TableOfContentsContext);
-
-  // Flatten items for rendering (only top-level items for path drawing)
+  // Flatten items for normal variant
   const flatItems = useMemo(() => {
     const flatten = (items: TOCItem[]): TOCItem[] => {
       const result: TOCItem[] = [];
@@ -472,622 +317,477 @@ const ProgressTableOfContentsList = React.memo(({ items }: ProgressTableOfConten
     return flatten(items);
   }, [items]);
 
-  // Draw SVG path connecting all items
-  const drawPath = React.useCallback(() => {
-    if (!pathRef.current || !navRef.current) return;
+  // Use visibleIds directly for thumb calculation - same source as text highlighting
+  // This ensures both thumb and text highlight at exactly the same time
+  const activeIds = visibleIds;
 
-    const path: string[] = [];
-    let pathIndent: number | undefined;
-    pathDataRef.current.clear();
+  return (
+    <>
+      <NormalThumb
+        containerRef={containerRef}
+        activeIds={visibleIds}
+      />
+      <div
+        ref={containerRef}
+        className={cn(
+          'flex flex-col border-s border-foreground/10',
+        )}
+      >
+        {flatItems.map((item) => (
+          <NormalTableOfContentsItem key={item.id} item={item} isVisible={visibleIds.includes(item.id)} />
+        ))}
+      </div>
+    </>
+  );
+});
+NormalTableOfContentsList.displayName = "NormalTableOfContentsList";
 
-    flatItems.forEach((item, i) => {
-      const itemData = itemRefs.current.get(item.id);
-      if (!itemData || !itemData.anchor || !itemData.listItem) return;
+interface NormalThumbProps {
+  containerRef: React.RefObject<HTMLElement | null>;
+  activeIds: string[];
+}
 
-      // Get position relative to nav container using offsetLeft/offsetTop
-      // These are relative to offsetParent, which should be the nav element
-      let x = itemData.anchor.offsetLeft - 5;
-      let y = itemData.anchor.offsetTop;
-      const height = itemData.anchor.offsetHeight;
+const NormalThumb = React.memo(({ containerRef, activeIds }: NormalThumbProps) => {
+  const thumbRef = useRef<HTMLDivElement>(null);
 
-      // If offsetParent is not nav, calculate relative position
-      if (itemData.anchor.offsetParent !== navRef.current) {
-        const navRect = navRef.current!.getBoundingClientRect();
-        const anchorRect = itemData.anchor.getBoundingClientRect();
-        x = anchorRect.left - navRect.left - 5;
-        y = anchorRect.top - navRect.top;
-      }
+  const updateThumb = React.useCallback((top: number, height: number): void => {
+    const element = thumbRef.current;
+    if (!element) return;
+    element.style.setProperty('--normal-top', `${top}px`);
+    element.style.setProperty('--normal-height', `${height}px`);
+  }, []);
 
-      if (i === 0) {
-        // First item: start path at top of anchor
-        path.push('M', x.toString(), y.toString());
-        // Add vertical line down
-        path.push('L', x.toString(), (y + height).toString());
-        // Set initial path data
-        if (pathRef.current) {
-          pathRef.current.setAttribute('d', path.join(' '));
-          const length = pathRef.current.getTotalLength();
-          pathDataRef.current.set(item.id, { start: 0, end: length });
-        }
-      } else {
-        // Connect from previous item's bottom to current item's top
-        if (pathIndent !== undefined && pathIndent !== x) {
-          // Horizontal line if x position changed
-          path.push('L', pathIndent.toString(), y.toString());
-        }
-        // Line to current item's top
-        path.push('L', x.toString(), y.toString());
-
-        // Update path to get length at start of this item
-        if (pathRef.current) {
-          pathRef.current.setAttribute('d', path.join(' '));
-          const startLength = pathRef.current.getTotalLength();
-          pathDataRef.current.set(item.id, { start: startLength, end: startLength });
-        }
-
-        // Add vertical line down
-        path.push('L', x.toString(), (y + height).toString());
-
-        // Update path to get final length
-        if (pathRef.current) {
-          pathRef.current.setAttribute('d', path.join(' '));
-          const endLength = pathRef.current.getTotalLength();
-          const prevData = pathDataRef.current.get(item.id);
-          if (prevData) {
-            pathDataRef.current.set(item.id, { start: prevData.start, end: endLength });
-          }
-        }
-      }
-
-      pathIndent = x;
-    });
-  }, [flatItems]);
-
-  // Sync path visibility based on active items
-  const syncPath = React.useCallback(() => {
-    if (!pathRef.current) return;
-
-    const pathLength = pathRef.current.getTotalLength();
-    if (pathLength === 0) {
-      // Path not drawn yet, skip
+  const calculateThumb = React.useCallback((): void => {
+    if (!containerRef.current || activeIds.length === 0) {
+      updateThumb(0, 0);
       return;
     }
 
-    const visibleItems = flatItems.filter((item) => {
-      const itemData = itemRefs.current.get(item.id);
-      return itemData?.listItem.classList.contains('visible');
-    });
-
-    if (visibleItems.length === 0) {
-      pathRef.current.style.setProperty('opacity', '0');
+    const container = containerRef.current;
+    if (container.clientHeight === 0) {
+      updateThumb(0, 0);
       return;
     }
 
-    let pathStart = pathLength;
-    let pathEnd = 0;
+    let upper = Number.MAX_VALUE;
+    let lower = 0;
 
-    visibleItems.forEach((item) => {
-      const data = pathDataRef.current.get(item.id);
-      if (data) {
-        pathStart = Math.min(data.start, pathStart);
-        pathEnd = Math.max(data.end, pathEnd);
-      }
-    });
+    for (const id of activeIds) {
+      const element = container.querySelector<HTMLElement>(`a[href="#${id}"]`);
+      if (!element) continue;
 
-    if (pathStart < pathEnd && pathLength > 0) {
-      // stroke-dasharray with 4 values: dash gap dash gap (repeating)
-      // We want: 1px dash, gap to start, visible segment, gap to end
-      // This creates the effect where only the visible portion is shown
-      const visibleLength = pathEnd - pathStart;
-      const remainingGap = Math.max(0, pathLength - pathEnd);
-      const dashArray = `1 ${pathStart} ${visibleLength} ${remainingGap}`;
+      const styles = getComputedStyle(element);
+      upper = Math.min(upper, element.offsetTop + parseFloat(styles.paddingTop));
+      lower = Math.max(
+        lower,
+        element.offsetTop + element.clientHeight - parseFloat(styles.paddingBottom)
+      );
+    }
 
-      pathRef.current.style.setProperty('stroke-dashoffset', '0');
-      pathRef.current.style.setProperty('stroke-dasharray', dashArray);
-      pathRef.current.style.setProperty('opacity', '1');
-      pathRef.current.style.setProperty('stroke', 'hsl(var(--primary))');
+    if (upper === Number.MAX_VALUE) {
+      updateThumb(0, 0);
     } else {
-      pathRef.current.style.setProperty('opacity', '0');
+      updateThumb(upper, lower - upper);
     }
-  }, [flatItems]);
+  }, [containerRef, activeIds, updateThumb]);
 
-  // Set up IntersectionObserver
   useEffect(() => {
-    if (flatItems.length === 0 || !refsReady) return;
+    if (!containerRef.current) return;
+    const container = containerRef.current;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let hasChanges = false;
-        entries.forEach((entry) => {
-          const id = entry.target.getAttribute('id');
-          if (!id) return;
+    const observer = new ResizeObserver(calculateThumb);
+    observer.observe(container);
 
-          const itemData = itemRefs.current.get(id);
-          if (!itemData) return;
-
-          const wasVisible = itemData.listItem.classList.contains('visible');
-          if (entry.isIntersecting) {
-            if (!wasVisible) {
-              itemData.listItem.classList.add('visible');
-              hasChanges = true;
-            }
-          } else {
-            if (wasVisible) {
-              itemData.listItem.classList.remove('visible');
-              hasChanges = true;
-            }
-          }
-        });
-
-        if (hasChanges) {
-          requestAnimationFrame(() => {
-            syncPath();
-          });
-        }
-      },
-      {
-        rootMargin: '-100px 0px -66%',
-        threshold: 0,
-      }
-    );
-
-    // Observe all sections
-    flatItems.forEach((item) => {
-      const element = document.getElementById(item.id);
-      if (element) {
-        observer.observe(element);
-      }
-    });
-
-    // Initial sync after observer is set up
-    const initTimer = setTimeout(() => {
-      syncPath();
-    }, 200);
+    calculateThumb();
 
     return () => {
       observer.disconnect();
-      clearTimeout(initTimer);
     };
-  }, [flatItems, syncPath, refsReady]);
+  }, [calculateThumb]);
 
-  // Handle ref callback
-  const handleItemRef = React.useCallback((id: string, listItem: HTMLLIElement | null, anchor: HTMLAnchorElement | null) => {
-    if (listItem && anchor) {
-      itemRefs.current.set(id, { listItem, anchor });
-    } else {
-      itemRefs.current.delete(id);
-    }
-
-    // Check if all refs are ready
-    if (itemRefs.current.size === flatItems.length && flatItems.length > 0) {
-      setRefsReady(true);
-    }
-  }, [flatItems.length]);
-
-  // Draw path when refs are ready
   useEffect(() => {
-    if (!refsReady || flatItems.length === 0) return;
-
-    // Use multiple attempts to ensure DOM is ready
-    const drawAttempt = () => {
-      if (itemRefs.current.size === flatItems.length && pathRef.current) {
-        drawPath();
-        // Verify path was drawn
-        const pathLength = pathRef.current.getTotalLength();
-        if (pathLength > 0) {
-          // Sync path after drawing with a small delay
-          requestAnimationFrame(() => {
-            setTimeout(() => {
-              syncPath();
-            }, 100);
-          });
-        }
-      }
-    };
-
-    // Try immediately
-    drawAttempt();
-
-    // Also try after delays to ensure DOM is ready
-    const timer1 = setTimeout(drawAttempt, 100);
-    const timer2 = setTimeout(drawAttempt, 300);
-    const rafId = requestAnimationFrame(drawAttempt);
-
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      cancelAnimationFrame(rafId);
-    };
-  }, [refsReady, drawPath, syncPath, flatItems.length]);
-
-  // Update path on resize
-  useEffect(() => {
-    const handleResize = () => {
-      drawPath();
-      syncPath();
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [drawPath, syncPath]);
+    calculateThumb();
+  }, [activeIds, calculateThumb]);
 
   return (
-    <nav ref={navRef} className="relative">
-      <ul className="list-none pl-[10px] m-0">
-        {items.map((item) => (
-          <ProgressTableOfContentsItem
-            key={item.id}
-            item={item}
-            onRef={handleItemRef}
-          />
-        ))}
-      </ul>
-      <svg
-        className="absolute left-0 top-0 w-full h-full pointer-events-none z-0"
-        style={{ overflow: 'visible' }}
-        aria-hidden="true"
-      >
-        <path
-          ref={pathRef}
-          className="transition-all duration-300 ease-in-out"
-          fill="none"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+    <div
+      ref={thumbRef}
+      role="none"
+      className="absolute top-0 w-px bg-primary transition-[translate,height] ease-linear"
           style={{
-            opacity: 0,
-            stroke: 'hsl(var(--primary))',
-            strokeDasharray: '0 0 0 1000',
-            vectorEffect: 'non-scaling-stroke'
-          }}
-        />
-      </svg>
-    </nav>
+        transform: `translateY(var(--normal-top, 0px))`,
+        height: 'var(--normal-height, 0px)',
+      }}
+          />
   );
 });
-ProgressTableOfContentsList.displayName = "ProgressTableOfContentsList";
+NormalThumb.displayName = "NormalThumb";
 
-interface ProgressTableOfContentsItemProps {
+interface NormalTableOfContentsItemProps {
   item: TOCItem;
-  onRef?: (id: string, listItem: HTMLLIElement | null, anchor: HTMLAnchorElement | null) => void;
+  isVisible?: boolean;
 }
 
-const ProgressTableOfContentsItem = React.memo(({ item, onRef }: ProgressTableOfContentsItemProps) => {
-  const listItemRef = useRef<HTMLLIElement>(null);
-  const anchorRef = useRef<HTMLAnchorElement>(null);
+const NormalTableOfContentsItem = React.memo(({ item, isVisible = false }: NormalTableOfContentsItemProps) => {
   const context = useContext(TableOfContentsContext);
   const { activeId, onItemClick } = context!;
 
-  useEffect(() => {
-    if (onRef) {
-      onRef(item.id, listItemRef.current, anchorRef.current);
-    }
-  }, [item.id, onRef]);
+  // Only highlight if item is actually visible in viewport
+  const isActive = isVisible;
 
-  const isActive = activeId === item.id;
-  const paddingLeft = item.level > 1 ? `${30 * (item.level - 1)}px` : '0';
+  // Padding based on depth (matching fumadocs)
+  const paddingLeft = item.level <= 2 ? 12 : item.level === 3 ? 24 : 32;
 
   return (
-    <li ref={listItemRef} className="leading-[2]">
       <a
-        ref={anchorRef}
         href={`#${item.id}`}
         onClick={(e) => {
           e.preventDefault();
           onItemClick(item.id);
         }}
+      style={{
+        paddingInlineStart: `${paddingLeft}px`,
+      }}
         className={cn(
-          "inline-block transition-all duration-300 ease-in-out",
-          "text-muted-foreground no-underline",
-          "hover:text-foreground",
-          isActive && "text-foreground translate-x-[5px]"
-        )}
-        style={{ paddingLeft }}
+        "prose relative py-1.5 text-sm transition-colors wrap-anywhere first:pt-0 last:pb-0",
+        "text-muted-foreground hover:text-foreground dark:hover:text-foreground",
+        "data-[active=true]:text-primary",
+        "no-underline hover:no-underline"
+      )}
+      data-active={isActive}
       >
         {item.label}
       </a>
-      {item.children && (
-        <ul className="pl-[30px] list-none m-0">
-          {item.children.map((child) => (
-            <ProgressTableOfContentsItem
-              key={child.id}
-              item={child}
-              onRef={onRef}
-            />
-          ))}
-        </ul>
-      )}
-    </li>
   );
 });
-ProgressTableOfContentsItem.displayName = "ProgressTableOfContentsItem";
+NormalTableOfContentsItem.displayName = "NormalTableOfContentsItem";
 
-interface TableOfContentsItemProps {
-  item: TOCItem;
+
+// Circuit Variant Components (Clerk Style)
+
+// Helper functions for depth-based offsets (matching Clerk style)
+function getItemOffset(depth: number): number {
+  if (depth <= 2) return 14;
+  if (depth === 3) return 26;
+  return 36;
 }
 
-const TableOfContentsItem = React.memo(({ item }: TableOfContentsItemProps) => {
-  const context = useContext(TableOfContentsContext);
-  const treeContext = useContext(TreeItemContext);
-  const itemRef = useRef<HTMLLIElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
+function getLineOffset(depth: number): number {
+  return depth >= 3 ? 10 : 0;
+}
 
-  if (!context) {
-    throw new Error("TableOfContentsItem must be used within TableOfContents");
-  }
+// Circuit Thumb Component (animated indicator)
+interface CircuitThumbProps {
+  containerRef: React.RefObject<HTMLElement | null>;
+  activeIds: string[];
+  className?: string;
+        }
 
-  const { activeId, onItemClick, variant } = context;
-  const currentLevel = treeContext?.level || 0;
-  const isNested = currentLevel > 0;
-  const isActive = activeId === item.id;
-  const hasActiveChild = item.children?.some(child => {
-    const checkChildren = (children: TOCItem[]): boolean => {
-      return children.some(c => c.id === activeId || (c.children && checkChildren(c.children)));
-    };
-    return child.id === activeId || (child.children && checkChildren(child.children));
-  }) || false;
+const CircuitThumb = React.memo(({ containerRef, activeIds, className }: CircuitThumbProps) => {
+  const thumbRef = useRef<HTMLDivElement>(null);
+  const [thumbPosition, setThumbPosition] = React.useState<{ top: number; height: number }>({ top: 0, height: 0 });
 
-  // Calculate indentation
-  const paddingLeft = isNested
-    ? TREE_INDENT_BASE + (currentLevel - 1) * TREE_INDENT_INCREMENT
-    : 0;
+  const updateThumb = React.useCallback((top: number, height: number): void => {
+    setThumbPosition({ top, height });
+  }, []);
 
-  // Calculate connector line position
-  const connectorLeft = isNested
-    ? 16 + (currentLevel - 1) * TREE_INDENT_INCREMENT
-    : 0;
+  const calculateThumb = React.useCallback((): void => {
+    if (!containerRef.current || activeIds.length === 0) {
+      updateThumb(0, 0);
+      return;
+    }
 
-  // Track scroll progress for the active item
-  useEffect(() => {
-    if (!isActive || !itemRef.current) return;
+    const container = containerRef.current;
+    if (container.clientHeight === 0) {
+      updateThumb(0, 0);
+      return;
+    }
 
-    const element = document.getElementById(item.id);
-    if (!element) return;
+    let upper = Number.MAX_VALUE;
+    let lower = 0;
 
-    const updateProgress = () => {
-      const rect = element.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const elementTop = rect.top;
-      const elementHeight = rect.height;
+    for (const id of activeIds) {
+      const element = container.querySelector<HTMLElement>(`a[href="#${id}"]`);
+      if (!element) continue;
 
-      // Calculate progress: 0 when element is above viewport, 1 when below
-      let progress = 0;
-      if (elementTop < windowHeight / 2) {
-        // Element is in or above viewport
-        progress = Math.max(0, Math.min(1, 1 - (elementTop / (windowHeight / 2))));
+      const styles = getComputedStyle(element);
+      const paddingTop = parseFloat(styles.paddingTop);
+      const paddingBottom = parseFloat(styles.paddingBottom);
+      const elementTop = element.offsetTop + paddingTop;
+      const elementBottom = element.offsetTop + element.clientHeight - paddingBottom;
+
+      upper = Math.min(upper, elementTop);
+      lower = Math.max(lower, elementBottom);
+    }
+
+    if (upper === Number.MAX_VALUE) {
+      updateThumb(0, 0);
       } else {
-        // Element is below viewport
-        progress = 1;
-      }
+      updateThumb(upper, lower - upper);
+    }
+  }, [containerRef, activeIds, updateThumb]);
 
-      setScrollProgress(progress);
-    };
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const container = containerRef.current;
 
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
+    const observer = new ResizeObserver(() => {
+      // Use requestAnimationFrame to batch updates
+      requestAnimationFrame(() => {
+        calculateThumb();
+      });
+    });
+    observer.observe(container);
+
+    // Initial calculation
+    requestAnimationFrame(() => {
+      calculateThumb();
+    });
 
     return () => {
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
+      observer.disconnect();
     };
-  }, [isActive, item.id]);
+  }, [calculateThumb]);
 
-  // Active state bar with animation
-  const activeBar = (isActive || hasActiveChild) && isNested ? (
-    variant === "circuit" ? (
-      // Circuit active bar (Solid line)
-      <div
-        className="absolute inset-y-0 w-[2px] bg-primary z-10 transition-all duration-300 ease-out"
-        style={{
-          left: `${Math.max(connectorLeft, 0)}px`,
-          opacity: isActive ? 1 : 0.5,
-          height: isActive ? '100%' : '0%',
-          top: '0',
-        }}
-        aria-hidden="true"
-      />
-    ) : (
-      // Default active bar
-      <div
-        className="absolute inset-y-0 w-1 rounded-full bg-primary z-10 transition-all duration-300 ease-out"
-        style={{
-          left: `${Math.max(connectorLeft - 2, 0)}px`,
-          opacity: isActive ? 1 : 0.5,
-          transform: isActive ? 'scaleY(1)' : 'scaleY(0.8)',
-        }}
-        aria-hidden="true"
-      >
-        {/* Animated progress indicator */}
-        {isActive && (
-          <div
-            className="absolute top-0 left-0 right-0 bg-primary/50 rounded-full transition-all duration-150"
-            style={{
-              height: `${scrollProgress * 100}%`,
-            }}
-          />
-        )}
-      </div>
-    )
-  ) : null;
-
-  // Active state background
-  const activeBackground = (isActive || hasActiveChild) && isNested ? (
-    <div
-      className={cn(
-        "absolute inset-y-0 transition-opacity duration-300",
-        variant === "circuit" ? "bg-primary/5" : "bg-primary/10"
-      )}
-      style={{
-        left: `${Math.max(connectorLeft, 0)}px`,
-        right: 0,
-        opacity: isActive ? 1 : 0.5,
-      }}
-      aria-hidden="true"
-    />
-  ) : null;
-
-  // Hover state background
-  const hoverBackground = isNested ? (
-    <div
-      className="absolute inset-y-0 bg-muted/30 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-      style={{
-        left: `${Math.max(connectorLeft, 0)}px`,
-        right: 0,
-      }}
-      aria-hidden="true"
-    />
-  ) : null;
-
-  // Vertical connector line for parent items with children
-  const hasChildren = item.children && item.children.length > 0;
-  const verticalConnector = hasChildren && isNested ? (
-    <div
-      className="absolute left-0 top-full w-px transition-colors duration-300"
-      style={{
-        left: `${connectorLeft}px`,
-        height: 'calc(100% - 1.5rem)',
-        backgroundColor: (isActive || hasActiveChild)
-          ? 'hsl(var(--primary) / 0.3)'
-          : 'hsl(var(--border))',
-      }}
-      aria-hidden="true"
-    />
-  ) : null;
-
-  // 45-degree connector for circuit variant (Circuit Style)
-  // This connects the parent to the child level
-  const circuitConnector = variant === "circuit" && hasChildren && (isActive || hasActiveChild) ? (
-    <div
-      className="absolute pointer-events-none text-border"
-      style={{
-        left: `${connectorLeft + 6}px`, // Adjust starting position
-        top: '100%', // Start from bottom of item
-        width: `${TREE_INDENT_INCREMENT}px`,
-        height: '16px', // Increased height for better turn
-        zIndex: 0,
-      }}
-      aria-hidden="true"
-    >
-      <svg
-        width="100%"
-        height="100%"
-        viewBox="0 0 24 16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="none"
-        className="overflow-visible"
-      >
-        <path
-          d="M 0 0 V 8 H 24"
-          stroke="currentColor"
-          strokeWidth="1"
-          vectorEffect="non-scaling-stroke"
-          className={cn("transition-colors duration-300", (isActive || hasActiveChild) ? "text-primary/50" : "text-border")}
-        />
-      </svg>
-    </div>
-  ) : null;
+  // Recalculate thumb when activeIds change - update synchronously with text highlighting
+  useEffect(() => {
+    // Calculate immediately (no RAF delay) to stay in sync with text highlighting
+    // Use RAF only for DOM measurements to ensure layout is ready
+    requestAnimationFrame(() => {
+      calculateThumb();
+    });
+  }, [activeIds, calculateThumb]);
 
   return (
-    <li ref={itemRef}>
-      <button
-        type="button"
-        onClick={() => onItemClick(item.id)}
-        className={cn(
-          "relative flex items-start gap-2 w-full text-left py-1.5 px-2 rounded-md transition-all duration-200 group",
-          "hover:text-foreground",
-          isActive
-            ? isNested
-              ? "text-primary font-medium"
-              : "text-foreground font-semibold"
-            : "text-muted-foreground",
-          isActive && !isNested && "bg-muted/50",
-          (hasActiveChild && !isActive) && "text-foreground/80",
-          variant === "circuit" && isNested && "pl-8" // Add extra padding for the connector
-        )}
-        style={isNested && variant !== "circuit" ? { paddingLeft: `${paddingLeft}px` } : undefined}
-      >
-        {/* Vertical connector line for items with children */}
-        {verticalConnector}
-
-        {/* Hover background */}
-        {hoverBackground}
-
-        {/* Active background */}
-        {activeBackground}
-
-        {/* Active bar with animation */}
-        {activeBar}
-
-        {/* Circuit Connector */}
-        {circuitConnector}
-
-        {/* Content */}
-        <span className="flex-1 leading-relaxed transition-all duration-200">
-          {item.label}
-        </span>
-      </button>
-
-      {/* Render children */}
-      {item.children && item.children.length > 0 && (
-        <TreeItemContext.Provider value={{ level: currentLevel + 1 }}>
-          <ul className="space-y-0.5 relative ml-0">
-            {/* Vertical connector line for children - runs along left side */}
-            {isNested && variant !== "circuit" && (
-              <div
-                className="absolute left-0 top-0 bottom-0 w-px transition-all duration-300"
-                style={{
-                  left: `${connectorLeft}px`,
-                  backgroundColor: (isActive || hasActiveChild)
-                    ? 'hsl(var(--primary) / 0.3)'
-                    : 'hsl(var(--border))',
-                  opacity: (isActive || hasActiveChild) ? 1 : 0.3,
-                }}
-                aria-hidden="true"
-              />
-            )}
-
-            {/* Circuit Vertical Line for Children */}
-            {isNested && variant === "circuit" && (
-              <div
-                className="absolute left-0 top-0 bottom-0 w-px transition-all duration-300"
-                style={{
-                  left: `${connectorLeft + TREE_INDENT_INCREMENT}px`, // Shifted right for children
-                  backgroundColor: (isActive || hasActiveChild)
-                    ? 'hsl(var(--primary) / 0.3)'
-                    : 'hsl(var(--border))',
-                  opacity: (isActive || hasActiveChild) ? 1 : 0.3,
-                }}
-                aria-hidden="true"
-              />
-            )}
-
-            {/* Horizontal connector line from parent to first child - ONLY FOR DEFAULT VARIANT */}
-            {isNested && variant !== "circuit" && (
-              <div
-                className="absolute left-0 top-0 h-px transition-all duration-300"
-                style={{
-                  left: `${connectorLeft}px`,
-                  width: `${TREE_INDENT_INCREMENT}px`,
-                  backgroundColor: (isActive || hasActiveChild)
-                    ? 'hsl(var(--primary) / 0.3)'
-                    : 'hsl(var(--border))',
-                  opacity: (isActive || hasActiveChild) ? 1 : 0.3,
-                }}
-                aria-hidden="true"
-              />
-            )}
-            {item.children.map((child) => (
-              <TableOfContentsItem key={child.id} item={child} />
-            ))}
-          </ul>
-        </TreeItemContext.Provider>
+    <div
+      ref={thumbRef}
+      role="none"
+      className={cn(
+        "absolute w-full bg-primary transition-[top,height] ease-linear",
+        className
       )}
-    </li>
+      style={{
+        top: `${thumbPosition.top}px`,
+        height: `${thumbPosition.height}px`,
+      }}
+    />
   );
 });
-TableOfContentsItem.displayName = "TableOfContentsItem";
+CircuitThumb.displayName = "CircuitThumb";
+
+interface CircuitTableOfContentsListProps {
+  items: (TOCItem & { parentId?: string })[];
+  activePathIds: Set<string>;
+  visibleIds?: string[];
+            }
+
+const CircuitTableOfContentsList = React.memo(({ items, activePathIds, visibleIds = [] }: CircuitTableOfContentsListProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const context = useContext(TableOfContentsContext);
+  const { activeId } = context!;
+
+  const [svg, setSvg] = useState<{
+    path: string;
+    width: number;
+    height: number;
+  }>();
+
+  // Use visibleIds directly for thumb calculation - same source as text highlighting
+  // This ensures both thumb and text highlight at exactly the same time
+  const activeIds = visibleIds;
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const container = containerRef.current;
+
+    function onResize(): void {
+      // Defensive check for container dimensions
+      if (container.clientHeight === 0 || container.clientWidth === 0) return;
+
+      // Use requestAnimationFrame to ensure DOM is ready
+      requestAnimationFrame(() => {
+        // Double-check dimensions after RAF
+        if (container.clientHeight === 0 || container.clientWidth === 0) return;
+
+        let w = 0;
+        let h = 0;
+        const d: string[] = [];
+
+        for (let i = 0; i < items.length; i++) {
+          const element: HTMLElement | null = container.querySelector(
+            `a[href="#${items[i].id}"]`
+          );
+          if (!element) continue;
+
+          const styles = getComputedStyle(element);
+          const offset = getLineOffset(items[i].level) + 1;
+          const top = element.offsetTop + parseFloat(styles.paddingTop);
+          const bottom =
+            element.offsetTop +
+            element.clientHeight -
+            parseFloat(styles.paddingBottom);
+
+          w = Math.max(offset, w);
+          h = Math.max(h, bottom);
+
+          // Create continuous path: move to top, line to bottom
+          d.push(`${i === 0 ? 'M' : 'L'}${offset} ${top}`);
+          d.push(`L${offset} ${bottom}`);
+        }
+
+        setSvg({
+          path: d.join(' '),
+          width: w + 1,
+          height: h,
+        });
+      });
+    }
+
+    const observer = new ResizeObserver(onResize);
+
+    // Add small delay for initial render to ensure DOM is ready
+    const timeoutId = setTimeout(() => {
+      onResize();
+    }, 50);
+
+    observer.observe(container);
+    return () => {
+      clearTimeout(timeoutId);
+      observer.disconnect();
+    };
+  }, [items]);
+
+  return (
+    <>
+      {svg && (
+        <>
+          {/* Base line structure (always visible) */}
+      <svg
+            className="absolute start-0 top-0 rtl:-scale-x-100 pointer-events-none"
+            width={svg.width}
+            height={svg.height}
+            style={{
+              zIndex: 0,
+              color: 'color-mix(in oklch, var(--foreground) 15%, transparent)'
+            }}
+        aria-hidden="true"
+      >
+        <path
+              d={svg.path}
+              stroke="currentColor"
+              strokeWidth="1"
+          fill="none"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          {/* Thumb indicator (masked by path) */}
+          <div
+            className="absolute start-0 top-0 rtl:-scale-x-100"
+            style={{
+              width: svg.width,
+              height: svg.height,
+              maskImage: `url("data:image/svg+xml,${
+                encodeURIComponent(
+                  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${svg.width} ${svg.height}"><path d="${svg.path}" stroke="black" stroke-width="1" fill="none" /></svg>`
+                )
+              }")`,
+              zIndex: 1,
+            }}
+          >
+            <CircuitThumb
+              containerRef={containerRef}
+              activeIds={visibleIds}
+            />
+      </div>
+        </>
+      )}
+      <div ref={containerRef} className="flex flex-col">
+        {items.map((item, i) => (
+          <CircuitTableOfContentsItem
+            key={item.id}
+            item={item}
+            upper={items[i - 1]?.level}
+            lower={items[i + 1]?.level}
+            isVisible={visibleIds.includes(item.id)}
+        />
+        ))}
+      </div>
+    </>
+  );
+});
+CircuitTableOfContentsList.displayName = "CircuitTableOfContentsList";
+
+interface CircuitTableOfContentsItemProps {
+  item: TOCItem;
+  upper?: number;
+  lower?: number;
+  isVisible?: boolean;
+}
+
+const CircuitTableOfContentsItem = React.memo(({ item, upper = item.level, lower = item.level, isVisible = false }: CircuitTableOfContentsItemProps) => {
+  const context = useContext(TableOfContentsContext);
+  const { activeId, onItemClick } = context!;
+
+  // Only highlight if item is actually visible in viewport
+  const isActive = isVisible;
+  const offset = getLineOffset(item.level);
+  const upperOffset = getLineOffset(upper);
+  const lowerOffset = getLineOffset(lower);
+
+  return (
+      <a
+        href={`#${item.id}`}
+        onClick={(e) => {
+          e.preventDefault();
+          onItemClick(item.id);
+        }}
+      style={{
+        paddingInlineStart: getItemOffset(item.level),
+        }}
+        className={cn(
+        "prose relative py-1.5 text-sm transition-colors wrap-anywhere first:pt-0 last:pb-0",
+        "text-muted-foreground",
+        "hover:text-foreground dark:hover:text-foreground",
+        "data-[active=true]:text-primary",
+        "no-underline hover:no-underline"
+        )}
+      data-active={isActive}
+      >
+      {/* Horizontal connector when depth changes */}
+      {offset !== upperOffset && (
+        <svg
+        xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 16 16"
+          className="absolute -top-1.5 start-0 size-4 rtl:-scale-x-100"
+        >
+          <line
+            x1={upperOffset}
+            y1="0"
+            x2={offset}
+            y2="12"
+            className="stroke-foreground/10"
+          strokeWidth="1"
+        />
+      </svg>
+      )}
+      {/* Vertical line indicator - individual item line (backup, main line is in SVG) */}
+      <div
+        className={cn(
+          'absolute inset-y-0 w-px',
+          offset !== upperOffset && 'top-1.5',
+          offset !== lowerOffset && 'bottom-1.5',
+        )}
+        style={{
+          insetInlineStart: `${offset}px`,
+          backgroundColor: 'color-mix(in oklch, var(--foreground) 15%, transparent)',
+        }}
+      />
+      {item.label}
+    </a>
+  );
+});
+CircuitTableOfContentsItem.displayName = "CircuitTableOfContentsItem";
+
 
 export { TableOfContents };
 

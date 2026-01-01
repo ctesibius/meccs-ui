@@ -14,6 +14,7 @@ interface TooltipContextValue {
 }
 
 const TooltipContext = createContext<TooltipContextValue | undefined>(undefined);
+const TooltipDelayContext = createContext<number | undefined>(undefined);
 
 interface TooltipProps extends React.HTMLAttributes<HTMLDivElement> {
   open?: boolean;
@@ -22,35 +23,65 @@ interface TooltipProps extends React.HTMLAttributes<HTMLDivElement> {
   delayDuration?: number;
 }
 
-const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
+    const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(
   ({ className, open, defaultOpen = false, onOpenChange, delayDuration = 700, ...props }, ref) => {
     const [internalOpen, setInternalOpen] = useState(defaultOpen);
     const [forceUpdate, setForceUpdate] = useState(0);
     const triggerRef = React.useRef<HTMLElement>(null);
+    const autoCloseTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
     const isControlled = open !== undefined;
     const isOpen = isControlled ? open : internalOpen;
 
     const handleOpenChange = (newOpen: boolean) => {
+      // #region agent log
+      fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'tooltip.tsx:handleOpenChange',message:'Tooltip open state changed',data:{newOpen,isControlled,previousOpen:isOpen,delayDuration},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'E'})}).catch(()=>{});
+      // #endregion
       if (!isControlled) {
         setInternalOpen(newOpen);
       }
       onOpenChange?.(newOpen);
     };
 
-    // Expose force update function via context
+    // Expose force update function via context and auto-close
     React.useEffect(() => {
       if (isOpen) {
         const interval = setInterval(() => {
           setForceUpdate(Date.now());
         }, 16); // ~60fps
-        return () => clearInterval(interval);
+
+        // Auto-close after 3 seconds
+        autoCloseTimeoutRef.current = setTimeout(() => {
+          // #region agent log
+          fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'tooltip.tsx:autoClose',message:'Auto-closing tooltip after 3 seconds',data:{},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'I'})}).catch(()=>{});
+          // #endregion
+          if (!isControlled) {
+            setInternalOpen(false);
+          }
+          onOpenChange?.(false);
+        }, 3000);
+
+        return () => {
+          clearInterval(interval);
+          if (autoCloseTimeoutRef.current) {
+            clearTimeout(autoCloseTimeoutRef.current);
+            autoCloseTimeoutRef.current = null;
+          }
+        };
+      } else {
+        // Clear auto-close timeout if tooltip closes before 3 seconds
+        if (autoCloseTimeoutRef.current) {
+          clearTimeout(autoCloseTimeoutRef.current);
+          autoCloseTimeoutRef.current = null;
+        }
       }
-    }, [isOpen]);
+    }, [isOpen, isControlled, onOpenChange]);
 
     return (
-      <TooltipContext.Provider value={{ open: isOpen, onOpenChange: handleOpenChange, triggerRef, forceUpdate }}>
-        <div ref={ref} className={cn("", className)} {...props} />
-      </TooltipContext.Provider>
+      <TooltipDelayContext.Provider value={delayDuration}>
+        <TooltipContext.Provider value={{ open: isOpen, onOpenChange: handleOpenChange, triggerRef, forceUpdate }}>
+          <div ref={ref} className={cn("", className)} {...props} />
+        </TooltipContext.Provider>
+      </TooltipDelayContext.Provider>
     );
   }
 );
@@ -67,6 +98,9 @@ const TooltipTrigger = React.forwardRef<HTMLElement, TooltipTriggerProps>(
       throw new Error("TooltipTrigger must be used within a Tooltip");
     }
 
+    const delayTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+    const tooltipDelay = React.useContext(TooltipDelayContext) || 700;
+
     const combinedRef = React.useMemo(() => {
       return (node: HTMLElement | null) => {
         context.triggerRef.current = node;
@@ -79,21 +113,75 @@ const TooltipTrigger = React.forwardRef<HTMLElement, TooltipTriggerProps>(
     }, [ref, context.triggerRef]);
 
     const handleMouseEnter = () => {
-      context.onOpenChange(true);
+      // #region agent log
+      fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'tooltip.tsx:handleMouseEnter',message:'Mouse entered tooltip trigger',data:{tooltipDelay,hasExistingTimeout:!!delayTimeoutRef.current,currentOpen:context.open},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'A'})}).catch(()=>{});
+      // #endregion
+      // Clear any existing timeout
+      if (delayTimeoutRef.current) {
+        clearTimeout(delayTimeoutRef.current);
+      }
+      // Set delay before showing tooltip
+      delayTimeoutRef.current = setTimeout(() => {
+        // #region agent log
+        fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'tooltip.tsx:delayTimeout',message:'Delay timeout completed, opening tooltip',data:{tooltipDelay},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'B'})}).catch(()=>{});
+        // #endregion
+        context.onOpenChange(true);
+      }, tooltipDelay);
     };
 
     const handleMouseLeave = () => {
+      // #region agent log
+      fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'tooltip.tsx:handleMouseLeave',message:'Mouse left tooltip trigger',data:{hasTimeout:!!delayTimeoutRef.current,currentOpen:context.open},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
+      // #endregion
+      // Clear delay timeout if mouse leaves before delay completes
+      if (delayTimeoutRef.current) {
+        clearTimeout(delayTimeoutRef.current);
+        delayTimeoutRef.current = null;
+      }
+      context.onOpenChange(false);
+    };
+
+    const handleClick = () => {
+      // #region agent log
+      fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'tooltip.tsx:handleClick',message:'Tooltip trigger clicked',data:{hasTimeout:!!delayTimeoutRef.current,currentOpen:context.open},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'D'})}).catch(()=>{});
+      // #endregion
+      // Clear delay timeout
+      if (delayTimeoutRef.current) {
+        clearTimeout(delayTimeoutRef.current);
+        delayTimeoutRef.current = null;
+      }
+      // Close tooltip on click
       context.onOpenChange(false);
     };
 
     const handleFocus = () => {
-      context.onOpenChange(true);
+      // Clear any existing timeout
+      if (delayTimeoutRef.current) {
+        clearTimeout(delayTimeoutRef.current);
+      }
+      delayTimeoutRef.current = setTimeout(() => {
+        context.onOpenChange(true);
+      }, tooltipDelay);
     };
 
     const handleBlur = () => {
+      // Clear delay timeout
+      if (delayTimeoutRef.current) {
+        clearTimeout(delayTimeoutRef.current);
+        delayTimeoutRef.current = null;
+      }
       if (context.open !== undefined && context.open) return; // Let controlled open prop handle it
       context.onOpenChange(false);
     };
+
+    // Cleanup timeout on unmount
+    React.useEffect(() => {
+      return () => {
+        if (delayTimeoutRef.current) {
+          clearTimeout(delayTimeoutRef.current);
+        }
+      };
+    }, []);
 
     if (asChild && React.isValidElement(children)) {
       return React.cloneElement(children, {
@@ -107,6 +195,16 @@ const TooltipTrigger = React.forwardRef<HTMLElement, TooltipTriggerProps>(
         onMouseLeave: (e: React.MouseEvent) => {
           children.props.onMouseLeave?.(e);
           handleMouseLeave();
+        },
+        onClick: (e: React.MouseEvent) => {
+          // #region agent log
+          fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'tooltip.tsx:TooltipTrigger onClick',message:'TooltipTrigger onClick handler called',data:{hasChildOnClick:!!children.props.onClick,eventType:e?.type,isDefaultPrevented:e?.defaultPrevented,isPropagationStopped:e?.isPropagationStopped()},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'F'})}).catch(()=>{});
+          // #endregion
+          children.props.onClick?.(e);
+          // #region agent log
+          fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'tooltip.tsx:TooltipTrigger onClick',message:'After calling child onClick',data:{},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'F'})}).catch(()=>{});
+          // #endregion
+          handleClick();
         },
         onFocus: (e: React.FocusEvent) => {
           children.props.onFocus?.(e);
@@ -125,6 +223,7 @@ const TooltipTrigger = React.forwardRef<HTMLElement, TooltipTriggerProps>(
         className={cn("", className)}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
+        onClick={handleClick}
         onFocus={handleFocus}
         onBlur={handleBlur}
         {...props}
@@ -211,6 +310,12 @@ const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
 
     // Note: useClickOutside is disabled for hover-based tooltips
     // Only use it if you want click-to-dismiss behavior
+
+    // #region agent log
+    React.useEffect(() => {
+      fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'tooltip.tsx:TooltipContent-render',message:'TooltipContent render check',data:{isOpen:context.open,side,align,sideOffset,alignOffset},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'F'})}).catch(()=>{});
+    }, [context.open, side, align, sideOffset, alignOffset]);
+    // #endregion
 
     if (!context.open) return null;
 

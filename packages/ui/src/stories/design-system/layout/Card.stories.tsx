@@ -11,6 +11,15 @@ const meta = {
         component: 'A structured card component with header, content, and footer sections. Use this as a building block for creating more complex card layouts in blocks.',
       },
     },
+    designTokens: {
+      colors: ['--card', '--card-foreground', '--border', '--background', '--foreground', '--muted-foreground'],
+      spacing: ['--spacing-4', '--spacing-6'],
+      typography: ['--font-size-sm', '--font-size-base', '--font-weight-medium', '--font-weight-semibold'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/card.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
 } satisfies Meta<typeof Card>;

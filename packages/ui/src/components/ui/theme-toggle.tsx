@@ -47,7 +47,7 @@ export interface ThemeToggleProps extends Omit<React.ButtonHTMLAttributes<HTMLBu
  * ```
  */
 export const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(
-  ({ className, size = "icon", mode = "button", orientation = "horizontal", ...props }, ref) => {
+  ({ className, size = "icon", mode = "button", orientation = "horizontal", onClick: propsOnClick, ...props }, ref) => {
     const { theme, setTheme } = useTheme();
     const [mounted, setMounted] = React.useState(false);
 
@@ -56,7 +56,11 @@ export const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>
       setMounted(true);
     }, []);
 
-    const toggleTheme = () => {
+    const toggleTheme = (e?: React.MouseEvent<HTMLButtonElement>) => {
+      // #region agent log
+      fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'theme-toggle.tsx:toggleTheme',message:'toggleTheme called',data:{currentTheme:theme,eventType:e?.type,isDefaultPrevented:e?.defaultPrevented,isPropagationStopped:e?.isPropagationStopped()},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'A'})}).catch(()=>{});
+      // #endregion
+
       if (theme === "light") {
         setTheme("dark");
       } else if (theme === "dark") {
@@ -154,14 +158,30 @@ export const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>
     }
 
     // Button mode (default) - always uses secondary variant
+    // Merge onClick handlers: propsOnClick (from TooltipTrigger) and our toggleTheme
+    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+      // #region agent log
+      fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'theme-toggle.tsx:handleClick',message:'ThemeToggle handleClick called',data:{currentTheme:theme,hasPropsOnClick:!!propsOnClick,eventType:e?.type},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'G'})}).catch(()=>{});
+      // #endregion
+      // Call propsOnClick first (from TooltipTrigger), then our toggleTheme
+      propsOnClick?.(e);
+      toggleTheme(e);
+    };
+
     return (
       <Button
         ref={ref}
         variant="secondary"
         size={size}
         className={cn("h-9 w-9 relative", className)}
-        onClick={toggleTheme}
+        onClick={handleClick}
+        onMouseDown={(e) => {
+          // #region agent log
+          fetch('http://127.0.0.1:7250/ingest/6e8406b5-320d-458b-ae89-824b381f96f0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'theme-toggle.tsx:Button onMouseDown',message:'Button onMouseDown handler called',data:{currentTheme:theme,eventType:e?.type},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'C'})}).catch(()=>{});
+          // #endregion
+        }}
         aria-label={`Current theme: ${theme || "system"}. Click to cycle theme.`}
+        data-theme-toggle="true"
         {...props}
       >
         <Sun

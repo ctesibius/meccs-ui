@@ -60,6 +60,36 @@ export type FilterConfig<TData> = {
 
 export type ColumnPin = 'left' | 'right' | false;
 
+// Helper function to safely get column ID from ColumnDef
+function getColumnId<TData, TValue>(col: ColumnDef<TData, TValue>): string {
+  if (col.id) return col.id;
+  // Type assertion needed because accessorKey exists at runtime but TypeScript doesn't always recognize it
+  const colWithAccessor = col as ColumnDef<TData, TValue> & { accessorKey?: string };
+  if (typeof colWithAccessor.accessorKey === 'string') {
+    return colWithAccessor.accessorKey;
+  }
+  return '';
+}
+
+// Helper function to check if column matches an ID
+function columnMatchesId<TData, TValue>(col: ColumnDef<TData, TValue>, id: string): boolean {
+  if (col.id === id) return true;
+  const colWithAccessor = col as ColumnDef<TData, TValue> & { accessorKey?: string };
+  return typeof colWithAccessor.accessorKey === 'string' && colWithAccessor.accessorKey === id;
+}
+
+// Helper function to safely get accessor key from column
+function getAccessorKey<TData, TValue>(col: ColumnDef<TData, TValue>): string | undefined {
+  const colWithAccessor = col as ColumnDef<TData, TValue> & { accessorKey?: string };
+  return typeof colWithAccessor.accessorKey === 'string' ? colWithAccessor.accessorKey : undefined;
+}
+
+// Helper function to safely get accessor function from column
+function getAccessorFn<TData, TValue>(col: ColumnDef<TData, TValue>): ((row: TData, index: number) => unknown) | undefined {
+  const colWithAccessor = col as ColumnDef<TData, TValue> & { accessorFn?: (row: TData, index: number) => unknown };
+  return colWithAccessor.accessorFn;
+}
+
 export interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
   data: TData[];
@@ -240,7 +270,7 @@ export function DataTable<TData, TValue>({
   // Column and row reorder state
   const getColumnIds = React.useCallback(() => {
     return (columns || []).filter(Boolean).map((col) => {
-      const colId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+      const colId = getColumnId(col);
       return colId || '';
     }).filter(Boolean);
   }, [columns]);
@@ -318,7 +348,7 @@ export function DataTable<TData, TValue>({
     if (enableColumnReorder) {
       const currentColumnIds = new Set(
         columns.map((col) => {
-          const colId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+          const colId = getColumnId(col);
           return colId || '';
         }).filter(Boolean)
       );
@@ -353,7 +383,7 @@ export function DataTable<TData, TValue>({
     if (enableColumnPinning) {
       const currentColumnIds = new Set(
         columns.map((col) => {
-          const colId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+          const colId = getColumnId(col);
           return colId || '';
         }).filter(Boolean)
       );
@@ -376,7 +406,7 @@ export function DataTable<TData, TValue>({
     if (enableColumnFreezing) {
       const currentColumnIds = new Set(
         columns.map((col) => {
-          const colId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+          const colId = getColumnId(col);
           return colId || '';
         }).filter(Boolean)
       );
@@ -385,7 +415,7 @@ export function DataTable<TData, TValue>({
       if (freezeLeftAt !== undefined) {
         const freezeLeftId = typeof freezeLeftAt === 'string' ? freezeLeftAt : (() => {
           const col = columns[freezeLeftAt];
-          return col ? (col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '')) : undefined;
+          return col ? getColumnId(col) : undefined;
         })();
         if (freezeLeftId && !currentColumnIds.has(freezeLeftId)) {
           setFreezeLeftAt(undefined);
@@ -396,7 +426,7 @@ export function DataTable<TData, TValue>({
       if (freezeRightAt !== undefined) {
         const freezeRightId = typeof freezeRightAt === 'string' ? freezeRightAt : (() => {
           const col = columns[freezeRightAt];
-          return col ? (col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '')) : undefined;
+          return col ? getColumnId(col) : undefined;
         })();
         if (freezeRightId && !currentColumnIds.has(freezeRightId)) {
           setFreezeRightAt(undefined);
@@ -508,18 +538,22 @@ export function DataTable<TData, TValue>({
         if (!row || typeof row !== 'object') return false;
         return activeFilters.every((filter) => {
           // Get column accessor key
-          const column = (columns || []).find((col) => col && (col.id === filter.columnId || col.accessorKey === filter.columnId));
+          const column = (columns || []).find((col) => col && columnMatchesId(col, filter.columnId));
           if (!column) return true;
 
           // Get cell value using accessor
           let cellValue: unknown;
           try {
-          if (typeof column.accessorKey === 'string') {
-              cellValue = (row as Record<string, unknown>)?.[column.accessorKey];
-          } else if (column.accessorFn) {
-            cellValue = column.accessorFn(row, 0);
-          } else {
-            return true;
+            const accessorKey = getAccessorKey(column);
+            if (accessorKey) {
+              cellValue = (row as Record<string, unknown>)?.[accessorKey];
+            } else {
+              const accessorFn = getAccessorFn(column);
+              if (accessorFn) {
+                cellValue = accessorFn(row, 0);
+              } else {
+                return true;
+              }
             }
           } catch (e) {
             // Skip if accessor fails
@@ -580,7 +614,7 @@ export function DataTable<TData, TValue>({
 
       columnOrder.forEach((columnId) => {
         const index = remaining.findIndex(
-          (col) => col && (col.id === columnId || (typeof col.accessorKey === 'string' && col.accessorKey === columnId))
+          (col) => col && columnMatchesId(col, columnId)
         );
         if (index !== -1) {
           const col = remaining.splice(index, 1)[0];
@@ -599,7 +633,7 @@ export function DataTable<TData, TValue>({
 
       result.forEach((col) => {
         if (!col) return;
-      const columnId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+      const columnId = getColumnId(col);
       const pin = columnPinning[columnId] || false;
 
       if (pin === 'left') {
@@ -733,7 +767,7 @@ export function DataTable<TData, TValue>({
   const getOriginalColumnIndex = React.useCallback((columnId: string | number): number | undefined => {
     if (typeof columnId === 'number') return columnId;
     const index = columns.findIndex((col) => {
-      const id = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+      const id = getColumnId(col);
       return id === columnId;
     });
     return index >= 0 ? index : undefined;
@@ -768,13 +802,13 @@ export function DataTable<TData, TValue>({
       const id = originalCol.id || (typeof originalCol.accessorKey === 'string' ? originalCol.accessorKey : '');
       if (!id) return undefined;
       const index = orderedColumns.findIndex((col) => {
-        const colId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+        const colId = getColumnId(col);
         return colId === id;
       });
       return index >= 0 ? index : undefined;
     }
     const index = orderedColumns.findIndex((col) => {
-      const id = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+      const id = getColumnId(col);
       return id === columnId;
     });
     return index >= 0 ? index : undefined;
@@ -788,14 +822,14 @@ export function DataTable<TData, TValue>({
     const leftFreezeColumnId = freezeLeftAt !== undefined
       ? (typeof freezeLeftAt === 'string' ? freezeLeftAt : (() => {
           const col = columns[freezeLeftAt];
-          return col ? (col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '')) : undefined;
+          return col ? getColumnId(col) : undefined;
         })())
       : undefined;
 
     const rightFreezeColumnId = freezeRightAt !== undefined
       ? (typeof freezeRightAt === 'string' ? freezeRightAt : (() => {
           const col = columns[freezeRightAt];
-          return col ? (col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '')) : undefined;
+          return col ? getColumnId(col) : undefined;
         })())
       : undefined;
 
@@ -840,7 +874,7 @@ export function DataTable<TData, TValue>({
   const availableColumns = React.useMemo(() => {
     const colsToUse = enableColumnPinning ? orderedColumns : columns;
     return colsToUse.filter((column) => {
-      const columnId = column.id || (typeof column.accessorKey === 'string' ? column.accessorKey : '');
+      const columnId = getColumnId(column);
       if (!columnId) return false;
       if (filterableColumns && !filterableColumns.includes(columnId)) {
         return false;
@@ -856,7 +890,7 @@ export function DataTable<TData, TValue>({
       const validColumns = (columns || []).filter(Boolean);
       const column = validColumns.find((col) => {
         if (!col) return false;
-        return col.id === columnId || col.accessorKey === columnId;
+        return columnMatchesId(col, columnId);
       });
       if (!column) return [];
 
@@ -865,10 +899,14 @@ export function DataTable<TData, TValue>({
         if (!row || typeof row !== 'object') return;
         let value: unknown;
         try {
-        if (typeof column.accessorKey === 'string') {
-            value = (row as Record<string, unknown>)?.[column.accessorKey];
-        } else if (column.accessorFn) {
-          value = column.accessorFn(row, 0);
+          const accessorKey = getAccessorKey(column);
+          if (accessorKey) {
+            value = (row as Record<string, unknown>)?.[accessorKey];
+          } else {
+            const accessorFn = getAccessorFn(column);
+            if (accessorFn) {
+              value = accessorFn(row, 0);
+            }
           }
         } catch (e) {
           // Skip if accessor function fails
@@ -981,8 +1019,8 @@ export function DataTable<TData, TValue>({
           {activeFilters.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {activeFilters.map((filter) => {
-                const column = columns.find((col) => col.id === filter.columnId || col.accessorKey === filter.columnId);
-                const columnId = column?.id || (typeof column?.accessorKey === 'string' ? column.accessorKey : filter.columnId);
+                const column = columns.find((col) => col && columnMatchesId(col, filter.columnId));
+                const columnId = column ? getColumnId(column) : filter.columnId;
 
                 return (
                   <Badge key={filter.id} variant="secondary" className="gap-1 px-2 py-1">
@@ -1056,7 +1094,7 @@ export function DataTable<TData, TValue>({
                   const canSort = enableSorting && header.column.getCanSort();
                   const canFilter = enableFiltering && header.column.getCanFilter();
                   const isSorted = header.column.getIsSorted();
-                  const columnId = header.column.id || (typeof header.column.columnDef.accessorKey === 'string' ? header.column.columnDef.accessorKey : '');
+                  const columnId = header.column.id || getColumnId(header.column.columnDef);
                         // Skip if columnId is empty (shouldn't happen after filtering, but safety check)
                         if (!columnId) {
                           return null;
@@ -1298,7 +1336,7 @@ export function DataTable<TData, TValue>({
                             </TableCell>
                           )}
                   {row.getVisibleCells().map((cell, cellIndex) => {
-                    const columnId = cell.column.id || (typeof cell.column.columnDef.accessorKey === 'string' ? cell.column.columnDef.accessorKey : '');
+                    const columnId = cell.column.id || getColumnId(cell.column.columnDef);
                     const currentPin = enableColumnPinning ? (columnPinning[columnId] || false) : false;
                     const freezeInfo = isColumnFrozen(columnId, cellIndex);
                     const isFrozenLeft = freezeInfo.frozen && freezeInfo.side === 'left';
@@ -1308,15 +1346,19 @@ export function DataTable<TData, TValue>({
                     // Get cell value for editing
                     let cellValue: unknown;
                     const column = orderedColumns.find((col) => {
-                      const colId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+                      const colId = getColumnId(col);
                       return colId === columnId;
                     });
 
                     if (column) {
-                      if (typeof column.accessorKey === 'string') {
-                        cellValue = (row.original as Record<string, unknown>)[column.accessorKey];
-                      } else if (column.accessorFn) {
-                        cellValue = column.accessorFn(row.original, 0);
+                      const accessorKey = getAccessorKey(column);
+                      if (accessorKey) {
+                        cellValue = (row.original as Record<string, unknown>)[accessorKey];
+                      } else {
+                        const accessorFn = getAccessorFn(column);
+                        if (accessorFn) {
+                          cellValue = accessorFn(row.original, 0);
+                        }
                       }
                     }
 
@@ -1455,7 +1497,7 @@ export function DataTable<TData, TValue>({
                         const canSort = enableSorting && header.column.getCanSort();
                         const canFilter = enableFiltering && header.column.getCanFilter();
                         const isSorted = header.column.getIsSorted();
-                        const columnId = header.column.id || (typeof header.column.columnDef.accessorKey === 'string' ? header.column.columnDef.accessorKey : '');
+                        const columnId = header.column.id || getColumnId(header.column.columnDef);
                         // Skip if columnId is empty (shouldn't happen after filtering, but safety check)
                         if (!columnId) {
                           return null;
@@ -1697,7 +1739,7 @@ export function DataTable<TData, TValue>({
                             </TableCell>
                           )}
                   {row.getVisibleCells().map((cell, cellIndex) => {
-                    const columnId = cell.column.id || (typeof cell.column.columnDef.accessorKey === 'string' ? cell.column.columnDef.accessorKey : '');
+                    const columnId = cell.column.id || getColumnId(cell.column.columnDef);
                     const currentPin = enableColumnPinning ? (columnPinning[columnId] || false) : false;
                     const freezeInfo = isColumnFrozen(columnId, cellIndex);
                     const isFrozenLeft = freezeInfo.frozen && freezeInfo.side === 'left';
@@ -1707,15 +1749,19 @@ export function DataTable<TData, TValue>({
                     // Get cell value for editing
                     let cellValue: unknown;
                     const column = orderedColumns.find((col) => {
-                      const colId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+                      const colId = getColumnId(col);
                       return colId === columnId;
                     });
 
                     if (column) {
-                      if (typeof column.accessorKey === 'string') {
-                        cellValue = (row.original as Record<string, unknown>)[column.accessorKey];
-                      } else if (column.accessorFn) {
-                        cellValue = column.accessorFn(row.original, 0);
+                      const accessorKey = getAccessorKey(column);
+                      if (accessorKey) {
+                        cellValue = (row.original as Record<string, unknown>)[accessorKey];
+                      } else {
+                        const accessorFn = getAccessorFn(column);
+                        if (accessorFn) {
+                          cellValue = accessorFn(row.original, 0);
+                        }
                       }
                     }
 
@@ -1864,7 +1910,7 @@ function FilterPopoverContent<TData>({
 
   const column = selectedColumn ? (columns || []).find((col) => {
     if (!col) return false;
-    const colId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+          const colId = getColumnId(col);
     return colId === selectedColumn;
   }) : null;
   const uniqueValues = selectedColumn ? getColumnUniqueValues(selectedColumn) : [];
@@ -1887,14 +1933,14 @@ function FilterPopoverContent<TData>({
     <div className="space-y-4">
       <div className="space-y-2">
         <label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Column</label>
-        <Select value={selectedColumn} onValueChange={setSelectedColumn}>
+        <Select value={selectedColumn} onValueChange={(value) => setSelectedColumn(typeof value === 'string' ? value : value[0] || '')}>
           <SelectTrigger>
             <SelectValue placeholder="Select column" />
           </SelectTrigger>
           <SelectContent>
             {(columns || []).filter(Boolean).map((col) => {
               if (!col) return null;
-              const columnId = col.id || (typeof col.accessorKey === 'string' ? col.accessorKey : '');
+              const columnId = getColumnId(col);
               if (!columnId) return null;
               return (
                 <SelectItem key={columnId} value={columnId}>
@@ -1966,7 +2012,7 @@ function FilterPopoverContent<TData>({
           ) : uniqueValues.length > 0 && uniqueValues.length <= 20 ? (
             <div className="space-y-2">
               <label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Value</label>
-              <Select value={filterValue} onValueChange={setFilterValue}>
+              <Select value={filterValue} onValueChange={(value) => setFilterValue(typeof value === 'string' ? value : value[0] || '')}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select value" />
                 </SelectTrigger>
@@ -2091,7 +2137,7 @@ function ColumnFilterContent<TData>({
       ) : uniqueValues.length > 0 && uniqueValues.length <= 20 ? (
         <div className="space-y-2">
           <label className="text-sm font-medium">Value</label>
-          <Select value={filterValue} onValueChange={setFilterValue}>
+          <Select value={filterValue} onValueChange={(value) => setFilterValue(typeof value === 'string' ? value : value[0] || '')}>
             <SelectTrigger>
               <SelectValue placeholder="Select value" />
             </SelectTrigger>

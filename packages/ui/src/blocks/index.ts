@@ -28,8 +28,8 @@ export * from "./marketing";
 // Data Display Blocks (to be added)
 // export * from "./data-display";
 
-// Content Blocks (to be added)
-// export * from "./content";
+// Content Blocks
+export * from "./content";
 
 // Auth Blocks (to be added)
 // export * from "./auth";

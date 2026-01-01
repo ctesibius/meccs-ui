@@ -24,6 +24,7 @@ const config: StorybookConfig = {
       resolve: {
         alias: {
           '@': resolve(__dirname, '../src'),
+          '@stories': resolve(__dirname, '../src/stories'),
         },
       },
       optimizeDeps: {

@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { BarList } from '@/components/ui/bar-list';
+import {
+  mockBarListData,
+  mockBarListDataWithPercentage,
+  mockBarListDataSorted,
+  mockBarListDataWithFormatter,
+} from '@/stories/mockdata';
 
 const meta = {
   title: 'Design System/Chart/BarList',
@@ -11,6 +17,14 @@ const meta = {
         component: 'A bar list component for displaying data as horizontal bars with values.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--muted', '--muted-foreground', '--primary'],
+      spacing: ['--spacing-2', '--spacing-4'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/bar-list.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
 } satisfies Meta<typeof BarList>;
@@ -19,48 +33,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => {
-    const data = [
-      { name: 'React', value: 456 },
-      { name: 'Vue', value: 234 },
-      { name: 'Angular', value: 189 },
-      { name: 'Svelte', value: 123 },
-      { name: 'Next.js', value: 98 },
-    ];
-    return <BarList data={data} />;
-  },
+  render: () => <BarList data={mockBarListData} />,
 };
 
 export const WithPercentage: Story = {
-  render: () => {
-    const data = [
-      { name: 'Desktop', value: 456 },
-      { name: 'Mobile', value: 234 },
-      { name: 'Tablet', value: 89 },
-    ];
-    return <BarList data={data} showPercentage />;
-  },
+  render: () => <BarList data={mockBarListDataWithPercentage} showPercentage />,
 };
 
 export const Sorted: Story = {
-  render: () => {
-    const data = [
-      { name: 'Item C', value: 100 },
-      { name: 'Item A', value: 300 },
-      { name: 'Item B', value: 200 },
-    ];
-    return <BarList data={data} sortOrder="ascending" />;
-  },
+  render: () => <BarList data={mockBarListDataSorted} sortOrder="ascending" />,
 };
 
 export const WithFormatter: Story = {
-  render: () => {
-    const data = [
-      { name: 'Views', value: 1234 },
-      { name: 'Clicks', value: 567 },
-      { name: 'Conversions', value: 89 },
-    ];
-    return <BarList data={data} valueFormatter={(value) => value.toLocaleString()} />;
-  },
+  render: () => <BarList data={mockBarListDataWithFormatter} valueFormatter={(value) => value.toLocaleString()} />,
 };
 

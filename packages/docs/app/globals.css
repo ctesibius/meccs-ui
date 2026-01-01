@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+
+/* Import Fumadocs UI styles */
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/* Import meccs-ui styles */
+/*
+ * Configuration:
+ * - Development (default): Uses local source via webpack alias in next.config.ts
+ * - Production: Uses published package from node_modules
+ * - Override: Set USE_LOCAL_LIBRARY=false to use published package in dev
+ */
+@import '@ctesibius/meccs-ui/styles';
+

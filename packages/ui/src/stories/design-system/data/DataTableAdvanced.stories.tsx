@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { DataTableAdvanced, AdvancedColumnDef } from '@/components/ui/data-table-advanced';
-import { ColumnDef } from '@tanstack/react-table';
-import { Button } from '@/components/ui/button';
+import { DataTableAdvanced } from '@/components/ui/data-table-advanced';
+import { mockPayments, mockTableColumnsAdvanced, type Payment } from '@/stories/mockdata';
 
 const meta = {
   title: 'Design System/Data/DataTableAdvanced',
@@ -13,6 +12,14 @@ const meta = {
         component: 'An advanced data table component with column resizing, reordering, export, and more.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--muted', '--muted-foreground', '--primary', '--destructive'],
+      spacing: ['--spacing-2', '--spacing-4'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/data-table-advanced.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
 } satisfies Meta<typeof DataTableAdvanced>;
@@ -20,53 +27,23 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-type Payment = {
-  id: string;
-  amount: number;
-  status: 'pending' | 'processing' | 'success' | 'failed';
-  email: string;
-};
-
-const data: Payment[] = [
-  { id: '1', amount: 100, status: 'pending', email: 'user1@example.com' },
-  { id: '2', amount: 200, status: 'processing', email: 'user2@example.com' },
-  { id: '3', amount: 300, status: 'success', email: 'user3@example.com' },
-  { id: '4', amount: 400, status: 'failed', email: 'user4@example.com' },
-];
-
-const columns: AdvancedColumnDef<Payment>[] = [
-  {
-    accessorKey: 'email',
-    header: 'Email',
-  },
-  {
-    accessorKey: 'amount',
-    header: 'Amount',
-    format: 'currency',
-  },
-  {
-    accessorKey: 'status',
-    header: 'Status',
-  },
-];
-
 export const Default: Story = {
-  render: () => <DataTableAdvanced columns={columns} data={data} />,
+  render: () => <DataTableAdvanced columns={mockTableColumnsAdvanced} data={mockPayments} />,
 };
 
 export const WithColumnResizing: Story = {
-  render: () => <DataTableAdvanced columns={columns} data={data} enableColumnResizing />,
+  render: () => <DataTableAdvanced columns={mockTableColumnsAdvanced} data={mockPayments} enableColumnResizing />,
 };
 
 export const WithExport: Story = {
-  render: () => <DataTableAdvanced columns={columns} data={data} enableExport exportFileName="payments" />,
+  render: () => <DataTableAdvanced columns={mockTableColumnsAdvanced} data={mockPayments} enableExport exportFileName="payments" />,
 };
 
 export const WithRowActions: Story = {
   render: () => (
     <DataTableAdvanced
-      columns={columns}
-      data={data}
+      columns={mockTableColumnsAdvanced}
+      data={mockPayments}
       enableRowActions
       rowActions={[
         { id: 'edit', label: 'Edit', onClick: (row) => alert(`Edit ${row.email}`) },

@@ -11,17 +11,49 @@ const meta = {
         component: 'A select component with single and multiple selection modes, searchable functionality, and declarative API support.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--input', '--primary', '--muted', '--muted-foreground', '--accent', '--accent-foreground'],
+      spacing: ['--spacing-2', '--spacing-4'],
+      typography: ['--font-size-sm'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/select.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
   argTypes: {
     searchable: {
       control: 'boolean',
+      description: 'Enable search functionality',
     },
     multiple: {
       control: 'boolean',
+      description: 'Enable multiple selection',
     },
     disabled: {
       control: 'boolean',
+      description: 'Whether the select is disabled',
+    },
+    open: {
+      control: 'boolean',
+      description: 'Controlled open state',
+    },
+    defaultOpen: {
+      control: 'boolean',
+      description: 'Default open state',
+    },
+    maxDisplay: {
+      control: 'number',
+      description: 'Maximum number of items to display as badges (only when multiple is true)',
+    },
+    searchPlaceholder: {
+      control: 'text',
+      description: 'Placeholder text for the search input (only when searchable is true)',
+    },
+    emptyText: {
+      control: 'text',
+      description: 'Text to display when no results are found (only when searchable is true)',
     },
   },
 } satisfies Meta<typeof Select>;

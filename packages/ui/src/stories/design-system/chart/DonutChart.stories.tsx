@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { DonutChart, DonutChartConfig } from '@/components/ui/donut-chart';
+import { DonutChart } from '@/components/ui/donut-chart';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { mockDonutChartData, mockDonutChartConfig } from '@/stories/mockdata';
 
 const meta = {
   title: 'Design System/Chart/DonutChart',
@@ -12,6 +13,14 @@ const meta = {
         component: 'A donut chart component for displaying proportional data.',
       },
     },
+    designTokens: {
+      colors: ['--chart-1', '--chart-2', '--chart-3', '--background', '--foreground', '--border'],
+      spacing: ['--spacing-2', '--spacing-4'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/donut-chart.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
 } satisfies Meta<typeof DonutChart>;
@@ -19,22 +28,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const chartData = [
-  { name: 'Desktop', value: 186, fill: 'hsl(var(--chart-1))' },
-  { name: 'Mobile', value: 80, fill: 'hsl(var(--chart-2))' },
-  { name: 'Tablet', value: 50, fill: 'hsl(var(--chart-3))' },
-];
-
-const chartConfig: DonutChartConfig = {
-  value: {
-    label: 'Value',
-  },
-};
-
 export const Default: Story = {
   render: () => (
-    <ChartContainer config={chartConfig} className="h-[300px] w-full">
-      <DonutChart data={chartData}>
+    <ChartContainer config={mockDonutChartConfig} className="h-[300px] w-full">
+      <DonutChart data={mockDonutChartData}>
         <ChartTooltip content={<ChartTooltipContent />} />
       </DonutChart>
     </ChartContainer>
@@ -43,8 +40,8 @@ export const Default: Story = {
 
 export const WithLabels: Story = {
   render: () => (
-    <ChartContainer config={chartConfig} className="h-[300px] w-full">
-      <DonutChart data={chartData} showLabels>
+    <ChartContainer config={mockDonutChartConfig} className="h-[300px] w-full">
+      <DonutChart data={mockDonutChartData} showLabels>
         <ChartTooltip content={<ChartTooltipContent />} />
       </DonutChart>
     </ChartContainer>
@@ -53,8 +50,8 @@ export const WithLabels: Story = {
 
 export const CustomInnerRadius: Story = {
   render: () => (
-    <ChartContainer config={chartConfig} className="h-[300px] w-full">
-      <DonutChart data={chartData} innerRadius={60}>
+    <ChartContainer config={mockDonutChartConfig} className="h-[300px] w-full">
+      <DonutChart data={mockDonutChartData} innerRadius={60}>
         <ChartTooltip content={<ChartTooltipContent />} />
       </DonutChart>
     </ChartContainer>

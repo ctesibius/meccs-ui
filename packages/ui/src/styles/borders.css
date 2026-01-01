@@ -1,0 +1,23 @@
+/* Borders System - Width, Style & Effects
+ *
+ * Borders define edges and boundaries between elements.
+ * Consistent border properties create clear visual separation.
+ */
+
+@layer base {
+  :root {
+    /* ============================================
+       Border Properties
+       ============================================ */
+
+    /* Border Width - Standard thickness */
+    --border-width: 1px;
+
+    /* Border Style - Default appearance */
+    --border-style: solid;
+
+    /* Border Glow Intensity - For special effects */
+    --border-glow-intensity: 0;
+  }
+}
+

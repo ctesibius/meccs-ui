@@ -63,9 +63,9 @@ const buttonVariants = cva(
         outline: [
           "border border-border bg-background text-foreground",
           "shadow-sm",
-          "hover:bg-muted hover:text-accent-foreground",
-          "focus:ring-2 focus:ring-ring focus:ring-offset-2",
-          "active:bg-muted/80",
+          "hover:bg-muted hover:text-primary hover:[&_svg]:text-primary",
+          "focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:text-primary focus:[&_svg]:text-primary",
+          "active:bg-muted/80 active:text-primary active:[&_svg]:text-primary",
         ],
         secondary: [
           "bg-secondary text-secondary-foreground border border-secondary",
@@ -126,7 +126,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         case "muted":
           return "bg-muted text-foreground hover:bg-muted/80";
         case "underline":
-          return "border-b-2 border-primary text-primary";
+          return "border-b-2 border-primary";
         case "badge":
           return "bg-primary text-primary-foreground hover:bg-primary/90 rounded-full";
         case "custom":

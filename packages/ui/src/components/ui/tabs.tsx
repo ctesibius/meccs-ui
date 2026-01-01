@@ -20,14 +20,14 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-muted p-1 text-muted-foreground rounded-lg",
+        default: "p-1 rounded-lg",
         underline: "border-b border-border gap-4 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-r data-[orientation=vertical]:gap-0",
         enclosed: "gap-2",
         soft: "gap-1 p-1",
-        solid: "bg-muted/50 p-1 rounded-lg gap-1",
+        solid: "p-1 rounded-lg gap-1",
         line: "border-b border-border gap-4 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-r data-[orientation=vertical]:gap-0",
-        boxed: "gap-2 p-2 bg-card border border-border rounded-lg",
-        segmented: "bg-muted p-0.5 rounded-lg gap-0.5",
+        boxed: "gap-2 p-2 rounded-lg",
+        segmented: "p-0.5 rounded-lg gap-0.5",
         "bar-top": "gap-4",
         "bar-bottom": "gap-4",
         "bar-left": "gap-0",
@@ -57,14 +57,24 @@ const tabsTriggerVariants = cva(
   {
     variants: {
       variant: {
-        default: "data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm",
+        default: "data-[state=active]:bg-muted data-[state=active]:text-foreground data-[state=active]:shadow-sm",
         underline: "data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none pb-3 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-r-2 data-[orientation=vertical]:pb-0 data-[orientation=vertical]:pr-3 data-[orientation=vertical]:mr-3",
-        enclosed: "border border-transparent data-[state=active]:border-border data-[state=active]:bg-background rounded-md",
+        enclosed: "border border-transparent data-[state=active]:border-border data-[state=active]:bg-muted rounded-md",
         soft: "data-[state=active]:bg-muted/50 data-[state=active]:text-foreground rounded-md",
-        solid: "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground rounded-md",
+        solid: [
+          "border border-transparent rounded-md",
+          "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary",
+          "data-[state=active]:bg-gradient-to-b data-[state=active]:from-white/15 data-[state=active]:to-transparent",
+          "data-[state=active]:shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_1px_1px_0_rgba(0,0,0,0.075)]",
+        ],
         line: "border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary rounded-none data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-r-2 data-[orientation=vertical]:pb-0 data-[orientation=vertical]:pr-3 data-[orientation=vertical]:mr-3",
-        boxed: "border border-border data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary rounded-md",
-        segmented: "data-[state=active]:bg-background data-[state=active]:shadow-sm rounded-md",
+        boxed: [
+          "border border-border rounded-md",
+          "data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:border-primary",
+          "data-[state=active]:bg-gradient-to-b data-[state=active]:from-white/15 data-[state=active]:to-transparent",
+          "data-[state=active]:shadow-[0_1px_0_0_rgba(255,255,255,0.15)_inset,0_1px_1px_0_rgba(0,0,0,0.075)]",
+        ],
+        segmented: "data-[state=active]:bg-muted data-[state=active]:shadow-sm rounded-md",
         "bar-top": "data-[state=active]:text-primary",
         "bar-bottom": "data-[state=active]:text-primary",
         "bar-left": "data-[state=active]:text-primary",
@@ -276,12 +286,12 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
           <div
             className={cn(
               "sliding-indicator rounded-md",
-              appliedVariant === "default" && "bg-background shadow-sm",
+              appliedVariant === "default" && "bg-muted shadow-sm",
               appliedVariant === "solid" && "bg-primary",
-              appliedVariant === "segmented" && "bg-background shadow-sm",
+              appliedVariant === "segmented" && "bg-muted shadow-sm",
               appliedVariant === "soft" && "bg-muted/50",
               appliedVariant === "underline" && "bg-transparent border-b-2 border-primary rounded-none h-[2px]",
-              appliedVariant === "enclosed" && "bg-background border border-border shadow-sm rounded-md",
+              appliedVariant === "enclosed" && "bg-muted border border-border shadow-sm rounded-md",
               appliedVariant === "bar-top" && "bg-primary h-[3px] rounded-none",
               appliedVariant === "bar-bottom" && "bg-primary h-[3px] rounded-none",
               appliedVariant === "bar-left" && "bg-primary w-[3px] rounded-none",

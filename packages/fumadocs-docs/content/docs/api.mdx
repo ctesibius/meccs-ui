@@ -1,0 +1,67 @@
+---
+title: API Reference
+description: Complete API documentation
+---
+
+# API Reference
+
+Complete API documentation for all meccs-ui components.
+
+## Button API
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| variant | 'default' \| 'destructive' \| 'outline' | 'default' | Button style variant |
+| size | 'sm' \| 'md' \| 'lg' | 'md' | Button size |
+| disabled | boolean | false | Disable the button |
+
+### Example
+
+```tsx
+<Button variant="destructive" size="lg" disabled>
+  Delete
+</Button>
+```
+
+## Card API
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| className | string | - | Additional CSS classes |
+
+### Example
+
+```tsx
+<Card className="w-full max-w-md">
+  Content
+</Card>
+```
+
+## Input API
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| type | string | 'text' | Input type |
+| placeholder | string | - | Placeholder text |
+| disabled | boolean | false | Disable the input |
+
+### Example
+
+```tsx
+<Input
+  type="email"
+  placeholder="Enter email"
+  disabled={false}
+/>
+```
+
+## More APIs
+
+Full API documentation for all components will be available once we integrate meccs-ui components.
+

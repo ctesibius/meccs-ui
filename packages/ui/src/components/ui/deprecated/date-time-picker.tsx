@@ -1,19 +1,19 @@
 import * as React from "react";
-import { format } from "date-fns";
-import { Calendar as CalendarIcon } from "lucide-react";
-import { DateRange } from "react-day-picker";
+import { format, Locale, set } from "date-fns";
+import { Calendar as CalendarIcon, Clock } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { setTime } from "@/lib/dateUtils";
 
-export interface DateRangePickerProps {
+export interface DateTimePickerProps {
   label: string;
-  value?: DateRange;
-  defaultValue?: DateRange;
-  onChange?: (range: DateRange | undefined) => void;
+  value?: Date;
+  defaultValue?: Date;
+  onChange?: (date: Date | undefined) => void;
   placeholder?: string;
   required?: boolean;
   disabled?: boolean;
@@ -23,10 +23,11 @@ export interface DateRangePickerProps {
   minDate?: Date;
   maxDate?: Date;
   dateFormat?: string;
-  numberOfMonths?: number;
+  timeFormat?: string;
+  locale?: Locale;
 }
 
-const DateRangePicker = React.forwardRef<HTMLInputElement, DateRangePickerProps>(
+const DateTimePicker = React.forwardRef<HTMLInputElement, DateTimePickerProps>(
   (
     {
       label,
@@ -42,44 +43,71 @@ const DateRangePicker = React.forwardRef<HTMLInputElement, DateRangePickerProps>
       minDate,
       maxDate,
       dateFormat = "MMM d, yyyy",
-      numberOfMonths = 2,
+      timeFormat = "HH:mm",
+      locale,
       ...props
     },
     ref
   ) => {
     const [open, setOpen] = React.useState(false);
-    const [selectedRange, setSelectedRange] = React.useState<DateRange | undefined>(
+    const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(
       value || defaultValue
     );
+    const [timeValue, setTimeValue] = React.useState<string>(() => {
+      const date = value || defaultValue;
+      if (date) {
+        return format(date, timeFormat, { locale });
+      }
+      return "00:00";
+    });
 
     React.useEffect(() => {
       if (value !== undefined) {
-        setSelectedRange(value);
+        setSelectedDate(value);
+        if (value) {
+          setTimeValue(format(value, timeFormat, { locale }));
+        }
       }
-    }, [value]);
+    }, [value, timeFormat, locale]);
 
-    const handleSelect = (range: DateRange | undefined) => {
-      setSelectedRange(range);
-      onChange?.(range);
-      // Don't auto-close to allow users to make changes
+    const handleDateSelect = (date: Date | undefined) => {
+      if (date) {
+        // Preserve time from existing date or use current time value
+        let newDate: Date;
+        if (selectedDate) {
+          newDate = setTime(date, selectedDate);
+        } else {
+          // Parse time value and apply to date
+          const [hours, minutes] = timeValue.split(':').map(Number);
+          newDate = set(date, { hours: hours || 0, minutes: minutes || 0, seconds: 0 });
+        }
+        setSelectedDate(newDate);
+        onChange?.(newDate);
+      } else {
+        setSelectedDate(undefined);
+        onChange?.(undefined);
+      }
+    };
+
+    const handleTimeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+      const newTimeValue = event.target.value;
+      setTimeValue(newTimeValue);
+
+      // Parse time and update date
+      const [hours, minutes] = newTimeValue.split(':').map(Number);
+      if (!isNaN(hours) && !isNaN(minutes) && selectedDate) {
+        const newDate = set(selectedDate, { hours, minutes, seconds: 0 });
+        setSelectedDate(newDate);
+        onChange?.(newDate);
+      }
     };
 
     const displayValue = React.useMemo(() => {
-      if (!selectedRange?.from) return "";
-      if (selectedRange.from && !selectedRange.to) {
-        return format(selectedRange.from, dateFormat);
-      }
-      if (selectedRange.from && selectedRange.to) {
-        return `${format(selectedRange.from, dateFormat)} - ${format(selectedRange.to, dateFormat)}`;
-      }
-      return "";
-    }, [selectedRange, dateFormat]);
+      if (!selectedDate) return "";
+      return `${format(selectedDate, dateFormat, { locale })} ${format(selectedDate, timeFormat, { locale })}`;
+    }, [selectedDate, dateFormat, timeFormat, locale]);
 
     const inputPlaceholder = placeholder || label;
-
-    // Determine if we're selecting start (only from) or end (only to)
-    const isSelectingStart = selectedRange?.from && !selectedRange?.to;
-    const isSelectingEnd = selectedRange?.to && !selectedRange?.from;
 
     return (
       <Popover open={open} onOpenChange={setOpen}>
@@ -142,37 +170,37 @@ const DateRangePicker = React.forwardRef<HTMLInputElement, DateRangePickerProps>
           side="bottom"
           sideOffset={4}
         >
-          <Calendar
-            mode="range"
-            selected={selectedRange}
-            onSelect={handleSelect}
-            disabled={(date) => {
-              if (minDate && date < minDate) return true;
-              if (maxDate && date > maxDate) return true;
-              return false;
-            }}
-            numberOfMonths={numberOfMonths}
-            initialFocus
-            modifiers={{
-              // Custom modifier to detect start-only selection
-              'range-start-only': isSelectingStart ? [selectedRange.from!] : [],
-              // Custom modifier to detect end-only selection
-              'range-end-only': isSelectingEnd ? [selectedRange.to!] : [],
-            }}
-            modifiersClassNames={{
-              // When only start date is selected, apply left corner radius
-              'range-start-only': "day-range-start-only",
-              // When only end date is selected, apply right corner radius
-              'range-end-only': "day-range-end-only",
-            }}
-          />
+          <div className="p-4 space-y-4">
+            <Calendar
+              mode="single"
+              selected={selectedDate}
+              onSelect={handleDateSelect}
+              disabled={(date) => {
+                if (minDate && date < minDate) return true;
+                if (maxDate && date > maxDate) return true;
+                return false;
+              }}
+              locale={locale}
+              initialFocus
+            />
+            <div className="flex items-center gap-2 border-t pt-4">
+              <Clock className="h-4 w-4 text-muted-foreground" />
+              <Input
+                type="time"
+                value={timeValue}
+                onChange={handleTimeChange}
+                className="w-32"
+                placeholder={timeFormat}
+              />
+            </div>
+          </div>
         </PopoverContent>
       </Popover>
     );
   }
 );
 
-DateRangePicker.displayName = "DateRangePicker";
+DateTimePicker.displayName = "DateTimePicker";
 
-export { DateRangePicker };
+export { DateTimePicker };
 

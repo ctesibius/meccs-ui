@@ -1,0 +1,279 @@
+---
+title: KanbanBlock
+description: A scalable Kanban board component with drag-and-drop functionality
+---
+
+# KanbanBlock
+
+A flexible, scalable Kanban board component that provides structure and drag-and-drop functionality. Users provide their own card components via the `renderCard` prop, giving full control over card appearance and content.
+
+## Features
+
+- **Drag and Drop**: Move items between columns and reorder within columns
+- **Flexible Grouping**: Group by status, assignee, priority, or custom field
+- **Auto-Generated Columns**: Automatically create columns from data
+- **Customizable Cards**: Provide your own card components
+- **Visual Feedback**: Drag overlay follows cursor with grab point preservation
+- **Conditional Reordering**: Control when items can be reordered within columns
+
+## Basic Usage
+
+```tsx
+import { KanbanBlock } from "@ctesibius/meccs-ui/blocks/content/kanban";
+
+const tasks = [
+  { id: "1", title: "Task 1", status: "todo" },
+  { id: "2", title: "Task 2", status: "in-progress" },
+];
+
+<KanbanBlock
+  items={tasks}
+  renderCard={(task) => (
+    <Card>
+      <CardContent>
+        <h4>{task.title}</h4>
+      </CardContent>
+    </Card>
+  )}
+  grouping={{ type: "status", field: "status" }}
+  autoGenerateColumns={true}
+  onItemMove={(item, fromColumn, toColumn) => {
+    // Update item status
+    updateTask(item.id, { status: toColumn });
+  }}
+/>
+```
+
+## Props
+
+### `items` (required)
+
+Array of items to display in the Kanban board. Each item should have an `id` field.
+
+```tsx
+items={[
+  { id: "1", title: "Task 1", status: "todo" },
+  { id: "2", title: "Task 2", status: "in-progress" },
+]}
+```
+
+### `renderCard` (required)
+
+Function that renders each card. Receives the item and column ID.
+
+```tsx
+renderCard={(item, columnId) => (
+  <Card>
+    <CardContent>{item.title}</CardContent>
+  </Card>
+)
+```
+
+### `grouping`
+
+How to group items into columns. Options:
+
+- `{ type: "status", field: "status" }` - Group by status field
+- `{ type: "user", field: "assigneeId" }` - Group by user/assignee
+- `{ type: "field", field: "priority" }` - Group by any field
+- `{ type: "custom", fn: (item) => string }` - Custom grouping function
+
+### `columns`
+
+Pre-defined columns. If not provided and `autoGenerateColumns` is false, columns will be generated from grouping.
+
+```tsx
+columns={[
+  {
+    id: "column-todo",
+    title: "To Do",
+    value: "todo",
+    color: { header: "bg-muted" },
+  },
+  {
+    id: "column-in-progress",
+    title: "In Progress",
+    value: "in-progress",
+    color: { header: "bg-primary/10" },
+  },
+]}
+```
+
+### `autoGenerateColumns`
+
+Automatically generate columns from unique values in the data based on grouping.
+
+```tsx
+autoGenerateColumns={true}
+```
+
+### `enableDragDrop`
+
+Enable drag and drop functionality. Default: `true`
+
+### `enableReorderWithinColumn`
+
+Enable reordering items within the same column. When `false`, items can still be moved between columns but not reordered within columns.
+
+**Important**: This should be set to `false` when using automatic sorting (by date, priority, title) to prevent conflicts. Set to `true` when using manual ordering (`sorting: "order"` or `"none"`).
+
+```tsx
+// Allow reordering when using manual order
+enableReorderWithinColumn={sorting === "order" || sorting === "none"}
+
+// Disable reordering when using automatic sort
+enableReorderWithinColumn={false}
+```
+
+### `onItemMove`
+
+Callback when an item is moved between columns.
+
+```tsx
+onItemMove={(item, fromColumn, toColumn) => {
+  // fromColumn and toColumn are the column values (e.g., "todo", "in-progress")
+  updateItem(item.id, { status: toColumn });
+}}
+```
+
+### `onItemReorder`
+
+Callback when an item is reordered within the same column. Only called when `enableReorderWithinColumn` is `true`.
+
+```tsx
+onItemReorder={(item, newIndex, columnId, newOrder) => {
+  // newOrder is an array of item IDs in their new order
+  // Update order field for all items in the column
+  updateOrderForColumn(columnId, newOrder);
+}}
+```
+
+## Order Management
+
+### Manual Ordering
+
+When `enableReorderWithinColumn` is `true`, users can manually reorder items within columns. The order is persisted via the `onItemReorder` callback.
+
+**Best Practice**: Use manual ordering when:
+- Sort method is set to `"order"` or `"none"`
+- Users need visual prioritization
+- Workflow dependencies require specific ordering
+
+```tsx
+// Enable manual ordering
+<KanbanBlock
+  enableReorderWithinColumn={true}
+  onItemReorder={(item, newIndex, columnId, newOrder) => {
+    // Update order field for all items
+    setItems(prev => prev.map(t => {
+      const orderIndex = newOrder.findIndex(id => id === t.id);
+      return orderIndex !== -1
+        ? { ...t, order: orderIndex + 1 }
+        : t;
+    }));
+  }}
+/>
+```
+
+### Automatic Sorting
+
+When using automatic sorting (by date, priority, title), disable reordering within columns to prevent conflicts:
+
+```tsx
+// Disable reordering when using automatic sort
+<KanbanBlock
+  enableReorderWithinColumn={false}
+  // Items will be sorted automatically by the selected field
+/>
+```
+
+**Why disable reordering?**
+- Prevents conflicts between manual order and automatic sort
+- Maintains data integrity
+- Follows project management best practices
+- Items can still be moved between columns (status changes)
+
+## Drag and Drop Behavior
+
+### Between Columns
+
+Items can always be moved between columns (when `enableDragDrop` is `true`). This updates the item's grouping field (e.g., status).
+
+### Within Columns
+
+Reordering within columns is controlled by `enableReorderWithinColumn`:
+
+- **Enabled** (`true`): Items can be reordered within the same column
+- **Disabled** (`false`): Items cannot be reordered within columns, but can still be moved between columns
+
+### Visual Feedback
+
+The drag overlay follows the cursor and maintains the grab point position. The original card becomes semi-transparent during drag.
+
+## Examples
+
+### Project Management with Status Grouping
+
+```tsx
+const [tasks, setTasks] = useState(projectTasks);
+
+<KanbanBlock
+  items={tasks}
+  renderCard={(task) => <TaskCard task={task} />}
+  columns={[
+    { id: "todo", title: "To Do", value: "todo" },
+    { id: "in-progress", title: "In Progress", value: "in-progress" },
+    { id: "done", title: "Done", value: "done" },
+  ]}
+  grouping={{ type: "status", field: "status" }}
+  enableReorderWithinColumn={sorting === "order"}
+  onItemMove={(task, from, to) => {
+    setTasks(prev => prev.map(t =>
+      t.id === task.id ? { ...t, status: to } : t
+    ));
+  }}
+  onItemReorder={(task, newIndex, columnId, newOrder) => {
+    setTasks(prev => prev.map(t => {
+      const orderIndex = newOrder.findIndex(id => id === t.id);
+      return orderIndex !== -1 ? { ...t, order: orderIndex + 1 } : t;
+    }));
+  }}
+/>
+```
+
+### Grouping by Assignee
+
+```tsx
+<KanbanBlock
+  items={tasks}
+  renderCard={(task) => <TaskCard task={task} />}
+  grouping={{ type: "user", field: "assigneeId" }}
+  autoGenerateColumns={true}
+  onItemMove={(task, from, to) => {
+    // Update assignee
+    updateTask(task.id, { assigneeId: to });
+  }}
+/>
+```
+
+## Best Practices
+
+1. **Conditional Reordering**: Always set `enableReorderWithinColumn` based on your sort method:
+   - `true` for manual ordering (`"order"` or `"none"`)
+   - `false` for automatic sorting (`"date"`, `"priority"`, `"title"`)
+
+2. **Order Field**: When using manual ordering, maintain an `order` field on your items and update it via `onItemReorder`.
+
+3. **Column Values**: Ensure column `value` matches the grouping field values in your data.
+
+4. **Card Components**: Keep card components lightweight and focused on display. Handle interactions via `onItemClick`.
+
+5. **Performance**: For large datasets, consider virtualizing columns or implementing pagination.
+
+## Accessibility
+
+- Keyboard navigation support via `@dnd-kit`
+- ARIA labels for drag handles
+- Focus management during drag operations
+- Screen reader announcements for drag events
+

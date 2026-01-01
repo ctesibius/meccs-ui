@@ -1,0 +1,29 @@
+/* Shape System - Border Radius & Corner Rounding
+ *
+ * Shape defines the roundness of corners, creating visual softness
+ * and modern aesthetics. Consistent border radius creates visual
+ * harmony across components.
+ */
+
+@layer base {
+  :root {
+    /* ============================================
+       Border Radius Scale
+       ============================================
+
+       Radius scale for consistent corner rounding:
+       - sm: Subtle rounding (inputs, small elements)
+       - base: Standard rounding (default, buttons, cards)
+       - md: Medium rounding (same as base, alias)
+       - lg: Large rounding (modals, large cards)
+       - xl: Extra large rounding (hero sections)
+    */
+
+    --radius: 0.5rem;      /* 8px - Default/base radius */
+    --radius-sm: 0.25rem;  /* 4px - Small radius */
+    --radius-md: 0.5rem; /* 8px - Medium radius (alias for base) */
+    --radius-lg: 0.75rem;  /* 12px - Large radius */
+    --radius-xl: 1rem;     /* 16px - Extra large radius */
+  }
+}
+

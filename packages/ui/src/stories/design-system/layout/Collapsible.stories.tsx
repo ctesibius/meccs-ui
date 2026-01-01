@@ -14,8 +14,27 @@ const meta = {
         component: 'A collapsible component for showing and hiding content.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--muted-foreground'],
+      spacing: ['--spacing-2', '--spacing-4'],
+      typography: ['--font-size-sm', '--font-weight-semibold'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/collapsible.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
+  argTypes: {
+    open: {
+      control: 'boolean',
+      description: 'Controlled open state',
+    },
+    defaultOpen: {
+      control: 'boolean',
+      description: 'Default open state',
+    },
+  },
 } satisfies Meta<typeof Collapsible>;
 
 export default meta;

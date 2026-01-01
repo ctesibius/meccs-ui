@@ -1,6 +1,14 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import * as DefaultTokens from '../constants/design-tokens';
 
+/**
+ * Design Tokens Interface - Primary & Accent Colors Only
+ *
+ * All other design aspects (spacing, elevation, motion, shape, borders, typography,
+ * background, card, border colors) are controlled in CSS files.
+ *
+ * Only primary and accent colors can be customized at runtime for theme switching.
+ */
 interface DesignTokens {
   // OKLCH Color System - Light Mode
   primaryL: number;
@@ -9,16 +17,6 @@ interface DesignTokens {
   accentL: number;
   accentC: number;
   accentH: number;
-  // UI Colors - Light Mode
-  backgroundL: number;
-  backgroundC: number;
-  backgroundH: number;
-  cardL: number;
-  cardC: number;
-  cardH: number;
-  borderL: number;
-  borderC: number;
-  borderH: number;
   // OKLCH Color System - Dark Mode
   darkPrimaryL: number;
   darkPrimaryC: number;
@@ -26,16 +24,6 @@ interface DesignTokens {
   darkAccentL: number;
   darkAccentC: number;
   darkAccentH: number;
-  // UI Colors - Dark Mode
-  darkBackgroundL: number;
-  darkBackgroundC: number;
-  darkBackgroundH: number;
-  darkCardL: number;
-  darkCardC: number;
-  darkCardH: number;
-  darkBorderL: number;
-  darkBorderC: number;
-  darkBorderH: number;
 }
 
 interface AccentRecommendation {
@@ -57,8 +45,16 @@ interface DesignSystemContextType {
 }
 
 /**
- * Default design tokens sourced from constants
- * This ensures consistency between CSS defaults and configurator defaults
+ * Default design tokens - Primary & Accent Colors Only
+ *
+ * All other design aspects are controlled in CSS:
+ * - Spacing: spacing.css
+ * - Elevation: elevation.css
+ * - Motion: motion.css
+ * - Shape: shape.css
+ * - Borders: borders.css
+ * - Typography: typography.css
+ * - UI Colors (background, card, border): colors-blue.css / colors-green.css
  */
 const defaultTokens: DesignTokens = {
   // OKLCH Color System - Light Mode
@@ -68,16 +64,6 @@ const defaultTokens: DesignTokens = {
   accentL: DefaultTokens.DEFAULT_ACCENT_L,
   accentC: DefaultTokens.DEFAULT_ACCENT_C,
   accentH: DefaultTokens.DEFAULT_ACCENT_H,
-  // UI Colors - Light Mode
-  backgroundL: DefaultTokens.DEFAULT_LIGHT_BG_L,
-  backgroundC: DefaultTokens.DEFAULT_LIGHT_BG_C,
-  backgroundH: DefaultTokens.DEFAULT_LIGHT_BG_H,
-  cardL: DefaultTokens.DEFAULT_LIGHT_CARD_L,
-  cardC: DefaultTokens.DEFAULT_LIGHT_CARD_C,
-  cardH: DefaultTokens.DEFAULT_LIGHT_CARD_H,
-  borderL: DefaultTokens.DEFAULT_LIGHT_BORDER_L,
-  borderC: DefaultTokens.DEFAULT_LIGHT_BORDER_C,
-  borderH: DefaultTokens.DEFAULT_LIGHT_BORDER_H,
   // OKLCH Color System - Dark Mode
   darkPrimaryL: DefaultTokens.DEFAULT_DARK_PRIMARY_L,
   darkPrimaryC: DefaultTokens.DEFAULT_DARK_PRIMARY_C,
@@ -85,16 +71,6 @@ const defaultTokens: DesignTokens = {
   darkAccentL: DefaultTokens.DEFAULT_DARK_ACCENT_L,
   darkAccentC: DefaultTokens.DEFAULT_DARK_ACCENT_C,
   darkAccentH: DefaultTokens.DEFAULT_DARK_ACCENT_H,
-  // UI Colors - Dark Mode
-  darkBackgroundL: DefaultTokens.DEFAULT_DARK_BG_L,
-  darkBackgroundC: DefaultTokens.DEFAULT_DARK_BG_C,
-  darkBackgroundH: DefaultTokens.DEFAULT_DARK_BG_H,
-  darkCardL: DefaultTokens.DEFAULT_DARK_CARD_L,
-  darkCardC: DefaultTokens.DEFAULT_DARK_CARD_C,
-  darkCardH: DefaultTokens.DEFAULT_DARK_CARD_H,
-  darkBorderL: DefaultTokens.DEFAULT_DARK_BORDER_L,
-  darkBorderC: DefaultTokens.DEFAULT_DARK_BORDER_C,
-  darkBorderH: DefaultTokens.DEFAULT_DARK_BORDER_H,
 };
 
 const DesignSystemContext = createContext<DesignSystemContextType | undefined>(undefined);
@@ -103,10 +79,11 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
   const [tokens, setTokens] = useState<DesignTokens>(defaultTokens);
 
   // Single effect to update CSS variables - handles both initial mount and theme changes
+  // Only updates primary and accent colors; all other design aspects are in CSS
   useEffect(() => {
     const root = document.documentElement;
 
-    // Function to update all CSS variables based on current theme
+    // Function to update primary and accent CSS variables based on current theme
     const updateCSSVariables = () => {
       const isDark = root.classList.contains('dark');
 
@@ -123,6 +100,35 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
       root.style.setProperty('--brand-primary', `oklch(${primaryL} ${primaryC} ${primaryH})`);
       root.style.setProperty('--ring', `oklch(${primaryL} ${primaryC} ${primaryH})`);
 
+      // Update primary color scale (100-600) - generate from base primary
+      // This ensures all primary shades match the theme
+      const generatePrimaryScale = (baseL: number, baseC: number, baseH: number, isDark: boolean) => {
+        if (isDark) {
+          return {
+            '--primary-100': `oklch(${Math.max(baseL - 0.25, 0.1)} ${baseC * 0.6} ${baseH})`,
+            '--primary-200': `oklch(${Math.max(baseL - 0.20, 0.15)} ${baseC * 0.7} ${baseH})`,
+            '--primary-300': `oklch(${Math.max(baseL - 0.15, 0.20)} ${baseC * 0.8} ${baseH})`,
+            '--primary-400': `oklch(${Math.max(baseL - 0.10, 0.25)} ${baseC * 0.9} ${baseH})`,
+            '--primary-500': `oklch(${baseL} ${baseC} ${baseH})`,
+            '--primary-600': `oklch(${Math.min(baseL + 0.05, 0.7)} ${baseC * 1.1} ${baseH})`,
+          };
+        } else {
+          return {
+            '--primary-100': `oklch(${Math.min(baseL + 0.35, 0.95)} ${baseC * 0.3} ${baseH})`,
+            '--primary-200': `oklch(${Math.min(baseL + 0.30, 0.90)} ${baseC * 0.4} ${baseH})`,
+            '--primary-300': `oklch(${Math.min(baseL + 0.25, 0.85)} ${baseC * 0.5} ${baseH})`,
+            '--primary-400': `oklch(${Math.min(baseL + 0.20, 0.80)} ${baseC * 0.6} ${baseH})`,
+            '--primary-500': `oklch(${baseL} ${baseC} ${baseH})`,
+            '--primary-600': `oklch(${Math.max(baseL - 0.10, 0.50)} ${baseC * 1.1} ${baseH})`,
+          };
+        }
+      };
+
+      const primaryScale = generatePrimaryScale(primaryL, primaryC, primaryH, isDark);
+      Object.entries(primaryScale).forEach(([key, value]) => {
+        root.style.setProperty(key, value);
+      });
+
       // Update accent colors (OKLCH) - theme-aware
       const accentL = isDark ? tokens.darkAccentL : tokens.accentL;
       const accentC = isDark ? tokens.darkAccentC : tokens.accentC;
@@ -133,32 +139,7 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
 
       root.style.setProperty('--accent', `oklch(${accentL} ${accentC} ${accentH})`);
       root.style.setProperty('--accent-hover', `oklch(${accentHoverL} ${accentC} ${accentH})`);
-    root.style.setProperty('--brand-accent', `oklch(${accentL} ${accentC} ${accentH})`);
-
-    // Update UI colors based on theme
-    const bgL = isDark ? tokens.darkBackgroundL : tokens.backgroundL;
-    const bgC = isDark ? tokens.darkBackgroundC : tokens.backgroundC;
-    const bgH = isDark ? tokens.darkBackgroundH : tokens.backgroundH;
-    root.style.setProperty('--background', `oklch(${bgL} ${bgC} ${bgH})`);
-
-    const cardL = isDark ? tokens.darkCardL : tokens.cardL;
-    const cardC = isDark ? tokens.darkCardC : tokens.cardC;
-    const cardH = isDark ? tokens.darkCardH : tokens.cardH;
-    root.style.setProperty('--card', `oklch(${cardL} ${cardC} ${cardH})`);
-
-    const borderL = isDark ? tokens.darkBorderL : tokens.borderL;
-    const borderC = isDark ? tokens.darkBorderC : tokens.borderC;
-    const borderH = isDark ? tokens.darkBorderH : tokens.borderH;
-    root.style.setProperty('--border', `oklch(${borderL} ${borderC} ${borderH})`);
-    root.style.setProperty('--input', `oklch(${borderL} ${borderC} ${borderH})`);
-
-    // Calculate muted from card (light: fixed at 0.96, dark: cardL + 0.05 capped at 0.35)
-    const mutedL = isDark ? Math.min(cardL + 0.05, 0.35) : 0.96;
-    root.style.setProperty('--muted', `oklch(${mutedL} 0 0)`);
-
-    // Calculate muted-foreground (light: 0.45, dark: 0.64)
-    const mutedForegroundL = isDark ? 0.64 : 0.45;
-    root.style.setProperty('--muted-foreground', `oklch(${mutedForegroundL} 0 0)`);
+      root.style.setProperty('--brand-accent', `oklch(${accentL} ${accentC} ${accentH})`);
     };
 
     // Initial update
@@ -333,37 +314,11 @@ export function DesignSystemProvider({ children }: { children: ReactNode }) {
     return recommendations;
   };
 
-  // Recalculate derived colors (card, border) from background colors
+  // Recalculate derived colors - No longer needed
+  // All UI colors (background, card, border) are now controlled in CSS
   const recalculateDerivedColors = () => {
-    setTokens(prev => {
-      // Card colors are slightly different from backgrounds
-      const lightCardL = Math.max(prev.backgroundL - 0.02, 0);
-      const lightCardC = Math.max(prev.backgroundC - 0.01, 0);
-      const darkCardL = Math.min(prev.darkBackgroundL + 0.02, 1);
-      const darkCardC = Math.min(prev.darkBackgroundC + 0.01, 0.1);
-
-      // Border colors are darker/lighter than cards for contrast
-      const lightBorderL = Math.max(lightCardL - 0.1, 0);
-      const darkBorderL = Math.min(darkCardL + 0.1, 1);
-
-      return {
-        ...prev,
-        // Card uses background hue
-        cardL: lightCardL,
-        cardC: lightCardC,
-        cardH: prev.backgroundH,
-        darkCardL,
-        darkCardC,
-        darkCardH: prev.darkBackgroundH,
-        // Border uses card hue with stronger contrast
-        borderL: lightBorderL,
-        borderC: lightCardC,
-        borderH: prev.backgroundH,
-        darkBorderL,
-        darkBorderC: darkCardC,
-        darkBorderH: prev.darkBackgroundH,
-      };
-    });
+    // This function is kept for API compatibility but does nothing
+    // All design aspects are controlled in CSS files
   };
 
   return (

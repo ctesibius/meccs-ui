@@ -12,7 +12,10 @@ export * from './components/ui/button';
 export * from './components/ui/calendar';
 export * from './components/ui/card';
 export * from './components/ui/date-picker';
-export * from './components/ui/date-range-picker';
+// Deprecated - use DatePicker with enableRange and enableTime props instead
+// export * from './components/ui/date-range-picker';
+// export * from './components/ui/date-time-picker';
+// export * from './components/ui/date-time-range-picker';
 export * from './components/ui/carousel';
 export * from './components/ui/chart';
 export * from './components/ui/line-chart';
@@ -33,6 +36,7 @@ export * from './components/ui/dialog';
 export * from './components/ui/drawer';
 export * from './components/ui/dropdown-menu';
 export * from './components/ui/file-upload';
+export * from './components/ui/files';
 export * from './components/ui/group';
 export * from './components/ui/hover-card';
 export * from './components/ui/input';
@@ -71,9 +75,13 @@ export * from './components/ui/toggle-group';
 export * from './components/ui/tooltip';
 export * from './components/ui/use-toast';
 
+// Export debug components (dev only)
+export * from './components/debug';
+
 // Export contexts
 export * from './contexts/DesignSystemContext';
-export * from './contexts/ThemeContext';
+// Export ThemeContext but not useTheme to avoid conflict with hooks/use-theme
+export { ThemeProvider, type ThemeContextType } from './contexts/ThemeContext';
 
 // Export hooks
 export * from './hooks/use-click-outside';
@@ -89,10 +97,15 @@ export * from './hooks/use-slider-with-input';
 export * from './hooks/use-scroll-spy';
 export * from './hooks/use-theme';
 export * from './hooks/use-toast';
+export * from './hooks/use-detect-touch';
+export * from './hooks/use-date-input';
+export * from './hooks/use-validation';
 
 // Export utilities
 export * from './lib/utils';
 export * from './lib/colorThemeUtils';
+export * from './lib/dateUtils';
+export * from './lib/validation';
 
 // Export design token constants
 export * from './constants/design-tokens';

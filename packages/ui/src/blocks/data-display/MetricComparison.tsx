@@ -69,7 +69,7 @@ export const MetricComparison = React.forwardRef<HTMLDivElement, MetricCompariso
             </div>
           </div>
           {showChart && chartData && chartData.length > 0 && (
-            <div className="h-32 w-full mt-4 overflow-hidden">
+            <div className="h-32 w-full mt-4 min-h-[128px] min-w-0">
               <LineChart
                 data={chartData}
                 index="date"
@@ -79,7 +79,7 @@ export const MetricComparison = React.forwardRef<HTMLDivElement, MetricCompariso
                 showXAxis={true}
                 showYAxis={false}
                 showGridLines={true}
-                className="h-32 w-full !min-h-0"
+                className="h-full w-full"
               />
             </div>
           )}

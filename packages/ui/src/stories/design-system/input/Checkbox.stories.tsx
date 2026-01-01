@@ -11,18 +11,41 @@ const meta = {
         component: 'A checkbox component with square and round variants, featuring animated interactions.',
       },
     },
+    designTokens: {
+      colors: ['--primary', '--primary-foreground', '--border', '--background', '--foreground', '--muted-foreground'],
+      spacing: ['--spacing-2', '--spacing-3'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/checkbox.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
   argTypes: {
     variant: {
       control: 'select',
       options: ['square', 'round'],
+      description: 'Checkbox variant style',
     },
     checked: {
       control: 'boolean',
+      description: 'Controlled checked state',
+    },
+    defaultChecked: {
+      control: 'boolean',
+      description: 'Default checked state',
     },
     disabled: {
       control: 'boolean',
+      description: 'Whether the checkbox is disabled',
+    },
+    required: {
+      control: 'boolean',
+      description: 'Whether the checkbox is required',
+    },
+    indeterminate: {
+      control: 'boolean',
+      description: 'Indeterminate state (partially checked)',
     },
   },
 } satisfies Meta<typeof Checkbox>;
@@ -31,10 +54,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => (
+  args: {
+    variant: 'square',
+    defaultChecked: false,
+  },
+  render: (args) => (
     <div className="space-y-4">
-      <Checkbox variant="square">Square checkbox (default)</Checkbox>
-      <Checkbox variant="square" defaultChecked>Checked square checkbox</Checkbox>
+      <Checkbox {...args}>Square checkbox (default)</Checkbox>
+      <Checkbox {...args} defaultChecked>Checked square checkbox</Checkbox>
     </div>
   ),
 };

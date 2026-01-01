@@ -9,7 +9,7 @@ interface RadioGroupContextValue {
   value: string;
   onValueChange: (value: string) => void;
   disabled?: boolean;
-  variant?: "animated" | "sliding" | "bordered" | "rating-star";
+  variant?: "animated" | "sliding" | "bordered" | "rating-star" | "bar-left" | "bar-right";
   allowHalf?: boolean;
 }
 
@@ -20,19 +20,22 @@ interface RadioGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   disabled?: boolean;
-  variant?: "animated" | "sliding" | "bordered" | "rating-star";
+  variant?: "animated" | "sliding" | "bordered" | "rating-star" | "bar-left" | "bar-right";
   maxRating?: number; // For rating-star variant, default is 5
   allowHalf?: boolean; // For rating-star variant, allow half-star ratings (e.g., 4.5)
 }
 
 const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
-  ({ className, value, defaultValue, onValueChange, disabled, variant = "animated", maxRating = 5, allowHalf = false, ...props }, ref) => {
+  ({ className, value, defaultValue, onValueChange, disabled, variant = "animated", maxRating = 5, allowHalf = false, children, ...props }, ref) => {
     const [internalValue, setInternalValue] = React.useState(defaultValue || "");
     const isControlled = value !== undefined;
     const currentValue = isControlled ? value : internalValue;
     const groupRef = React.useRef<HTMLDivElement>(null);
     const [indicatorStyle, setIndicatorStyle] = React.useState<React.CSSProperties>({});
     const [showIndicatorElement, setShowIndicatorElement] = React.useState(false);
+    const [selectedIndex, setSelectedIndex] = React.useState(0);
+    const [totalItems, setTotalItems] = React.useState(0);
+    const [itemHeight, setItemHeight] = React.useState<number>(0);
 
     // Combine refs
     const combinedRef = React.useCallback(
@@ -47,9 +50,64 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
       [ref]
     );
 
-    // Calculate indicator position for sliding variant
+    // Calculate indicator position for sliding and bar variants
     const updateIndicatorPosition = React.useCallback(() => {
-      if (variant !== "sliding" || !groupRef.current || !currentValue) {
+      const barVariants = ["sliding", "bar-left", "bar-right"];
+      if (!barVariants.includes(variant) || !groupRef.current) {
+        setShowIndicatorElement(false);
+        return;
+      }
+
+      // Always calculate totalItems and itemHeight for bar variants (even without currentValue)
+      if (variant === "bar-left" || variant === "bar-right") {
+        const allInputs = Array.from(groupRef.current.querySelectorAll('input[type="radio"]'));
+        const newTotalItems = allInputs.length;
+        if (newTotalItems > 0) {
+          // Measure actual item height (use first item as reference)
+          const firstInput = allInputs[0] as HTMLElement;
+          const firstLabel = firstInput.closest('label') as HTMLElement;
+          const newItemHeight = firstLabel?.offsetHeight || 0;
+
+          if (newTotalItems !== totalItems || newItemHeight !== itemHeight) {
+            setTotalItems(newTotalItems);
+            setItemHeight(newItemHeight);
+          }
+        }
+      }
+
+      // For sliding variant, need currentValue
+      if (variant === "sliding" && !currentValue) {
+        setShowIndicatorElement(false);
+        return;
+      }
+
+      // For bar variants, calculate selected index if currentValue exists
+      if ((variant === "bar-left" || variant === "bar-right")) {
+        if (!currentValue) {
+          // No selection yet, but we've set totalItems above
+          setSelectedIndex(0);
+          setShowIndicatorElement(true);
+          return;
+        }
+
+        const activeItem = groupRef.current.querySelector(`input[value="${currentValue}"]`)?.closest('label') as HTMLElement;
+        if (!activeItem) {
+          setSelectedIndex(0);
+          setShowIndicatorElement(true);
+          return;
+        }
+
+        const allInputs = Array.from(groupRef.current.querySelectorAll('input[type="radio"]'));
+        const index = allInputs.findIndex(input => (input as HTMLInputElement).value === currentValue);
+        if (index !== -1) {
+          setSelectedIndex(index);
+        }
+        setShowIndicatorElement(true);
+        return;
+      }
+
+      // Sliding variant logic (unchanged)
+      if (!currentValue) {
         setShowIndicatorElement(false);
         return;
       }
@@ -60,6 +118,7 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
         return;
       }
 
+      // Sliding variant only (bar variants already handled above)
       setIndicatorStyle({
         left: `${activeItem.offsetLeft}px`,
         top: `${activeItem.offsetTop}px`,
@@ -68,10 +127,40 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
       });
 
       setShowIndicatorElement(true);
-    }, [variant, currentValue]);
+    }, [variant, currentValue, totalItems, itemHeight]);
+
+    // Separate effect to calculate totalItems and itemHeight when children change
+    React.useEffect(() => {
+      if ((variant === "bar-left" || variant === "bar-right") && groupRef.current) {
+        // Use triple requestAnimationFrame to ensure all children are rendered
+        const rafId = requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              if (groupRef.current) {
+                const allInputs = Array.from(groupRef.current.querySelectorAll('input[type="radio"]'));
+                const newTotalItems = allInputs.length;
+                if (newTotalItems > 0) {
+                  // Measure actual item height (use first item as reference)
+                  const firstInput = allInputs[0] as HTMLElement;
+                  const firstLabel = firstInput.closest('label') as HTMLElement;
+                  const newItemHeight = firstLabel?.offsetHeight || 0;
+
+                  if (newTotalItems !== totalItems || newItemHeight !== itemHeight) {
+                    setTotalItems(newTotalItems);
+                    setItemHeight(newItemHeight);
+                  }
+                }
+              }
+            });
+          });
+        });
+        return () => cancelAnimationFrame(rafId);
+      }
+    }, [variant, children, totalItems, itemHeight]);
 
     React.useEffect(() => {
-      if (variant !== "sliding") return;
+      const barVariants = ["sliding", "bar-left", "bar-right"];
+      if (!barVariants.includes(variant)) return;
 
       // Use double requestAnimationFrame to ensure DOM is fully updated
       const rafId = requestAnimationFrame(() => {
@@ -121,18 +210,43 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
           ref={combinedRef}
           role="radiogroup"
           className={cn(
+            // Spacing: Uses design tokens
+            // gap-2.5 = 0.625rem (spacing-2.5), gap-3 = 0.75rem (spacing-3), gap-0 = 0 (spacing-0)
             variant === "sliding" ? "flex flex-col gap-2.5 w-fit sliding-indicator-container" :
+            variant === "bar-left" || variant === "bar-right" ? "relative flex flex-col gap-0 w-fit radio-bar-container" :
             variant === "bordered" ? "flex flex-col gap-3 w-fit" :
             variant === "rating-star" ? "radio-wrapper-rating" : "flex flex-col gap-2.5 w-fit",
             className
           )}
+          style={
+            variant === "bar-left" || variant === "bar-right"
+              ? ({
+                  "--total-radio": totalItems,
+                  "--item-height": itemHeight > 0 ? `${itemHeight}px` : undefined,
+                } as React.CSSProperties)
+              : undefined
+          }
+          data-variant={variant === "bar-left" || variant === "bar-right" ? variant : undefined}
           {...props}
         >
+          {/* Flowing glider container for bar variants */}
+          {(variant === "bar-left" || variant === "bar-right") && totalItems > 0 && itemHeight > 0 && (
+            <div className="radio-bar-glider-container">
+              <div
+                className="radio-bar-glider"
+                style={{
+                  height: `${itemHeight}px`,
+                  transform: `translateY(${selectedIndex * itemHeight}px)`,
+                }}
+              />
+            </div>
+          )}
+          {/* Sliding indicator for sliding variant */}
           {variant === "sliding" && showIndicatorElement && (
             <div
               className="sliding-indicator bg-primary rounded-md"
               style={indicatorStyle}
-        />
+            />
           )}
           {variant === "rating-star" ? (
             // Render stars in reverse order (5 to 1, or with half-stars if allowHalf)
@@ -154,7 +268,7 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
                   );
                 })
           ) : (
-            props.children
+            children
           )}
         </div>
       </RadioGroupContext.Provider>
@@ -251,6 +365,47 @@ const RadioGroupItem = React.forwardRef<HTMLInputElement, RadioGroupItemProps>(
       );
     }
 
+    // Bar-left and bar-right variants with label wrapper
+    if (variant === "bar-left" || variant === "bar-right") {
+      // Check if children are icons (React elements with className containing icon classes)
+      const hasIcons = React.Children.toArray(children).some(
+        (child) => React.isValidElement(child) &&
+        (child.props?.className?.includes('h-') || child.props?.className?.includes('w-'))
+      );
+
+      return (
+        <label
+          className={cn(
+            "flex items-center justify-center",
+            // Typography: Uses design tokens via Tailwind classes
+            "text-sm font-normal leading-normal",
+            // Spacing: Uses design tokens (spacing-0 = 0, spacing-4 = 1rem, spacing-5 = 1.25rem)
+            hasIcons ? "h-14 w-full p-0 m-0" : "gap-4 px-5 py-0 w-full min-h-[3.125rem]",
+            "cursor-pointer rounded-none",
+            "transition-colors duration-200",
+            isSelected && "text-primary",
+            isDisabled && "cursor-not-allowed opacity-50"
+          )}
+        >
+          <input
+            ref={ref}
+            type="radio"
+            value={value}
+            checked={isSelected}
+            onChange={handleChange}
+            disabled={isDisabled}
+            className="sr-only"
+            {...props}
+          />
+          {children && (
+            <span className={cn(hasIcons ? "flex items-center justify-center" : "text-foreground")}>
+              {children}
+            </span>
+          )}
+        </label>
+      );
+    }
+
     // Sliding variant with label wrapper
     if (variant === "sliding") {
       // Check if children are icons (React elements with className containing icon classes)
@@ -263,7 +418,10 @@ const RadioGroupItem = React.forwardRef<HTMLInputElement, RadioGroupItemProps>(
         <label
           className={cn(
             "flex items-center justify-center",
-            hasIcons ? "h-8 w-8 p-0" : "gap-4 px-5 py-0 w-full h-[50px]",
+            // Typography: Uses design tokens via Tailwind classes
+            "text-sm font-normal leading-normal",
+            // Spacing: Uses design tokens (spacing-0 = 0, spacing-4 = 1rem, spacing-5 = 1.25rem, spacing-8 = 2rem)
+            hasIcons ? "h-8 w-8 p-0" : "gap-4 px-5 py-0 w-full min-h-[3.125rem]",
             "cursor-pointer rounded-md",
             "sliding-indicator-target",
             "transition-colors duration-200",
@@ -298,9 +456,11 @@ const RadioGroupItem = React.forwardRef<HTMLInputElement, RadioGroupItemProps>(
         className={cn(
           "radio-animated-label",
           "flex items-center",
+          // Spacing: Uses design tokens (spacing-3 = 0.75rem, spacing-4 = 1rem)
           "gap-3",
           "px-4",
-          "w-full min-h-[2.5rem]",
+          // min-h uses spacing-10 (2.5rem = 40px) via design token
+          "w-full min-h-10",
           "cursor-pointer",
           "relative",
           isDisabled && "cursor-not-allowed opacity-50"

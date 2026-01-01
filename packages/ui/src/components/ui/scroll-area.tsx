@@ -5,10 +5,11 @@ import { cn } from "@/lib/utils";
 
 interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
   orientation?: "vertical" | "horizontal" | "both";
+  fadeMask?: boolean;
 }
 
 const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
-  ({ className, children, orientation = "vertical", ...props }, ref) => {
+  ({ className, children, orientation = "vertical", fadeMask = true, ...props }, ref) => {
     const scrollRef = useRef<HTMLDivElement>(null);
     const [scrollbarVisible, setScrollbarVisible] = useState(false);
 
@@ -51,7 +52,8 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
             "h-full w-full overflow-auto",
             orientation === "vertical" && "overflow-x-hidden",
             orientation === "horizontal" && "overflow-y-hidden",
-            scrollbarVisible && "scrollbar-thin scrollbar-track-transparent scrollbar-thumb-border hover:scrollbar-thumb-border/80"
+            scrollbarVisible && "scrollbar-thin scrollbar-track-transparent scrollbar-thumb-border hover:scrollbar-thumb-border/80",
+            fadeMask && "[mask-image:linear-gradient(to_bottom,transparent,white_16px,white_calc(100%-16px),transparent)]"
           )}
         >
           {children}

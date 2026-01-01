@@ -12,14 +12,32 @@ const meta = {
         component: 'A toggle switch component for binary choices.',
       },
     },
+    designTokens: {
+      colors: ['--primary', '--background', '--foreground', '--border', '--muted'],
+      spacing: ['--spacing-2'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/switch.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
   argTypes: {
     checked: {
       control: 'boolean',
+      description: 'Controlled checked state',
+    },
+    defaultChecked: {
+      control: 'boolean',
+      description: 'Default checked state',
     },
     disabled: {
       control: 'boolean',
+      description: 'Whether the switch is disabled',
+    },
+    required: {
+      control: 'boolean',
+      description: 'Whether the switch is required',
     },
   },
 } satisfies Meta<typeof Switch>;
@@ -28,9 +46,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => (
+  args: {
+    defaultChecked: false,
+    disabled: false,
+  },
+  render: (args) => (
     <div className="flex items-center space-x-2">
-      <Switch id="switch-default" />
+      <Switch id="switch-default" {...args} />
       <Label htmlFor="switch-default">Enable notifications</Label>
     </div>
   ),

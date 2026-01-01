@@ -1,0 +1,60 @@
+---
+title: Examples
+description: Example implementations and use cases
+---
+
+# Examples
+
+Here are some practical examples of using meccs-ui components.
+
+## Form Example
+
+Create beautiful forms with validation:
+
+```tsx
+import { Input, Button, Card } from '@meccs-ui/core';
+
+function ContactForm() {
+  return (
+    <Card>
+      <form>
+        <Input name="name" placeholder="Your name" />
+        <Input name="email" type="email" placeholder="Email" />
+        <Button type="submit">Submit</Button>
+      </form>
+    </Card>
+  );
+}
+```
+
+## Dashboard Layout
+
+Build responsive dashboards:
+
+```tsx
+import { Card, CardHeader, CardTitle, CardContent } from '@meccs-ui/core';
+
+function Dashboard() {
+  return (
+    <div className="grid grid-cols-3 gap-4">
+      <Card>
+        <CardHeader>
+          <CardTitle>Users</CardTitle>
+        </CardHeader>
+        <CardContent>1,234</CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Revenue</CardTitle>
+        </CardHeader>
+        <CardContent>$12,345</CardContent>
+      </Card>
+    </div>
+  );
+}
+```
+
+## Coming Soon
+
+More examples will be added as we integrate meccs-ui components into this documentation.
+

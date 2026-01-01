@@ -9,7 +9,7 @@ const meta = {
     layout: 'padded',
     docs: {
       description: {
-        component: 'A radio group component with multiple variants: animated, sliding, bordered, and rating-star.',
+        component: 'A radio group component with multiple variants: animated, sliding, bordered, rating-star, bar-left, and bar-right.',
       },
     },
   },
@@ -17,7 +17,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['animated', 'sliding', 'bordered', 'rating-star'],
+      options: ['animated', 'sliding', 'bordered', 'rating-star', 'bar-left', 'bar-right'],
     },
     disabled: {
       control: 'boolean',
@@ -100,6 +100,78 @@ export const BorderedVariant: Story = {
   ),
 };
 
+export const BarLeftVariant: Story = {
+  render: () => (
+    <div className="space-y-6">
+      <div>
+        <h4 className="text-sm font-semibold mb-2">Bar Left (Vertical Bar Indicator)</h4>
+        <div className="border border-border rounded-lg p-4 bg-sidebar">
+          <RadioGroup variant="bar-left" defaultValue="option1">
+            <RadioGroupItem value="option1">Option 1</RadioGroupItem>
+            <RadioGroupItem value="option2">Option 2</RadioGroupItem>
+            <RadioGroupItem value="option3">Option 3</RadioGroupItem>
+          </RadioGroup>
+        </div>
+      </div>
+      <div>
+        <h4 className="text-sm font-semibold mb-2">Bar Left with Icons</h4>
+        <div className="border border-border rounded-lg p-4 bg-sidebar w-fit">
+          <RadioGroup variant="bar-left" defaultValue="email">
+            <RadioGroupItem value="email">
+              <Mail className="h-5 w-5" />
+            </RadioGroupItem>
+            <RadioGroupItem value="phone">
+              <Phone className="h-5 w-5" />
+            </RadioGroupItem>
+            <RadioGroupItem value="message">
+              <MessageSquare className="h-5 w-5" />
+            </RadioGroupItem>
+            <RadioGroupItem value="video">
+              <Video className="h-5 w-5" />
+            </RadioGroupItem>
+          </RadioGroup>
+        </div>
+      </div>
+    </div>
+  ),
+};
+
+export const BarRightVariant: Story = {
+  render: () => (
+    <div className="space-y-6">
+      <div>
+        <h4 className="text-sm font-semibold mb-2">Bar Right (Vertical Bar Indicator)</h4>
+        <div className="border border-border rounded-lg p-4 bg-sidebar">
+          <RadioGroup variant="bar-right" defaultValue="option1">
+            <RadioGroupItem value="option1">Option 1</RadioGroupItem>
+            <RadioGroupItem value="option2">Option 2</RadioGroupItem>
+            <RadioGroupItem value="option3">Option 3</RadioGroupItem>
+          </RadioGroup>
+        </div>
+      </div>
+      <div>
+        <h4 className="text-sm font-semibold mb-2">Bar Right with Icons</h4>
+        <div className="border border-border rounded-lg p-4 bg-sidebar w-fit">
+          <RadioGroup variant="bar-right" defaultValue="email">
+            <RadioGroupItem value="email">
+              <Mail className="h-5 w-5" />
+            </RadioGroupItem>
+            <RadioGroupItem value="phone">
+              <Phone className="h-5 w-5" />
+            </RadioGroupItem>
+            <RadioGroupItem value="message">
+              <MessageSquare className="h-5 w-5" />
+            </RadioGroupItem>
+            <RadioGroupItem value="video">
+              <Video className="h-5 w-5" />
+            </RadioGroupItem>
+          </RadioGroup>
+        </div>
+      </div>
+    </div>
+  ),
+};
+
 export const RatingStarVariant: Story = {
   render: () => (
     <div className="space-y-6">
@@ -174,6 +246,26 @@ export const AllVariants: Story = {
           <RadioGroupItem value="option2">Option 2</RadioGroupItem>
           <RadioGroupItem value="option3">Option 3</RadioGroupItem>
         </RadioGroup>
+      </div>
+      <div>
+        <h3 className="text-lg font-semibold mb-4">Bar Left Variant</h3>
+        <div className="border border-border rounded-lg p-4 bg-sidebar">
+          <RadioGroup variant="bar-left" defaultValue="option1">
+            <RadioGroupItem value="option1">Option 1</RadioGroupItem>
+            <RadioGroupItem value="option2">Option 2</RadioGroupItem>
+            <RadioGroupItem value="option3">Option 3</RadioGroupItem>
+          </RadioGroup>
+        </div>
+      </div>
+      <div>
+        <h3 className="text-lg font-semibold mb-4">Bar Right Variant</h3>
+        <div className="border border-border rounded-lg p-4 bg-sidebar">
+          <RadioGroup variant="bar-right" defaultValue="option1">
+            <RadioGroupItem value="option1">Option 1</RadioGroupItem>
+            <RadioGroupItem value="option2">Option 2</RadioGroupItem>
+            <RadioGroupItem value="option3">Option 3</RadioGroupItem>
+          </RadioGroup>
+        </div>
       </div>
       <div>
         <h3 className="text-lg font-semibold mb-4">Rating Star Variant</h3>

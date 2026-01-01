@@ -12,8 +12,27 @@ const meta = {
         component: 'A sheet component that slides in from the side of the screen.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--card', '--card-foreground', '--muted-foreground'],
+      spacing: ['--spacing-4', '--spacing-6'],
+      typography: ['--font-size-sm', '--font-size-base', '--font-weight-medium', '--font-weight-semibold'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/sheet.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
+  argTypes: {
+    open: {
+      control: 'boolean',
+      description: 'Controlled open state',
+    },
+    defaultOpen: {
+      control: 'boolean',
+      description: 'Default open state',
+    },
+  },
 } satisfies Meta<typeof Sheet>;
 
 export default meta;

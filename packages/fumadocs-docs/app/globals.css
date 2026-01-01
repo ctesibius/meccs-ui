@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+@theme {
+  /* meccs-ui Primary Blue - Light Mode */
+  /* Override the neutral theme's monochrome primary with vibrant blue */
+  --color-fd-primary: hsl(217, 91%, 60%);
+  --color-fd-primary-foreground: hsl(0, 0%, 100%);
+}
+
+.dark {
+  /* meccs-ui Primary Blue - Dark Mode */
+  /* Lighter blue for dark mode */
+  --color-fd-primary: hsl(217.11 97.44% 54.12%);
+  --color-fd-primary-foreground: hsl(0, 0%, 15%);
+}
+

@@ -7,6 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
+import { getPasswordStrength, validateEmail, validatePassword, validateText, validateBoolean } from "@/lib/validation";
 
 export interface SignupFormProps extends React.HTMLAttributes<HTMLFormElement> {
   onSubmit?: (data: {
@@ -28,31 +29,6 @@ export interface SignupFormProps extends React.HTMLAttributes<HTMLFormElement> {
   className?: string;
 }
 
-const getPasswordStrength = (password: string): {
-  strength: number;
-  label: string;
-  color: string;
-} => {
-  if (!password) {
-    return { strength: 0, label: "", color: "" };
-  }
-
-  let strength = 0;
-  if (password.length >= 8) strength++;
-  if (password.length >= 12) strength++;
-  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
-  if (/\d/.test(password)) strength++;
-  if (/[^a-zA-Z0-9]/.test(password)) strength++;
-
-  const labels = ["Very Weak", "Weak", "Fair", "Good", "Strong"];
-  const colors = ["bg-destructive", "bg-destructive", "bg-warning", "bg-primary", "bg-success"];
-
-  return {
-    strength: (strength / 5) * 100,
-    label: labels[Math.min(strength, 4)],
-    color: colors[Math.min(strength, 4)],
-  };
-};
 
 export const SignupForm = React.forwardRef<HTMLFormElement, SignupFormProps>(
   (
@@ -101,30 +77,35 @@ export const SignupForm = React.forwardRef<HTMLFormElement, SignupFormProps>(
         terms?: string;
       } = {};
 
-      if (!name.trim()) {
-        errors.name = "Name is required";
+      // Validate name
+      const nameResult = validateText(name, { required: true, minLength: 1 });
+      if (!nameResult.isValid) {
+        errors.name = nameResult.error;
       }
 
-      if (!email) {
-        errors.email = "Email is required";
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errors.email = "Please enter a valid email";
+      // Validate email
+      const emailResult = validateEmail(email, { required: true });
+      if (!emailResult.isValid) {
+        errors.email = emailResult.error;
       }
 
-      if (!password) {
-        errors.password = "Password is required";
-      } else if (password.length < 8) {
-        errors.password = "Password must be at least 8 characters";
+      // Validate password
+      const passwordResult = validatePassword(password, { required: true, minLength: 8 });
+      if (!passwordResult.isValid) {
+        errors.password = passwordResult.error;
       }
 
+      // Validate confirm password
       if (!confirmPassword) {
         errors.confirmPassword = "Please confirm your password";
       } else if (password !== confirmPassword) {
         errors.confirmPassword = "Passwords do not match";
       }
 
-      if (!acceptTerms) {
-        errors.terms = "You must accept the terms and conditions";
+      // Validate terms
+      const termsResult = validateBoolean(acceptTerms, { required: true, mustBeTrue: true });
+      if (!termsResult.isValid) {
+        errors.terms = termsResult.error;
       }
 
       setValidationErrors(errors);

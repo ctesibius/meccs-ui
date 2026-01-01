@@ -52,15 +52,15 @@ export const MetricCard = React.forwardRef<HTMLDivElement, MetricCardProps>(
     const getVariantStyles = () => {
       switch (variant) {
         case "primary":
-          return "border-primary/20 bg-primary/5";
+          return "border-primary/20";
         case "success":
-          return "border-success/20 bg-success/5";
+          return "border-success/20";
         case "warning":
-          return "border-warning/20 bg-warning/5";
+          return "border-warning/20";
         case "destructive":
-          return "border-destructive/20 bg-destructive/5";
+          return "border-destructive/20";
         case "info":
-          return "border-info/20 bg-info/5";
+          return "border-info/20";
         default:
           return "";
       }
@@ -116,7 +116,7 @@ export const MetricCard = React.forwardRef<HTMLDivElement, MetricCardProps>(
                 </div>
               )}
               {sparklineData && sparklineData.length > 0 && (
-                <div className="mt-4 h-12 w-full">
+                <div className="mt-4 h-12 w-full min-h-[48px] min-w-0">
                   <LineChart
                     data={sparklineData}
                     index="date"
@@ -127,7 +127,7 @@ export const MetricCard = React.forwardRef<HTMLDivElement, MetricCardProps>(
                     showYAxis={false}
                     showGridLines={false}
                     showTooltip={false}
-                    className="h-12 w-full !min-h-0"
+                    className="h-full w-full"
                   />
                 </div>
               )}

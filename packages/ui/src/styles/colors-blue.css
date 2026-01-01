@@ -1,0 +1,421 @@
+/* Color System - Blue Theme
+ *
+ * This file contains all color-related CSS variables for the blue theme.
+ * Primary color uses blue (hue 240).
+ *
+ * To use a different theme:
+ * 1. Import a different theme variant in index.css (e.g., colors-green.css)
+ * 2. Override specific color variables in your app's CSS
+ * 3. Use DesignSystemContext to dynamically change primary/accent colors
+ *
+ * Available themes:
+ * - colors-blue.css (default, hue 240)
+ * - Future: colors-green.css, colors-purple.css, etc.
+ */
+
+@layer base {
+  :root {
+    /* ============================================
+       Primary & Accent Colors - Blue Theme
+       ============================================ */
+
+    /* Primary Colors - OKLCH - Blue Theme (Hue 240) */
+    /* Mapped to structured system */
+    --primary: var(--primary-500);
+    --primary-foreground: var(--text-contrast-600);
+    --primary-hover: var(--primary-400);
+
+    /* Accent Colors - OKLCH - Teal/Green Accent */
+    --accent: oklch(0.49 0.20 145.4);
+    --accent-foreground: oklch(0.98 0 0);
+    --accent-hover: oklch(0.55 0.20 145.4);
+    --accent-hover-bg: oklch(0.49 0.15 145.4 / 0.5);
+
+    /* Secondary Colors - OKLCH */
+    --secondary: oklch(0.96 0 0);
+    --secondary-foreground: oklch(0.13 0 0);
+    --secondary-hover: oklch(0.86 0 0);
+
+    /* Semantic Colors - Mapped to structured system */
+    --success: var(--success-500);
+    --success-foreground: var(--text-contrast-600);
+
+    --warning: var(--warning-500);
+    --warning-foreground: var(--text-contrast-600);
+
+    --destructive: var(--danger-500);
+    --destructive-foreground: var(--text-contrast-600);
+
+    --info: var(--info-500);
+    --info-foreground: var(--text-contrast-600);
+
+    /* ============================================
+       Background & Surface Colors
+       ============================================ */
+
+    /* Background Colors - OKLCH - OpenAI Theme */
+    /* Mapped to structured system for backward compatibility */
+    --background: var(--fill-base-300);
+    --foreground: var(--text-base-600);
+
+    /* Card Colors - OKLCH */
+    /* Mapped to structured system */
+    --card: var(--fill-base-100);
+    --card-foreground: var(--text-base-600);
+
+    /* Popover Colors - OKLCH */
+    --popover: oklch(0.98 0 0);
+    --popover-foreground: oklch(0.13 0 0);
+
+    /* Muted Colors - OKLCH */
+    /* Mapped to structured system */
+    --muted: var(--fill-base-200);
+    --muted-foreground: var(--text-base-400);
+
+    /* Border Colors - OKLCH - Subtle, slightly darker than card background */
+    /* Mapped to structured system */
+    --border: var(--stroke-base-400);
+    --input: var(--stroke-base-400);
+    --ring: var(--primary-500);
+
+    /* Glass Effect - OKLCH */
+    --glass: oklch(0.98 0 0 / 0.8);
+    --glass-border: oklch(0.98 0 0 / 0.2);
+
+    /* Sidebar Colors - OKLCH - OpenAI Theme (Light Panel) - Darker than main background */
+    --sidebar-background: oklch(0.90 0 0);
+    --sidebar-foreground: oklch(0.13 0 0);
+    --sidebar-primary: oklch(0.75 0.15 240);
+    --sidebar-primary-foreground: oklch(0.13 0 0);
+    --sidebar-accent: oklch(0.96 0 0);
+    --sidebar-accent-foreground: oklch(0.13 0 0);
+    --sidebar-border: oklch(0.9 0 0);
+    --sidebar-ring: oklch(0.75 0.15 240);
+
+    /* ============================================
+       Structured Color System - Scale-Based
+       Based on modern color system design principles
+       ============================================ */
+
+    /* Fill Colors - Base (Light Mode) */
+    --fill-base-100: oklch(0.98 0 0);
+    --fill-base-200: oklch(0.96 0 0);
+    --fill-base-300: oklch(0.94 0 0);
+    --fill-base-400: oklch(0.90 0 0);
+    --fill-base-500: oklch(0.85 0 0);
+    --fill-base-600: oklch(0.75 0 0);
+
+    /* Fill Colors - Contrast (Light Mode) */
+    --fill-contrast-100: oklch(0.45 0 0);
+    --fill-contrast-200: oklch(0.35 0 0);
+    --fill-contrast-300: oklch(0.25 0 0);
+    --fill-contrast-400: oklch(0.20 0 0);
+    --fill-contrast-500: oklch(0.15 0 0);
+    --fill-contrast-600: oklch(0.10 0 0);
+
+    /* Stroke Colors - Base (Light Mode) */
+    --stroke-base-100: oklch(0.98 0 0);
+    --stroke-base-200: oklch(0.96 0 0);
+    --stroke-base-300: oklch(0.94 0 0);
+    --stroke-base-400: oklch(0.90 0 0);
+    --stroke-base-500: oklch(0.85 0 0);
+    --stroke-base-600: oklch(0.75 0 0);
+
+    /* Stroke Colors - Contrast (Light Mode) */
+    --stroke-contrast-100: oklch(0.45 0 0);
+    --stroke-contrast-200: oklch(0.35 0 0);
+    --stroke-contrast-300: oklch(0.25 0 0);
+    --stroke-contrast-400: oklch(0.20 0 0);
+    --stroke-contrast-500: oklch(0.15 0 0);
+    --stroke-contrast-600: oklch(0.10 0 0);
+
+    /* Alt Colors - Base (Light Mode) - Alternative backgrounds */
+    --alt-base-100: oklch(0.98 0 0);
+    --alt-base-200: oklch(0.96 0 0);
+    --alt-base-300: oklch(0.94 0 0);
+    --alt-base-400: oklch(0.90 0 0);
+    --alt-base-500: oklch(0.85 0 0);
+    --alt-base-600: oklch(0.75 0 0);
+
+    /* Alt Colors - Contrast (Light Mode) */
+    --alt-contrast-100: oklch(0.45 0 0);
+    --alt-contrast-200: oklch(0.35 0 0);
+    --alt-contrast-300: oklch(0.25 0 0);
+    --alt-contrast-400: oklch(0.20 0 0);
+    --alt-contrast-500: oklch(0.15 0 0);
+    --alt-contrast-600: oklch(0.10 0 0);
+
+    /* Text Colors - Base (Light Mode) - Dark text on light bg */
+    --text-base-400: oklch(0.45 0 0);
+    --text-base-500: oklch(0.35 0 0);
+    --text-base-600: oklch(0.13 0 0);
+
+    /* Text Colors - Contrast (Light Mode) - Light text on dark bg */
+    --text-contrast-400: oklch(0.80 0 0);
+    --text-contrast-500: oklch(0.90 0 0);
+    --text-contrast-600: oklch(0.98 0 0);
+
+    /* ============================================
+       Color Scales - Light Mode
+       ============================================ */
+
+    /* Primary Color Scale (Light Mode) - Blue Theme (Hue 240) */
+    --primary-100: oklch(0.95 0.08 240);
+    --primary-200: oklch(0.90 0.10 240);
+    --primary-300: oklch(0.85 0.12 240);
+    --primary-400: oklch(0.80 0.14 240);
+    --primary-500: oklch(0.60 0.25 240);
+    --primary-600: oklch(0.50 0.28 240);
+
+    /* Danger Color Scale (Light Mode) - Red (Hue 25) */
+    --danger-100: oklch(0.95 0.08 25);
+    --danger-200: oklch(0.90 0.10 25);
+    --danger-300: oklch(0.80 0.12 25);
+    --danger-400: oklch(0.70 0.14 25);
+    --danger-500: oklch(0.60 0.15 25);
+    --danger-600: oklch(0.50 0.18 25);
+
+    /* Warning Color Scale (Light Mode) - Orange (Hue 65) */
+    --warning-100: oklch(0.95 0.08 65);
+    --warning-200: oklch(0.90 0.10 65);
+    --warning-300: oklch(0.85 0.12 65);
+    --warning-400: oklch(0.75 0.14 65);
+    --warning-500: oklch(0.70 0.15 65);
+    --warning-600: oklch(0.60 0.18 65);
+
+    /* Success Color Scale (Light Mode) - Green (Hue 142) */
+    --success-100: oklch(0.95 0.08 142);
+    --success-200: oklch(0.90 0.10 142);
+    --success-300: oklch(0.75 0.12 142);
+    --success-400: oklch(0.60 0.14 142);
+    --success-500: oklch(0.50 0.15 142);
+    --success-600: oklch(0.40 0.18 142);
+
+    /* Info Color Scale (Light Mode) - Cyan/Teal (Hue 200) */
+    --info-100: oklch(0.95 0.08 200);
+    --info-200: oklch(0.90 0.10 200);
+    --info-300: oklch(0.80 0.12 200);
+    --info-400: oklch(0.70 0.14 200);
+    --info-500: oklch(0.60 0.15 200);
+    --info-600: oklch(0.50 0.18 200);
+
+    /* Semantic Colors - Light Mode */
+    --semantic-accent: oklch(0.75 0.15 240);
+    --semantic-accent-light: oklch(0.90 0.10 240);
+    --semantic-action: oklch(0.70 0.15 240);
+    --semantic-action-light: oklch(0.85 0.12 240);
+    --semantic-danger: oklch(0.60 0.15 25);
+    --semantic-danger-light: oklch(0.90 0.08 25);
+    --semantic-warning: oklch(0.70 0.15 65);
+    --semantic-warning-light: oklch(0.90 0.10 65);
+    --semantic-success: oklch(0.50 0.15 142);
+    --semantic-success-light: oklch(0.85 0.12 142);
+    --semantic-info: oklch(0.60 0.15 200);
+    --semantic-info-light: oklch(0.85 0.12 200);
+
+    /* ============================================
+       Color Psychology & Composition
+       ============================================ */
+
+    /* 60-30-10 Color Rule Variables */
+    --color-dominant: var(--background);
+    --color-secondary: var(--muted);
+    --color-accent: var(--primary);
+
+    /* Color Psychology - Warm/Cool Variants */
+    --color-warm-primary: oklch(0.70 0.15 30);
+    --color-cool-primary: oklch(0.70 0.15 240);
+    --color-warm-accent: oklch(0.90 0.10 60);
+    --color-cool-accent: oklch(0.90 0.10 200);
+  }
+
+  /* ============================================
+     Dark Mode Color Overrides
+     ============================================ */
+
+  .dark {
+    /* Primary Colors - OKLCH - Blue Theme */
+    /* Mapped to structured system */
+    --primary: var(--primary-500);
+    --primary-foreground: var(--text-contrast-600);
+    --primary-hover: var(--primary-400);
+
+    --accent: oklch(0.94 0.127 158.1);
+    --accent-foreground: oklch(0.13 0 0);
+    --accent-hover: oklch(0.90 0.127 158.1);
+    --accent-hover-bg: oklch(0.94 0.10 158.1 / 0.5);
+
+    --secondary: oklch(0.25 0 0);
+    --secondary-foreground: oklch(0.98 0 0);
+    --secondary-hover: oklch(0.35 0 0);
+
+    --success: var(--success-500);
+    --success-foreground: var(--text-contrast-600);
+
+    --warning: var(--warning-500);
+    --warning-foreground: var(--text-contrast-600);
+
+    --destructive: var(--danger-500);
+    --destructive-foreground: var(--text-contrast-600);
+
+    --info: var(--info-500);
+    --info-foreground: var(--text-contrast-600);
+
+    /* Background Colors - OKLCH - OpenAI Theme (Dark) */
+    /* Mapped to structured system */
+    --background: var(--fill-base-300);
+    --foreground: var(--text-base-600);
+
+    --card: var(--fill-base-100);
+    --card-foreground: var(--text-base-600);
+
+    --popover: oklch(0.25 0 0);
+    --popover-foreground: oklch(0.98 0 0);
+
+    --muted: var(--fill-base-200);
+    --muted-foreground: var(--text-base-400);
+
+    --border: var(--stroke-base-300);
+    --input: var(--stroke-base-100);
+    --ring: var(--primary-500);
+
+    --glass: oklch(0.20 0.000 158.2 / 0.8);
+    --glass-border: oklch(0.25 0 0 / 0.3);
+
+    /* Sidebar Colors - OKLCH - OpenAI Theme (Dark Panel) */
+    --sidebar-background: oklch(0.08 0 0);
+    --sidebar-foreground: oklch(0.98 0 0);
+    --sidebar-primary: oklch(0.60 0.25 240);
+    --sidebar-primary-foreground: oklch(0.98 0 0);
+    --sidebar-accent: oklch(0.20 0 0);
+    --sidebar-accent-foreground: oklch(0.98 0 0);
+    --sidebar-border: oklch(0.15 0 0);
+    --sidebar-ring: oklch(0.60 0.25 240);
+
+    /* ============================================
+       Structured Color System - Dark Mode
+       ============================================ */
+
+    /* Fill Colors - Base (Dark Mode) */
+    --fill-base-100: oklch(0.25 0 0);
+    --fill-base-200: oklch(0.22 0 0);
+    --fill-base-300: oklch(0.20 0 0);
+    --fill-base-400: oklch(0.18 0 0);
+    --fill-base-500: oklch(0.15 0 0);
+    --fill-base-600: oklch(0.10 0 0);
+
+    /* Fill Colors - Contrast (Dark Mode) */
+    --fill-contrast-100: oklch(0.80 0 0);
+    --fill-contrast-200: oklch(0.85 0 0);
+    --fill-contrast-300: oklch(0.90 0 0);
+    --fill-contrast-400: oklch(0.93 0 0);
+    --fill-contrast-500: oklch(0.96 0 0);
+    --fill-contrast-600: oklch(0.98 0 0);
+
+    /* Stroke Colors - Base (Dark Mode) */
+    --stroke-base-100: oklch(0.30 0 0);
+    --stroke-base-200: oklch(0.28 0 0);
+    --stroke-base-300: oklch(0.25 0 0);
+    --stroke-base-400: oklch(0.22 0 0);
+    --stroke-base-500: oklch(0.18 0 0);
+    --stroke-base-600: oklch(0.15 0 0);
+
+    /* Stroke Colors - Contrast (Dark Mode) */
+    --stroke-contrast-100: oklch(0.75 0 0);
+    --stroke-contrast-200: oklch(0.80 0 0);
+    --stroke-contrast-300: oklch(0.85 0 0);
+    --stroke-contrast-400: oklch(0.90 0 0);
+    --stroke-contrast-500: oklch(0.95 0 0);
+    --stroke-contrast-600: oklch(0.98 0 0);
+
+    /* Alt Colors - Base (Dark Mode) */
+    --alt-base-100: oklch(0.25 0 0);
+    --alt-base-200: oklch(0.22 0 0);
+    --alt-base-300: oklch(0.20 0 0);
+    --alt-base-400: oklch(0.18 0 0);
+    --alt-base-500: oklch(0.15 0 0);
+    --alt-base-600: oklch(0.10 0 0);
+
+    /* Alt Colors - Contrast (Dark Mode) */
+    --alt-contrast-100: oklch(0.80 0 0);
+    --alt-contrast-200: oklch(0.85 0 0);
+    --alt-contrast-300: oklch(0.90 0 0);
+    --alt-contrast-400: oklch(0.93 0 0);
+    --alt-contrast-500: oklch(0.96 0 0);
+    --alt-contrast-600: oklch(0.98 0 0);
+
+    /* Text Colors - Base (Dark Mode) - Light text on dark bg */
+    --text-base-400: oklch(0.80 0 0);
+    --text-base-500: oklch(0.90 0 0);
+    --text-base-600: oklch(0.98 0 0);
+
+    /* Text Colors - Contrast (Dark Mode) - Dark text on light bg */
+    --text-contrast-400: oklch(0.35 0 0);
+    --text-contrast-500: oklch(0.25 0 0);
+    --text-contrast-600: oklch(0.15 0 0);
+
+    /* ============================================
+       Color Scales - Dark Mode
+       ============================================ */
+
+    /* Primary Color Scale (Dark Mode) - Blue Theme (Hue 240) */
+    --primary-100: oklch(0.40 0.15 240);
+    --primary-200: oklch(0.45 0.18 240);
+    --primary-300: oklch(0.50 0.20 240);
+    --primary-400: oklch(0.55 0.22 240);
+    --primary-500: oklch(0.65 0.20 240);
+    --primary-600: oklch(0.70 0.22 240);
+
+    /* Danger Color Scale (Dark Mode) - Red (Hue 25) */
+    --danger-100: oklch(0.40 0.15 25);
+    --danger-200: oklch(0.45 0.18 25);
+    --danger-300: oklch(0.50 0.20 25);
+    --danger-400: oklch(0.55 0.22 25);
+    --danger-500: oklch(0.65 0.15 25);
+    --danger-600: oklch(0.70 0.18 25);
+
+    /* Warning Color Scale (Dark Mode) - Orange (Hue 65) */
+    --warning-100: oklch(0.50 0.15 65);
+    --warning-200: oklch(0.55 0.18 65);
+    --warning-300: oklch(0.60 0.20 65);
+    --warning-400: oklch(0.65 0.22 65);
+    --warning-500: oklch(0.75 0.15 65);
+    --warning-600: oklch(0.80 0.18 65);
+
+    /* Success Color Scale (Dark Mode) - Green (Hue 142) */
+    --success-100: oklch(0.40 0.15 142);
+    --success-200: oklch(0.45 0.18 142);
+    --success-300: oklch(0.50 0.20 142);
+    --success-400: oklch(0.55 0.22 142);
+    --success-500: oklch(0.55 0.15 142);
+    --success-600: oklch(0.60 0.18 142);
+
+    /* Info Color Scale (Dark Mode) - Cyan/Teal (Hue 200) */
+    --info-100: oklch(0.40 0.15 200);
+    --info-200: oklch(0.45 0.18 200);
+    --info-300: oklch(0.50 0.20 200);
+    --info-400: oklch(0.55 0.22 200);
+    --info-500: oklch(0.65 0.15 200);
+    --info-600: oklch(0.70 0.18 200);
+
+    /* Semantic Colors - Dark Mode */
+    --semantic-accent: oklch(0.60 0.25 240);
+    --semantic-accent-light: oklch(0.70 0.20 240);
+    --semantic-action: oklch(0.65 0.25 240);
+    --semantic-action-light: oklch(0.75 0.22 240);
+    --semantic-danger: oklch(0.65 0.15 25);
+    --semantic-danger-light: oklch(0.75 0.12 25);
+    --semantic-warning: oklch(0.75 0.15 65);
+    --semantic-warning-light: oklch(0.80 0.12 65);
+    --semantic-success: oklch(0.55 0.15 142);
+    --semantic-success-light: oklch(0.65 0.12 142);
+    --semantic-info: oklch(0.65 0.15 200);
+    --semantic-info-light: oklch(0.75 0.12 200);
+  }
+
+  /* Apply border color globally */
+  * {
+    border-color: var(--border);
+  }
+}
+

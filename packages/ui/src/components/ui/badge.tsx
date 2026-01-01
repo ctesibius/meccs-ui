@@ -28,6 +28,7 @@ const badgeVariants = cva(
         outline: "",
         subtle: "ring-1 ring-inset",
         glow: "ring-1 ring-inset",
+        flat: "",
       },
     },
     compoundVariants: [
@@ -231,6 +232,95 @@ const badgeVariants = cva(
         variant: "outline",
         style: "glow",
         className: "bg-muted text-muted-foreground shadow-sm shadow-foreground/5 ring-border/20 border-transparent dark:shadow-foreground/10 dark:ring-border/30",
+      },
+      // Flat style variants (50% transparent background, no gradient, border with shadow and dark effect)
+      {
+        variant: "default",
+        style: "flat",
+        className: [
+          "border-primary bg-primary/50 text-primary-foreground",
+          "shadow-[0_1px_2px_0_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.05)_inset]",
+          "border-[color-mix(in_oklch,var(--primary)_80%,oklch(0_0_0))]",
+          "hover:bg-primary/60 hover:border-primary/90",
+          "focus:bg-primary/70 focus:border-primary focus:shadow-[0_1px_2px_0_rgba(0,0,0,0.15),0_0_0_1px_rgba(0,0,0,0.1)_inset,0_0_0_0.2rem_color-mix(in_oklch,var(--primary)_50%,transparent)]",
+        ].join(" "),
+      },
+      {
+        variant: "secondary",
+        style: "flat",
+        className: [
+          "border-secondary bg-secondary/50 text-secondary-foreground",
+          "shadow-[0_1px_2px_0_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.05)_inset]",
+          "border-[color-mix(in_oklch,var(--secondary)_80%,oklch(0_0_0))]",
+          "hover:bg-secondary/60 hover:border-secondary/90",
+          "focus:bg-secondary/70 focus:border-secondary focus:shadow-[0_1px_2px_0_rgba(0,0,0,0.15),0_0_0_1px_rgba(0,0,0,0.1)_inset,0_0_0_0.2rem_color-mix(in_oklch,var(--secondary)_50%,transparent)]",
+        ].join(" "),
+      },
+      {
+        variant: "destructive",
+        style: "flat",
+        className: [
+          "border-destructive bg-destructive/50 text-destructive-foreground",
+          "shadow-[0_1px_2px_0_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.05)_inset]",
+          "border-[color-mix(in_oklch,var(--destructive)_80%,oklch(0_0_0))]",
+          "hover:bg-destructive/60 hover:border-destructive/90",
+          "focus:bg-destructive/70 focus:border-destructive focus:shadow-[0_1px_2px_0_rgba(0,0,0,0.15),0_0_0_1px_rgba(0,0,0,0.1)_inset,0_0_0_0.2rem_color-mix(in_oklch,var(--destructive)_50%,transparent)]",
+        ].join(" "),
+      },
+      {
+        variant: "success",
+        style: "flat",
+        className: [
+          "border-success bg-success/50 text-success-foreground",
+          "shadow-[0_1px_2px_0_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.05)_inset]",
+          "border-[color-mix(in_oklch,var(--success)_80%,oklch(0_0_0))]",
+          "hover:bg-success/60 hover:border-success/90",
+          "focus:bg-success/70 focus:border-success focus:shadow-[0_1px_2px_0_rgba(0,0,0,0.15),0_0_0_1px_rgba(0,0,0,0.1)_inset,0_0_0_0.2rem_color-mix(in_oklch,var(--success)_50%,transparent)]",
+        ].join(" "),
+      },
+      {
+        variant: "warning",
+        style: "flat",
+        className: [
+          "border-warning bg-warning/50 text-warning-foreground",
+          "shadow-[0_1px_2px_0_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.05)_inset]",
+          "border-[color-mix(in_oklch,var(--warning)_80%,oklch(0_0_0))]",
+          "hover:bg-warning/60 hover:border-warning/90",
+          "focus:bg-warning/70 focus:border-warning focus:shadow-[0_1px_2px_0_rgba(0,0,0,0.15),0_0_0_1px_rgba(0,0,0,0.1)_inset,0_0_0_0.2rem_color-mix(in_oklch,var(--warning)_50%,transparent)]",
+        ].join(" "),
+      },
+      {
+        variant: "info",
+        style: "flat",
+        className: [
+          "border-info bg-info/50 text-info-foreground",
+          "shadow-[0_1px_2px_0_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.05)_inset]",
+          "border-[color-mix(in_oklch,var(--info)_80%,oklch(0_0_0))]",
+          "hover:bg-info/60 hover:border-info/90",
+          "focus:bg-info/70 focus:border-info focus:shadow-[0_1px_2px_0_rgba(0,0,0,0.15),0_0_0_1px_rgba(0,0,0,0.1)_inset,0_0_0_0.2rem_color-mix(in_oklch,var(--info)_50%,transparent)]",
+        ].join(" "),
+      },
+      {
+        variant: "accent",
+        style: "flat",
+        className: [
+          "border-accent bg-accent/50 text-accent-foreground",
+          "shadow-[0_1px_2px_0_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.05)_inset]",
+          "border-[color-mix(in_oklch,var(--accent)_80%,oklch(0_0_0))]",
+          "hover:bg-accent/60 hover:border-accent/90",
+          "focus:bg-accent/70 focus:border-accent focus:shadow-[0_1px_2px_0_rgba(0,0,0,0.15),0_0_0_1px_rgba(0,0,0,0.1)_inset,0_0_0_0.2rem_color-mix(in_oklch,var(--accent)_50%,transparent)]",
+        ].join(" "),
+      },
+      {
+        variant: "outline",
+        style: "flat",
+        className: [
+          "border-border bg-muted/50 text-foreground",
+          "shadow-[0_1px_2px_0_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.05)_inset]",
+          "border-[color-mix(in_oklch,var(--border)_80%,oklch(0_0_0))]",
+          "hover:bg-muted/60 hover:border-border",
+          "focus:bg-muted/70 focus:border-border focus:shadow-[0_1px_2px_0_rgba(0,0,0,0.15),0_0_0_1px_rgba(0,0,0,0.1)_inset,0_0_0_0.2rem_color-mix(in_oklch,var(--border)_50%,transparent)]",
+        ].join(" "),
       },
     ],
     defaultVariants: {

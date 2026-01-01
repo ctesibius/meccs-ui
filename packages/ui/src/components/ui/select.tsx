@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useState, createContext, useContext, useMemo } from "react";
-import { Check, ChevronDown, Search, X } from "lucide-react";
+import * as SelectPrimitive from "@radix-ui/react-select";
+import { Check, ChevronDown, ChevronUp, Search, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
@@ -110,6 +111,31 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
       );
     }, [searchable, options, searchValue]);
 
+    // For single selection without search/multiple/options, use Radix Select for better accessibility
+    // But we still need to provide context for SelectValue to work
+    const useRadix = !multiple && !searchable && !options;
+
+    if (useRadix) {
+      return (
+        <SelectPrimitive.Root
+          value={currentValue as string}
+          defaultValue={defaultValue as string}
+          onValueChange={(val) => {
+            if (!isControlled) {
+              setInternalValue(val);
+            }
+            onValueChange?.(val);
+          }}
+          open={isOpen}
+          onOpenChange={handleOpenChange}
+          disabled={disabled}
+        >
+          <div ref={ref} className={cn("relative", className)} {...props} />
+        </SelectPrimitive.Root>
+      );
+    }
+
+    // For multiple selection or searchable, use custom Popover-based implementation
     return (
       <Popover open={isOpen} onOpenChange={handleOpenChange}>
         <SelectContext.Provider value={{
@@ -136,15 +162,39 @@ Select.displayName = "Select";
 
 interface SelectTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   asChild?: boolean;
+  size?: "sm" | "default";
 }
 
 const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
-  ({ className, children, asChild = false, disabled, ...props }, ref) => {
+  ({ className, children, asChild = false, disabled, size = "default", ...props }, ref) => {
     const context = useContext(SelectContext);
+
+    // If using Radix Select (single, no search, no options prop)
     if (!context) {
-      throw new Error("SelectTrigger must be used within a Select");
+      return (
+        <SelectPrimitive.Trigger
+          ref={ref as any}
+          className={cn(
+            "flex h-auto min-h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-all duration-200",
+            "ring-offset-background data-[placeholder]:text-muted-foreground",
+            "focus:border-ring focus:ring-2 focus:ring-ring/50 focus:ring-offset-2",
+            "disabled:cursor-not-allowed disabled:opacity-50",
+            "[&>span]:line-clamp-1",
+            size === "sm" && "min-h-8 px-2 py-1.5 text-xs",
+            className
+          )}
+          disabled={disabled}
+          {...(props as any)}
+        >
+          {children}
+          <SelectPrimitive.Icon asChild>
+            <ChevronDown className="h-4 w-4 shrink-0 opacity-50 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+          </SelectPrimitive.Icon>
+        </SelectPrimitive.Trigger>
+      );
     }
 
+    // Custom Popover-based implementation
     const combinedRef = React.useMemo(() => {
       return (node: HTMLButtonElement | null) => {
         context.triggerRef.current = node as HTMLElement;
@@ -164,7 +214,12 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
           ref={combinedRef}
           type="button"
           className={cn(
-            "flex h-auto min-h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-transparent px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-all duration-200 focus:border-ring focus:ring-2 focus:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-auto min-h-9 w-full items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none transition-all duration-200",
+            "ring-offset-background placeholder:text-muted-foreground",
+            "focus:border-ring focus:ring-2 focus:ring-ring/50 focus:ring-offset-2",
+            "disabled:cursor-not-allowed disabled:opacity-50",
+            "[&>span]:line-clamp-1",
+            size === "sm" && "min-h-8 px-2 py-1.5 text-xs",
             context.multiple && "py-1.5",
             className
           )}
@@ -180,6 +235,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
               "shrink-0 transition-transform duration-200 opacity-50",
               isOpen && "rotate-180"
             )}
+            aria-hidden="true"
           />
         </button>
       </PopoverTrigger>
@@ -195,8 +251,21 @@ interface SelectValueProps extends React.HTMLAttributes<HTMLSpanElement> {
 const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
   ({ className, placeholder, ...props }, ref) => {
     const context = useContext(SelectContext);
+
+    // If using Radix Select
     if (!context) {
-      throw new Error("SelectValue must be used within a Select");
+      return (
+        <SelectPrimitive.Value
+          ref={ref as any}
+          className={cn(
+            "flex items-center gap-2 truncate",
+            "data-[placeholder]:text-muted-foreground",
+            className
+          )}
+          placeholder={placeholder}
+          {...(props as any)}
+        />
+      );
     }
 
     // Handle multiple mode
@@ -222,7 +291,7 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
 
       if (selectedOptions.length <= maxDisplay) {
         return (
-          <div ref={ref} className={cn("flex flex-wrap gap-1 flex-1 min-w-0 overflow-hidden", className)} {...props}>
+          <div ref={ref as any} className={cn("flex flex-wrap gap-1 flex-1 min-w-0 overflow-hidden", className)} {...props}>
             {selectedOptions.map((option) => (
               <Badge
                 key={option.value}
@@ -288,6 +357,8 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
         displayValue = selectedOption.label;
       }
     }
+    // Check if children are provided (for composable API)
+    const finalDisplayValue = props.children ? props.children : displayValue;
 
     return (
       <span
@@ -296,12 +367,11 @@ const SelectValue = React.forwardRef<HTMLSpanElement, SelectValueProps>(
           "flex items-center gap-2 truncate",
           !context.value && "text-muted-foreground",
           className,
-          // Apply font-semibold after className to ensure it's not overridden
           context.value && "font-semibold"
         )}
         {...props}
       >
-        {displayValue}
+        {finalDisplayValue}
       </span>
     );
   }
@@ -313,18 +383,49 @@ interface SelectContentProps extends React.HTMLAttributes<HTMLDivElement> {
   emptyText?: string;
   /**
    * Whether to automatically match the trigger width. Defaults to true.
-   * Set to false to use custom width via style prop or className.
    */
   matchTriggerWidth?: boolean;
+  position?: "popper" | "item-aligned";
 }
 
 const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
-  ({ className, children, searchPlaceholder, emptyText, style, matchTriggerWidth = true, ...props }, ref) => {
+  ({ className, children, searchPlaceholder, emptyText, style, matchTriggerWidth = true, position = "popper", ...props }, ref) => {
     const context = useContext(SelectContext);
+
+    // If using Radix Select
     if (!context) {
-      throw new Error("SelectContent must be used within a Select");
+      return (
+        <SelectPrimitive.Portal>
+          <SelectPrimitive.Content
+            ref={ref as any}
+            position={position}
+        className={cn(
+          "relative z-50 max-h-[--radix-select-content-available-height] min-w-[8rem] overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md",
+          "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+          position === "popper" &&
+            "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
+          "origin-[--radix-select-content-transform-origin]",
+          className
+        )}
+            {...(props as any)}
+          >
+            <SelectScrollUpButton />
+            <SelectPrimitive.Viewport
+              className={cn(
+                "p-1",
+                position === "popper" &&
+                  "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]"
+              )}
+            >
+              {children}
+            </SelectPrimitive.Viewport>
+            <SelectScrollDownButton />
+          </SelectPrimitive.Content>
+        </SelectPrimitive.Portal>
+      );
     }
 
+    // Custom Popover-based implementation
     const [triggerWidth, setTriggerWidth] = React.useState<number | undefined>(undefined);
 
     React.useEffect(() => {
@@ -339,13 +440,10 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
       }
     }, [context.open, context.triggerRef, matchTriggerWidth]);
 
-    // Merge width style with any existing style prop
-    // Only apply trigger width if matchTriggerWidth is true and no width is provided in style
     const mergedStyle = React.useMemo(() => {
       const hasCustomWidth = style?.width !== undefined;
       return {
         ...style,
-        // Only apply trigger width if enabled and no custom width is provided
         ...(matchTriggerWidth && !hasCustomWidth && triggerWidth !== undefined && { width: `${triggerWidth}px` }),
       };
     }, [style, triggerWidth, matchTriggerWidth]);
@@ -363,16 +461,22 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
         style={mergedStyle}
         {...props}
       >
+        <SelectScrollUpButton />
         {context.searchable && (
-          <div className="flex items-center border-b px-3">
+          <div className="flex items-center border-b border-border px-3 py-2">
             <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
             <input
               type="text"
               value={context.searchValue}
               onChange={(e) => context.onSearchChange(e.target.value)}
               placeholder={searchPlaceholder || "Search..."}
-              className="flex h-9 w-full rounded-md bg-transparent py-2 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-8 w-full rounded-md bg-transparent py-1 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
               autoFocus
+              onKeyDown={(e) => {
+                if (e.key !== "Escape") {
+                  e.stopPropagation();
+                }
+              }}
             />
           </div>
         )}
@@ -382,6 +486,7 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
             {emptyText || "No option found."}
           </div>
         )}
+        <SelectScrollDownButton />
       </PopoverContent>
     );
   }
@@ -395,10 +500,32 @@ interface SelectItemProps extends React.HTMLAttributes<HTMLDivElement> {
 const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
   ({ className, children, value, ...props }, ref) => {
     const context = useContext(SelectContext);
+
+    // If using Radix Select
     if (!context) {
-      throw new Error("SelectItem must be used within a Select");
+      return (
+        <SelectPrimitive.Item
+          ref={ref as any}
+          value={value}
+          className={cn(
+            "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pr-8 pl-2 text-sm outline-none transition-colors menu-item-hover",
+            "focus:bg-accent focus:text-accent-foreground",
+            "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+            className
+          )}
+          {...(props as any)}
+        >
+          <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+            <SelectPrimitive.ItemIndicator>
+              <Check className="h-4 w-4 transition-all duration-200" />
+            </SelectPrimitive.ItemIndicator>
+          </span>
+          <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+        </SelectPrimitive.Item>
+      );
     }
 
+    // Custom implementation
     const isSelected = context.multiple
       ? Array.isArray(context.value) && context.value.includes(value)
       : context.value === value;
@@ -486,43 +613,167 @@ SelectItem.displayName = "SelectItem";
 interface SelectLabelProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 const SelectLabel = React.forwardRef<HTMLDivElement, SelectLabelProps>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        "py-1.5 pl-2 pr-2 text-xs font-medium text-muted-foreground",
-        className
-      )}
-      {...props}
-    />
-  )
+  ({ className, ...props }, ref) => {
+    const context = useContext(SelectContext);
+
+    // If using Radix Select
+    if (!context) {
+      return (
+        <SelectPrimitive.Label
+          ref={ref as any}
+          className={cn(
+            "py-1.5 px-2 text-xs font-medium text-muted-foreground",
+            className
+          )}
+          {...(props as any)}
+        />
+      );
+    }
+
+    // Custom implementation
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "py-1.5 px-2 text-xs font-medium text-muted-foreground",
+          className
+        )}
+        {...props}
+      />
+    );
+  }
 );
 SelectLabel.displayName = "SelectLabel";
 
 interface SelectGroupProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 const SelectGroup = React.forwardRef<HTMLDivElement, SelectGroupProps>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("py-1", className)} {...props} />
-  )
+  ({ className, ...props }, ref) => {
+    const context = useContext(SelectContext);
+
+    // If using Radix Select
+    if (!context) {
+      return (
+        <SelectPrimitive.Group
+          ref={ref as any}
+          className={cn("py-1", className)}
+          {...(props as any)}
+        />
+      );
+    }
+
+    // Custom implementation
+    return (
+      <div ref={ref} className={cn("py-1", className)} {...props} />
+    );
+  }
 );
 SelectGroup.displayName = "SelectGroup";
 
 interface SelectSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 const SelectSeparator = React.forwardRef<HTMLDivElement, SelectSeparatorProps>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
-      {...props}
-    />
-  )
+  ({ className, ...props }, ref) => {
+    const context = useContext(SelectContext);
+
+    // If using Radix Select
+    if (!context) {
+      return (
+        <SelectPrimitive.Separator
+          ref={ref as any}
+          className={cn("-mx-1 my-1 h-px bg-border", className)}
+          {...(props as any)}
+        />
+      );
+    }
+
+    // Custom implementation
+    return (
+      <div
+        ref={ref}
+        className={cn("-mx-1 my-1 h-px bg-border", className)}
+        {...props}
+      />
+    );
+  }
 );
 SelectSeparator.displayName = "SelectSeparator";
 
-const SelectScrollUpButton = () => null;
-const SelectScrollDownButton = () => null;
+const SelectScrollUpButton = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => {
+  const context = useContext(SelectContext);
+
+  // If using Radix Select
+  if (!context) {
+    return (
+      <SelectPrimitive.ScrollUpButton
+        ref={ref as any}
+        className={cn(
+          "flex cursor-default items-center justify-center py-1",
+          className
+        )}
+        {...(props as any)}
+      >
+        <ChevronUp className="h-4 w-4" />
+      </SelectPrimitive.ScrollUpButton>
+    );
+  }
+
+  // Custom implementation - show only when scrollable
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "flex cursor-default items-center justify-center py-1",
+        className
+      )}
+      {...props}
+    >
+      <ChevronUp className="h-4 w-4" />
+    </div>
+  );
+});
+SelectScrollUpButton.displayName = "SelectScrollUpButton";
+
+const SelectScrollDownButton = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => {
+  const context = useContext(SelectContext);
+
+  // If using Radix Select
+  if (!context) {
+    return (
+      <SelectPrimitive.ScrollDownButton
+        ref={ref as any}
+        className={cn(
+          "flex cursor-default items-center justify-center py-1",
+          className
+        )}
+        {...(props as any)}
+      >
+        <ChevronDown className="h-4 w-4" />
+      </SelectPrimitive.ScrollDownButton>
+    );
+  }
+
+  // Custom implementation - show only when scrollable
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "flex cursor-default items-center justify-center py-1",
+        className
+      )}
+      {...props}
+    >
+      <ChevronDown className="h-4 w-4" />
+    </div>
+  );
+});
+SelectScrollDownButton.displayName = "SelectScrollDownButton";
 
 // Helper component to render options array when using declarative API
 const SelectOptions = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(

@@ -11,16 +11,39 @@ const meta = {
         component: 'An accordion component with multiple variants, single/multiple modes, and tree support.',
       },
     },
+    designTokens: {
+      colors: ['--background', '--foreground', '--border', '--muted', '--muted-foreground', '--primary', '--accent'],
+      spacing: ['--spacing-2', '--spacing-4'],
+      typography: ['--font-size-sm', '--font-weight-medium'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/accordion.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
   argTypes: {
     variant: {
       control: 'select',
       options: ['default', 'ghost', 'contained', 'flat', 'divider', 'tree'],
+      description: 'Accordion variant style',
     },
     type: {
       control: 'select',
       options: ['single', 'multiple'],
+      description: 'Single or multiple item selection mode',
+    },
+    defaultValue: {
+      control: 'text',
+      description: 'Default value for single type, or array for multiple type',
+    },
+    collapsible: {
+      control: 'boolean',
+      description: 'Whether items can be collapsed (only for single type)',
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Whether the accordion is disabled',
     },
   },
 } satisfies Meta<typeof Accordion>;
@@ -29,8 +52,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => (
-    <Accordion type="single" collapsible className="w-full">
+  args: {
+    type: 'single',
+    collapsible: true,
+    variant: 'default',
+  },
+  render: (args) => (
+    <Accordion {...args} className="w-full">
       <AccordionItem value="item-1">
         <AccordionTrigger>Is it accessible?</AccordionTrigger>
         <AccordionContent>

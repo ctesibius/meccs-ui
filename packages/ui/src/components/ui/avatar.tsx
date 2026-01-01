@@ -127,4 +127,78 @@ const AvatarFallback = React.forwardRef<HTMLDivElement, AvatarFallbackProps>(
 );
 AvatarFallback.displayName = "AvatarFallback";
 
-export { Avatar, AvatarImage, AvatarFallback, avatarVariants };
+interface AvatarGroupItem {
+  src?: string;
+  alt?: string;
+  fallback: string;
+}
+
+interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+  avatars: AvatarGroupItem[];
+  maxCount?: number;
+  size?: "sm" | "default" | "lg";
+  variant?: "default" | "enhanced";
+  className?: string;
+}
+
+const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
+  ({ avatars, maxCount, size = "default", variant = "default", className, ...props }, ref) => {
+    const displayCount = maxCount ? Math.min(avatars.length, maxCount) : avatars.length;
+    const remainingCount = maxCount && avatars.length > maxCount ? avatars.length - maxCount : 0;
+    const avatarsToShow = avatars.slice(0, displayCount);
+
+    const sizeClasses = {
+      sm: "h-6 w-6 border-[1.5px] -ml-1.5 first:ml-0",
+      default: "h-10 w-10 border-2 -ml-2 first:ml-0",
+      lg: "h-14 w-14 border-2 -ml-2 first:ml-0",
+    };
+
+    const textSizeClasses = {
+      sm: "text-[10px]",
+      default: "text-xs",
+      lg: "text-sm",
+    };
+
+    return (
+      <div
+        ref={ref}
+        className={cn("flex items-center", className)}
+        {...props}
+      >
+        {avatarsToShow.map((avatar, index) => (
+          <Avatar
+            key={index}
+            size={size}
+            variant={variant}
+            className={cn(
+              sizeClasses[size],
+              "border-background"
+            )}
+          >
+            {avatar.src && (
+              <AvatarImage src={avatar.src} alt={avatar.alt || avatar.fallback} />
+            )}
+            <AvatarFallback>{avatar.fallback}</AvatarFallback>
+          </Avatar>
+        ))}
+        {remainingCount > 0 && (
+          <Avatar
+            size={size}
+            variant={variant}
+            className={cn(
+              sizeClasses[size],
+              "border-background bg-muted"
+            )}
+          >
+            <AvatarFallback className={cn(textSizeClasses[size], "font-semibold")}>
+              +{remainingCount}
+            </AvatarFallback>
+          </Avatar>
+        )}
+      </div>
+    );
+  }
+);
+AvatarGroup.displayName = "AvatarGroup";
+
+export { Avatar, AvatarImage, AvatarFallback, AvatarGroup, avatarVariants };

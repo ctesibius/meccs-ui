@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { LineChart, LineChartConfig } from '@/components/ui/line-chart';
+import { LineChart } from '@/components/ui/line-chart';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { mockLineChartData, mockLineChartConfig } from '@/stories/mockdata';
 
 const meta = {
   title: 'Design System/Chart/LineChart',
@@ -12,6 +13,14 @@ const meta = {
         component: 'A line chart component for displaying data trends over time.',
       },
     },
+    designTokens: {
+      colors: ['--chart-1', '--chart-2', '--background', '--foreground', '--border'],
+      spacing: ['--spacing-2', '--spacing-4'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/line-chart.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
 } satisfies Meta<typeof LineChart>;
@@ -19,30 +28,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const chartData = [
-  { month: 'January', desktop: 186, mobile: 80 },
-  { month: 'February', desktop: 305, mobile: 200 },
-  { month: 'March', desktop: 237, mobile: 120 },
-  { month: 'April', desktop: 273, mobile: 190 },
-  { month: 'May', desktop: 209, mobile: 130 },
-  { month: 'June', desktop: 214, mobile: 140 },
-];
-
-const chartConfig: LineChartConfig = {
-  desktop: {
-    label: 'Desktop',
-    color: 'hsl(var(--chart-1))',
-  },
-  mobile: {
-    label: 'Mobile',
-    color: 'hsl(var(--chart-2))',
-  },
-};
-
 export const Default: Story = {
   render: () => (
-    <ChartContainer config={chartConfig} className="h-[300px] w-full">
-      <LineChart data={chartData}>
+    <ChartContainer config={mockLineChartConfig} className="h-[300px] w-full">
+      <LineChart data={mockLineChartData}>
         <ChartTooltip content={<ChartTooltipContent />} />
       </LineChart>
     </ChartContainer>
@@ -51,8 +40,8 @@ export const Default: Story = {
 
 export const WithDots: Story = {
   render: () => (
-    <ChartContainer config={chartConfig} className="h-[300px] w-full">
-      <LineChart data={chartData} showDots>
+    <ChartContainer config={mockLineChartConfig} className="h-[300px] w-full">
+      <LineChart data={mockLineChartData} showDots>
         <ChartTooltip content={<ChartTooltipContent />} />
       </LineChart>
     </ChartContainer>
@@ -61,8 +50,8 @@ export const WithDots: Story = {
 
 export const Curved: Story = {
   render: () => (
-    <ChartContainer config={chartConfig} className="h-[300px] w-full">
-      <LineChart data={chartData} curve="natural">
+    <ChartContainer config={mockLineChartConfig} className="h-[300px] w-full">
+      <LineChart data={mockLineChartData} curve="natural">
         <ChartTooltip content={<ChartTooltipContent />} />
       </LineChart>
     </ChartContainer>

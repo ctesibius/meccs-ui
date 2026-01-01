@@ -12,19 +12,42 @@ const meta = {
         component: 'A slider component with default, neon, and rating variants. Supports horizontal and vertical orientations.',
       },
     },
+    designTokens: {
+      colors: ['--primary', '--primary-foreground', '--background', '--foreground', '--border', '--muted-foreground'],
+      spacing: ['--spacing-2', '--spacing-4'],
+    },
+    sourceCode: {
+      component: 'packages/ui/src/components/ui/slider.tsx',
+      styles: 'packages/ui/src/styles/index.css',
+    },
   },
   tags: ['autodocs'],
   argTypes: {
     variant: {
       control: 'select',
       options: ['default', 'neon', 'rating'],
+      description: 'Slider variant style',
     },
     orientation: {
       control: 'select',
       options: ['horizontal', 'vertical'],
+      description: 'Slider orientation',
     },
     disabled: {
       control: 'boolean',
+      description: 'Whether the slider is disabled',
+    },
+    min: {
+      control: 'number',
+      description: 'Minimum value',
+    },
+    max: {
+      control: 'number',
+      description: 'Maximum value',
+    },
+    step: {
+      control: 'number',
+      description: 'Step increment',
     },
   },
 } satisfies Meta<typeof Slider>;
@@ -33,10 +56,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: () => (
+  args: {
+    variant: 'default',
+    orientation: 'horizontal',
+    disabled: false,
+    min: 0,
+    max: 100,
+    step: 1,
+    defaultValue: [50],
+  },
+  render: (args) => (
     <div className="w-[350px] space-y-2">
       <Label>Volume</Label>
-      <Slider defaultValue={[50]} max={100} />
+      <Slider {...args} />
     </div>
   ),
 };

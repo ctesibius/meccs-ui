@@ -93,7 +93,7 @@ const inputFloatingStyles = `
 
 interface InputProps extends Omit<React.ComponentProps<"input">, "size"> {
   size?: "sm" | "default" | "lg";
-  label: string;
+  label?: string;
   required?: boolean;
   error?: boolean;
   helperText?: string;
@@ -154,7 +154,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           data-slot="input"
-          aria-labelledby={labelId}
+          aria-labelledby={label ? labelId : undefined}
           placeholder={inputPlaceholder}
           aria-invalid={error}
           aria-describedby={helperTextId}
@@ -183,33 +183,35 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             props.type === "search" &&
               "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",
             props.type === "file" &&
-              "text-muted-foreground file:me-3 file:rounded-md file:border file:border-input file:bg-background file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-foreground file:shadow-xs file:transition-colors file:hover:bg-accent file:cursor-pointer disabled:file:cursor-not-allowed"
+              "text-muted-foreground file:me-3 file:rounded-md file:border file:border-input file:bg-background file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-foreground file:shadow-xs file:transition-colors file:hover:bg-accent file:cursor-pointer"
           )}
           {...props}
         />
-        <label
-          id={labelId}
-          htmlFor={inputId}
-          className={cn(
-            "input-floating-label",
-            "absolute left-3 pointer-events-none transition-all duration-200 ease-in-out",
-            "text-sm text-muted-foreground",
-            "z-20",
-            // Size variants for base state
-            inputSize === "sm" && "text-xs",
-            inputSize === "lg" && "text-base",
-            // Error state (will be handled by CSS)
-            (error || props["aria-invalid"]) && "input-floating-label-error"
-          )}
-          data-size={inputSize}
-        >
-          {label}
-          {required && (
-            <span className="text-destructive ml-0.5" aria-label="required">
-              *
-            </span>
-          )}
-        </label>
+        {label && (
+          <label
+            id={labelId}
+            htmlFor={inputId}
+            className={cn(
+              "input-floating-label",
+              "absolute left-3 pointer-events-none transition-all duration-200 ease-in-out",
+              "text-sm text-muted-foreground",
+              "z-20",
+              // Size variants for base state
+              inputSize === "sm" && "text-xs",
+              inputSize === "lg" && "text-base",
+              // Error state (will be handled by CSS)
+              (error || props["aria-invalid"]) && "input-floating-label-error"
+            )}
+            data-size={inputSize}
+          >
+            {label}
+            {required && (
+              <span className="text-destructive ml-0.5" aria-label="required">
+                *
+              </span>
+            )}
+          </label>
+        )}
       </span>
       {helperText && (
         <p
