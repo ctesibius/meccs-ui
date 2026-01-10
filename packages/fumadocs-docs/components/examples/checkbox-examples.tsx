@@ -7,16 +7,13 @@ export function BasicCheckbox() {
   const [checked, setChecked] = useState(false);
 
   return (
-    <div className="flex items-center space-x-2">
-      <Checkbox
-        id="basic"
-        checked={checked}
-        onCheckedChange={(checked) => setChecked(checked === true)}
-      />
-      <label htmlFor="basic" className="text-sm font-medium">
-        Accept terms and conditions
-      </label>
-    </div>
+    <Checkbox
+      id="basic"
+      checked={checked}
+      onCheckedChange={(checked) => setChecked(checked === true)}
+    >
+      Accept terms and conditions
+    </Checkbox>
   );
 }
 
@@ -28,22 +25,21 @@ export function CheckboxVariants() {
     <div className="space-y-6">
       <div className="space-y-3">
         <h4 className="text-sm font-medium">Square Variant (Default)</h4>
-        <div className="flex items-center space-x-2">
-          <Checkbox
-            variant="square"
-            id="square"
-            checked={squareChecked}
-            onCheckedChange={(checked) => setSquareChecked(checked === true)}
-          />
-          <label htmlFor="square" className="text-sm">
+        <Checkbox
+          variant="square"
+          id="square"
+          checked={squareChecked}
+          onCheckedChange={(checked) => setSquareChecked(checked === true)}
+        >
+          <span className="text-sm">
             Square checkbox ({squareChecked ? 'Checked' : 'Unchecked'})
-          </label>
-        </div>
+          </span>
+        </Checkbox>
       </div>
 
       <div className="space-y-3">
         <h4 className="text-sm font-medium">Round Variant</h4>
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center gap-2">
           <Checkbox
             variant="round"
             id="round"
@@ -62,22 +58,18 @@ export function CheckboxVariants() {
 export function CheckboxStates() {
   return (
     <div className="space-y-3">
-      <div className="flex items-center space-x-2">
-        <Checkbox id="default" defaultChecked />
-        <label htmlFor="default" className="text-sm">Default checked</label>
-      </div>
-      <div className="flex items-center space-x-2">
-        <Checkbox id="unchecked" />
-        <label htmlFor="unchecked" className="text-sm">Unchecked</label>
-      </div>
-      <div className="flex items-center space-x-2">
-        <Checkbox id="disabled" disabled />
-        <label htmlFor="disabled" className="text-sm text-muted-foreground">Disabled</label>
-      </div>
-      <div className="flex items-center space-x-2">
-        <Checkbox id="disabled-checked" disabled defaultChecked />
-        <label htmlFor="disabled-checked" className="text-sm text-muted-foreground">Disabled checked</label>
-      </div>
+      <Checkbox id="default" defaultChecked>
+        <span className="text-sm">Default checked</span>
+      </Checkbox>
+      <Checkbox id="unchecked">
+        <span className="text-sm">Unchecked</span>
+      </Checkbox>
+      <Checkbox id="disabled" disabled>
+        <span className="text-sm text-muted-foreground">Disabled</span>
+      </Checkbox>
+      <Checkbox id="disabled-checked" disabled defaultChecked>
+        <span className="text-sm text-muted-foreground">Disabled checked</span>
+      </Checkbox>
     </div>
   );
 }

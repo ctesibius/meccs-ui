@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
+import '@/nqui.css';
 
 interface PreviewProps {
   children: ReactNode;
@@ -11,8 +12,8 @@ interface PreviewProps {
 
 /**
  * Preview component that displays live component examples
- * Styles from @nqlib/nqui are globally available via globals.css
- * Matches fumadocs-dev pattern - simple wrapper without CSS isolation
+ * Uses nqui.css for nqui component styling in previews
+ * This ensures showcase components display accurately with their own library styles
  */
 export function Preview({ children, title, description, className }: PreviewProps) {
   return (

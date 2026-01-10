@@ -1,7 +1,8 @@
 'use client';
 
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
 import { CopyButton } from './copy-button';
+import '@/nqui.css';
 
 interface PreviewWithCodeHighlightedProps {
   code: string;
@@ -14,6 +15,8 @@ interface PreviewWithCodeHighlightedProps {
 
 /**
  * Client component that renders highlighted code with card styling
+ * Uses nqui.css for nqui component styling in previews
+ * This ensures showcase components display accurately with their own library styles
  * Matches fumadocs card style with syntax highlighting and line numbers
  */
 export function PreviewWithCodeHighlighted({
@@ -24,6 +27,67 @@ export function PreviewWithCodeHighlighted({
   description,
   language,
 }: PreviewWithCodeHighlightedProps) {
+  const previewRef = useRef<HTMLDivElement>(null);
+
+  // #region agent log
+  useEffect(() => {
+    if (!previewRef.current) return;
+    
+    const checkStyles = () => {
+      const root = document.documentElement;
+      const computed = getComputedStyle(root);
+      
+      // Check CSS variables
+      const primary = computed.getPropertyValue('--primary');
+      const primary500 = computed.getPropertyValue('--primary-500');
+      
+      // Check if sliding indicator classes exist
+      const slidingIndicator = document.querySelector('.sliding-indicator-target');
+      const slidingIndicatorStyles = slidingIndicator ? getComputedStyle(slidingIndicator as Element) : null;
+      
+      // Check for animation styles
+      const hasTransition = slidingIndicatorStyles?.transition || 'none';
+      const hasTransform = slidingIndicatorStyles?.transform || 'none';
+      
+      // Check if nqui.css is loaded by checking for specific classes
+      const testEl = document.createElement('div');
+      testEl.className = 'cn-toast';
+      document.body.appendChild(testEl);
+      const testStyles = getComputedStyle(testEl);
+      const hasToastStyles = testStyles.borderWidth !== '0px';
+      document.body.removeChild(testEl);
+      
+      fetch('http://127.0.0.1:7257/ingest/f9ce8329-64df-4128-bbf6-dc4b6e6d5306', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          location: 'preview-with-code-highlighted.tsx:useEffect',
+          message: 'CSS variable and style check',
+          data: {
+            hasPrimaryVar: !!primary,
+            primaryValue: primary,
+            hasPrimary500Var: !!primary500,
+            primary500Value: primary500,
+            hasSlidingIndicator: !!slidingIndicator,
+            hasTransition: hasTransition !== 'none',
+            transitionValue: hasTransition,
+            hasTransform: hasTransform !== 'none',
+            transformValue: hasTransform,
+            hasToastStyles,
+            hypothesisId: 'A'
+          },
+          timestamp: Date.now(),
+          sessionId: 'debug-session',
+          runId: 'run1'
+        })
+      }).catch(() => {});
+    };
+    
+    // Check after a short delay to ensure DOM is ready
+    setTimeout(checkStyles, 100);
+  }, [children]);
+  // #endregion agent log
+
   return (
     <div className="preview-with-code-wrapper">
       <div className="preview-section">
@@ -31,7 +95,10 @@ export function PreviewWithCodeHighlighted({
         {description && (
           <p className="text-xs text-muted-foreground mb-4">{description}</p>
         )}
-        <div className="rounded-lg bg-radial-[at_bottom] from-blue-500/20 p-4 border bg-origin-border border-primary/10 prose-no-margin dark:bg-black/20">
+        <div 
+          ref={previewRef}
+          className="rounded-lg bg-radial-[at_bottom] from-blue-500/20 p-4 border bg-origin-border border-primary/10 prose-no-margin dark:bg-black/20"
+        >
           {children}
         </div>
       </div>

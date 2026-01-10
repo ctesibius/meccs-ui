@@ -59,13 +59,14 @@ export function SandboxCodePreview({
   }, []);
 
   // Wrap code in a complete React component if it's just JSX
-  // Always ensure @nqlib/nqui/styles is imported for proper styling
+  // Note: nqui.css is imported globally in globals.css, but sandbox may need explicit import
+  // if running in an isolated environment
   const wrappedCode = useMemo(() => {
     const hasExport = code.includes('export default') || code.includes('export default function');
     const hasStylesImport = code.includes("@nqlib/nqui/styles") || code.includes("'@nqlib/nqui/styles'");
     
     if (hasExport) {
-      // If code already has export, just ensure styles are imported
+      // If code already has export, just ensure styles are imported (for isolated sandbox)
       if (!hasStylesImport && code.includes('@nqlib/nqui')) {
         // Add styles import after the first import statement
         const importMatch = code.match(/^import\s+.*from\s+['"]@nqlib\/nqui['"];?/m);
@@ -78,7 +79,7 @@ export function SandboxCodePreview({
       return code;
     }
     
-    // Wrap simple JSX in a component with styles import
+    // Wrap simple JSX in a component with styles import (for isolated sandbox)
     return `import { Button } from '@nqlib/nqui';
 import '@nqlib/nqui/styles';
 
