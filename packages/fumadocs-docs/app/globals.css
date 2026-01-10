@@ -2,6 +2,10 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
+/* Import @nqlib/nqui styles - MUST be imported AFTER fumadocs to ensure proper cascade */
+/* Tailwind will process @layer directives */
+@import '@nqlib/nqui/styles';
+
 @theme {
   /* meccs-ui Primary Blue - Light Mode */
   /* Override the neutral theme's monochrome primary with vibrant blue */
@@ -14,5 +18,132 @@
   /* Lighter blue for dark mode */
   --color-fd-primary: hsl(217.11 97.44% 54.12%);
   --color-fd-primary-foreground: hsl(0, 0%, 15%);
+}
+
+/* Ensure nqui EnhancedButton arbitrary values and states work correctly */
+/* Tailwind v4 may not generate CSS for arbitrary values from node_modules */
+/* Use both escaped class names and attribute selectors for maximum compatibility */
+@layer utilities {
+  /* Support arbitrary background-color values - use attribute selector as fallback */
+  button[class*="[background-color:var(--primary)]"],
+  .\[background-color\:var\(--primary\)\] {
+    background-color: var(--primary) !important;
+  }
+  button[class*="[background-color:var(--destructive)]"],
+  .\[background-color\:var\(--destructive\)\] {
+    background-color: var(--destructive) !important;
+  }
+  button[class*="[background-color:var(--secondary)]"],
+  .\[background-color\:var\(--secondary\)\] {
+    background-color: var(--secondary) !important;
+  }
+  button[class*="[background-color:var(--success)]"],
+  .\[background-color\:var\(--success\)\] {
+    background-color: var(--success) !important;
+  }
+  button[class*="[background-color:var(--warning)]"],
+  .\[background-color\:var\(--warning\)\] {
+    background-color: var(--warning) !important;
+  }
+  button[class*="[background-color:var(--info)]"],
+  .\[background-color\:var\(--info\)\] {
+    background-color: var(--info) !important;
+  }
+
+  /* Support arbitrary background-image values */
+  button[class*="[background-image:var(--button-gradient)]"],
+  .\[background-image\:var\(--button-gradient\)\] {
+    background-image: var(--button-gradient) !important;
+  }
+
+  /* Support arbitrary box-shadow values */
+  button[class*="[box-shadow:var(--button-shadow)]"],
+  .\[box-shadow\:var\(--button-shadow\)\] {
+    box-shadow: var(--button-shadow) !important;
+  }
+
+  /* Ensure active:bg-none works correctly (removes background-image) */
+  button.active\:bg-none:active,
+  button[class*="active:bg-none"]:active {
+    background-image: none !important;
+  }
+
+  /* Ensure active:scale-95 works */
+  button.active\:scale-95:active,
+  button[class*="active:scale-95"]:active {
+    transform: scale(0.95) !important;
+  }
+}
+
+/* Shiki syntax highlighting - Dark mode visibility fixes */
+.dark .shiki-code-block {
+  /* Don't override base color - let Shiki handle it, just ensure minimum visibility */
+  /* Remove the !important override to let Shiki's colors show through */
+}
+
+/* Force visibility of ALL syntax tokens in dark mode - override inline styles */
+.dark .shiki-code-block span[style] {
+  /* Override any dark/invisible colors with !important */
+  opacity: 1 !important;
+}
+
+/* Only override very dark colors (below threshold) - preserve Shiki's color scheme */
+.dark .shiki-code-block span[style*="rgb(80"],
+.dark .shiki-code-block span[style*="rgb(90"],
+.dark .shiki-code-block span[style*="rgb(100"],
+.dark .shiki-code-block span[style*="rgb(110"] {
+  /* Only override extremely dark colors, let others use Shiki's theme */
+  filter: brightness(2.0) !important;
+}
+
+/* Make punctuation, brackets, and operators white in dark mode - comprehensive */
+.dark .shiki-code-block span[style*="rgb(139"],
+.dark .shiki-code-block span[style*="rgb(150"],
+.dark .shiki-code-block span[style*="rgb(160"],
+.dark .shiki-code-block span[style*="rgb(170"],
+.dark .shiki-code-block span[style*="rgb(180"],
+.dark .shiki-code-block span[style*="rgb(128"],
+.dark .shiki-code-block span[style*="rgb(140"],
+.dark .shiki-code-block span[style*="rgb(145"],
+.dark .shiki-code-block span[style*="rgb(200"],
+.dark .shiki-code-block span[style*="rgb(210"],
+.dark .shiki-code-block span[style*="rgb(220"] {
+  /* Make punctuation/brackets white - override inline styles */
+  color: #ffffff !important;
+  filter: none !important;
+}
+
+/* Use attribute selector to override ANY inline color style for dark colors */
+.dark .shiki-code-block span[style*="color:rgb(12"],
+.dark .shiki-code-block span[style*="color:rgb(13"],
+.dark .shiki-code-block span[style*="color:rgb(14"],
+.dark .shiki-code-block span[style*="color:rgb(15"],
+.dark .shiki-code-block span[style*="color:rgb(16"],
+.dark .shiki-code-block span[style*="color:rgb(17"],
+.dark .shiki-code-block span[style*="color:rgb(18"],
+.dark .shiki-code-block span[style*="color:rgb(19"],
+.dark .shiki-code-block span[style*="color:rgb(20"],
+.dark .shiki-code-block span[style*="color:rgb(21"] {
+  color: #ffffff !important;
+  filter: none !important;
+}
+
+/* Force all spans to have minimum brightness in dark mode - but preserve colors */
+.dark .shiki-code-block span {
+  /* Use subtle filter to brighten dark colors while preserving color differentiation */
+  filter: brightness(1.2) saturate(1.1);
+}
+
+/* Make punctuation tokens white in dark mode */
+.dark .shiki-code-block .token.punctuation,
+.dark .shiki-code-block .token.operator,
+.dark .shiki-code-block .token.bracket {
+  color: #ffffff !important;
+  filter: none !important;
+}
+
+/* Ensure braces, brackets, and parentheses are visible */
+.dark .shiki-code-block {
+  /* Let Shiki's theme handle colors, we just brighten via filter */
 }
 

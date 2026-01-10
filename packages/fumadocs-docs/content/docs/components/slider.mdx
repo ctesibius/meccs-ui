@@ -1,0 +1,133 @@
+---
+title: Slider
+description: A range slider component for selecting numeric values
+preview: slider
+---
+
+import {
+  BasicSlider,
+  SliderRange,
+  SliderWithSteps,
+  SliderStates
+} from '@/components/examples/slider-examples';
+import { AutoPreviewWithCode } from '@/components/auto-preview-with-code';
+import { PreviewWithCode } from '@/components/preview-with-code';
+
+# Slider
+
+A range slider component built on Radix UI primitives for selecting numeric values. Supports single value and range selection.
+
+## Installation
+
+```bash
+npm install @nqlib/nqui
+```
+
+## Basic Usage
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/slider-examples"
+  componentName="BasicSlider"
+>
+  <BasicSlider />
+</AutoPreviewWithCode>
+
+## Range Selection
+
+Select a range of values with two thumbs:
+
+<PreviewWithCode
+  code={`import { Slider } from '@nqlib/nqui';
+import { useState } from 'react';
+
+export function SliderRange() {
+  const [value, setValue] = useState([25, 75]);
+
+  return (
+    <Slider
+      value={value}
+      onValueChange={setValue}
+      max={100}
+      step={1}
+    />
+  );
+}`}
+>
+  <SliderRange />
+</PreviewWithCode>
+
+## With Steps
+
+Control the step size for value increments:
+
+<PreviewWithCode
+  code={`import { Slider } from '@nqlib/nqui';
+import { useState } from 'react';
+
+export function SliderWithSteps() {
+  const [value, setValue] = useState([50]);
+
+  return (
+    <div className="space-y-4">
+      <Slider
+        value={value}
+        onValueChange={setValue}
+        max={100}
+        step={10}
+      />
+      <p className="text-sm text-muted-foreground">
+        Value: {value[0]} (step: 10)
+      </p>
+    </div>
+  );
+}`}
+>
+  <SliderWithSteps />
+</PreviewWithCode>
+
+## States
+
+<PreviewWithCode
+  code={`import { Slider } from '@nqlib/nqui';
+
+export function SliderStates() {
+  return (
+    <div className="space-y-4">
+      <div>
+        <Slider defaultValue={[50]} max={100} />
+        <p className="text-xs text-muted-foreground mt-2">Default slider</p>
+      </div>
+      <div>
+        <Slider defaultValue={[50]} max={100} disabled />
+        <p className="text-xs text-muted-foreground mt-2">Disabled slider</p>
+      </div>
+    </div>
+  );
+}`}
+>
+  <SliderStates />
+</PreviewWithCode>
+
+## API Reference
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `number[]` | - | Controlled value(s) |
+| `defaultValue` | `number[]` | - | Uncontrolled default value(s) |
+| `onValueChange` | `(value: number[]) => void` | - | Value change handler |
+| `min` | `number` | `0` | Minimum value |
+| `max` | `number` | `100` | Maximum value |
+| `step` | `number` | `1` | Step size for value increments |
+| `disabled` | `boolean` | `false` | Whether the slider is disabled |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Slider orientation |
+| `className` | `string` | - | Additional CSS classes |
+
+### Features
+
+- **Single or range**: Support for single value or range selection
+- **Accessibility**: Full keyboard navigation and screen reader support
+- **Smooth interaction**: Touch and mouse support
+- **Theme-aware**: Automatically adapts to light/dark themes
+- **Customizable**: Full control over min, max, and step values

@@ -1,0 +1,126 @@
+---
+title: Input
+description: A versatile text input component for forms
+preview: input
+---
+
+import {
+  BasicInput,
+  InputTypes,
+  InputStates,
+  InputSizes
+} from '@/components/examples/input-examples';
+import { AutoPreviewWithCode } from '@/components/auto-preview-with-code';
+import { PreviewWithCode } from '@/components/preview-with-code';
+
+# Input
+
+A versatile text input component for collecting user input in forms. Built with accessibility in mind and supports all standard HTML input types.
+
+## Installation
+
+```bash
+npm install @nqlib/nqui
+```
+
+## Basic Usage
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/input-examples"
+  componentName="BasicInput"
+>
+  <BasicInput />
+</AutoPreviewWithCode>
+
+## Input Types
+
+The Input component supports all standard HTML input types:
+
+<PreviewWithCode
+  code={`import { Input } from '@nqlib/nqui';
+
+export function InputTypes() {
+  return (
+    <div className="space-y-3">
+      <Input type="text" placeholder="Text input" />
+      <Input type="email" placeholder="Email input" />
+      <Input type="password" placeholder="Password input" />
+      <Input type="number" placeholder="Number input" />
+    </div>
+  );
+}`}
+>
+  <InputTypes />
+</PreviewWithCode>
+
+## States
+
+Inputs can have different states:
+
+<PreviewWithCode
+  code={`import { Input } from '@nqlib/nqui';
+
+export function InputStates() {
+  return (
+    <div className="space-y-3">
+      <Input placeholder="Default input" />
+      <Input disabled placeholder="Disabled input" />
+      <Input defaultValue="Read-only value" readOnly />
+    </div>
+  );
+}`}
+>
+  <InputStates />
+</PreviewWithCode>
+
+## Sizes
+
+Customize input size with className:
+
+<PreviewWithCode
+  code={`import { Input } from '@nqlib/nqui';
+
+export function InputSizes() {
+  return (
+    <div className="space-y-3">
+      <Input className="h-8 text-sm" placeholder="Small input" />
+      <Input className="h-10" placeholder="Default input" />
+      <Input className="h-12 text-base" placeholder="Large input" />
+    </div>
+  );
+}`}
+>
+  <InputSizes />
+</PreviewWithCode>
+
+## API Reference
+
+### Props
+
+The Input component accepts all standard HTML input props:
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `type` | `string` | `"text"` | Input type (text, email, password, number, etc.) |
+| `placeholder` | `string` | - | Placeholder text |
+| `disabled` | `boolean` | `false` | Whether the input is disabled |
+| `readOnly` | `boolean` | `false` | Whether the input is read-only |
+| `value` | `string` | - | Controlled input value |
+| `defaultValue` | `string` | - | Uncontrolled input default value |
+| `onChange` | `(e: ChangeEvent<HTMLInputElement>) => void` | - | Change event handler |
+| `className` | `string` | - | Additional CSS classes |
+
+### Supported Input Types
+
+- `text` - Standard text input
+- `email` - Email input with validation
+- `password` - Password input (masked)
+- `number` - Numeric input
+- `tel` - Telephone number input
+- `url` - URL input
+- `search` - Search input
+- `date` - Date picker
+- `time` - Time picker
+- `datetime-local` - Date and time picker
+- `file` - File upload
+- And all other standard HTML input types

@@ -1,0 +1,129 @@
+---
+title: Calendar
+description: A highly customizable calendar component with single date, multiple date, and date range selection
+preview: calendar
+---
+
+import {
+  CalendarSingle,
+  CalendarRange,
+  CalendarMultiple,
+  CalendarWithValidation,
+  CalendarMultiPanel,
+  CalendarWithDisabled
+} from '@/components/examples/calendar-examples';
+import { AutoPreviewWithCode } from '@/components/auto-preview-with-code';
+
+# Calendar
+
+A highly customizable calendar component built on `react-day-picker` that provides single date, multiple date, and date range selection with advanced features like range validation, touch drag support, and focus management.
+
+## Installation
+
+```bash
+npm install @nqlib/nqui
+```
+
+## Basic Usage
+
+### Single Date Selection
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/calendar-examples"
+  componentName="CalendarSingle"
+>
+  <CalendarSingle />
+</AutoPreviewWithCode>
+
+## Variants
+
+### Range Selection
+
+Select a date range with start and end dates:
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/calendar-examples"
+  componentName="CalendarRange"
+>
+  <CalendarRange />
+</AutoPreviewWithCode>
+
+### Multiple Date Selection
+
+Select multiple individual dates:
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/calendar-examples"
+  componentName="CalendarMultiple"
+>
+  <CalendarMultiple />
+</AutoPreviewWithCode>
+
+### Range with Validation
+
+Enforce minimum and maximum range lengths:
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/calendar-examples"
+  componentName="CalendarWithValidation"
+>
+  <CalendarWithValidation />
+</AutoPreviewWithCode>
+
+### Multi-Panel Calendar
+
+Display multiple months side-by-side:
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/calendar-examples"
+  componentName="CalendarMultiPanel"
+>
+  <CalendarMultiPanel />
+</AutoPreviewWithCode>
+
+### With Disabled Dates
+
+Disable specific dates (e.g., past dates):
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/calendar-examples"
+  componentName="CalendarWithDisabled"
+>
+  <CalendarWithDisabled />
+</AutoPreviewWithCode>
+
+## API Reference
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `mode` | `"single" \| "multiple" \| "range"` | `"single"` | Selection mode |
+| `selected` | `Date \| Date[] \| { from?: Date; to?: Date }` | - | Selected date(s) or range |
+| `onSelect` | `(selected: Date \| Date[] \| { from?: Date; to?: Date } \| undefined) => void` | - | Selection callback |
+| `minimumLength` | `number` | `0` | Minimum number of days in a range (range mode only) |
+| `maximumLength` | `number` | - | Maximum number of days in a range (range mode only) |
+| `focus` | `"start" \| "end" \| null` | - | Which end of the range is being selected |
+| `onFocusChange` | `(focus: "start" \| "end" \| null) => void` | - | Focus change callback |
+| `touchDragEnabled` | `boolean` | `false` | Enable touch drag for range selection on mobile |
+| `locale` | `Locale` (from `date-fns`) | - | Locale for date formatting and month names |
+| `numberOfMonths` | `number` | `1` | Number of months to display side-by-side |
+| `showOutsideDays` | `boolean` | `true` | Show dates from previous/next month |
+| `disabled` | `(date: Date) => boolean` | - | Function to determine if a date is disabled |
+| `month` | `Date` | - | Currently displayed month |
+| `onMonthChange` | `(month: Date) => void` | - | Month change callback |
+
+### Selection Modes
+
+- **single**: Select a single date
+- **multiple**: Select multiple individual dates
+- **range**: Select a date range with start and end dates
+
+### Features
+
+- **Range Validation**: Enforce minimum and maximum range lengths
+- **Focus Management**: Control which end of a range is being selected
+- **Touch Drag Support**: Drag to select date ranges on touch devices
+- **Multi-Panel Support**: Display multiple months side-by-side
+- **Locale Support**: Full internationalization via `date-fns` locales
+- **Disabled Date Handling**: Visual and functional disabled states

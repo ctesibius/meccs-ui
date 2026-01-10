@@ -1,0 +1,193 @@
+---
+title: Select
+description: A dropdown select component built on Radix UI primitives
+preview: select
+---
+
+import {
+  BasicSelect,
+  SelectWithGroups,
+  SelectSizes,
+  SelectStates
+} from '@/components/examples/select-examples';
+import { AutoPreviewWithCode } from '@/components/auto-preview-with-code';
+import { PreviewWithCode } from '@/components/preview-with-code';
+
+# Select
+
+A dropdown select component built on Radix UI primitives, providing accessible and customizable select functionality.
+
+## Installation
+
+```bash
+npm install @nqlib/nqui
+```
+
+## Basic Usage
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/select-examples"
+  componentName="BasicSelect"
+>
+  <BasicSelect />
+</AutoPreviewWithCode>
+
+## With Multiple Options
+
+<PreviewWithCode
+  code={`import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@nqlib/nqui';
+
+export function SelectWithGroups() {
+  return (
+    <Select>
+      <SelectTrigger>
+        <SelectValue placeholder="Select a framework" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="react">React</SelectItem>
+        <SelectItem value="vue">Vue</SelectItem>
+        <SelectItem value="angular">Angular</SelectItem>
+        <SelectItem value="svelte">Svelte</SelectItem>
+      </SelectContent>
+    </Select>
+  );
+}`}
+>
+  <SelectWithGroups />
+</PreviewWithCode>
+
+## Sizes
+
+Select supports different sizes:
+
+<PreviewWithCode
+  code={`import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@nqlib/nqui';
+
+export function SelectSizes() {
+  return (
+    <div className="space-y-3">
+      <Select>
+        <SelectTrigger size="sm">
+          <SelectValue placeholder="Small select" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="1">Option 1</SelectItem>
+          <SelectItem value="2">Option 2</SelectItem>
+        </SelectContent>
+      </Select>
+      <Select>
+        <SelectTrigger size="default">
+          <SelectValue placeholder="Default select" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="1">Option 1</SelectItem>
+          <SelectItem value="2">Option 2</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}`}
+>
+  <SelectSizes />
+</PreviewWithCode>
+
+## States
+
+<PreviewWithCode
+  code={`import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@nqlib/nqui';
+
+export function SelectStates() {
+  return (
+    <div className="space-y-3">
+      <Select defaultValue="option1">
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="option1">Selected Option</SelectItem>
+          <SelectItem value="option2">Option 2</SelectItem>
+        </SelectContent>
+      </Select>
+      <Select disabled>
+        <SelectTrigger>
+          <SelectValue placeholder="Disabled select" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="option1">Option 1</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}`}
+>
+  <SelectStates />
+</PreviewWithCode>
+
+## API Reference
+
+### Select Components
+
+The Select component is composed of several sub-components:
+
+- **Select**: Root component (Radix Select.Root)
+- **SelectTrigger**: The button that opens the select
+- **SelectValue**: Displays the selected value
+- **SelectContent**: The dropdown content container
+- **SelectItem**: Individual selectable option
+- **SelectGroup**: Groups related options
+- **SelectLabel**: Label for a group
+- **SelectSeparator**: Visual separator between groups
+
+### Props
+
+#### Select (Root)
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | - | Controlled selected value |
+| `defaultValue` | `string` | - | Uncontrolled default value |
+| `onValueChange` | `(value: string) => void` | - | Value change handler |
+| `disabled` | `boolean` | `false` | Whether the select is disabled |
+| `open` | `boolean` | - | Controlled open state |
+| `defaultOpen` | `boolean` | `false` | Default open state |
+| `onOpenChange` | `(open: boolean) => void` | - | Open state change handler |
+
+#### SelectTrigger
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `"sm" \| "default"` | `"default"` | Size of the trigger |
+| `className` | `string` | - | Additional CSS classes |
+
+#### SelectItem
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | - | Item value (required) |
+| `disabled` | `boolean` | `false` | Whether the item is disabled |
+| `className` | `string` | - | Additional CSS classes |
+
+### Features
+
+- **Accessibility**: Full keyboard navigation and screen reader support
+- **Customizable**: All components accept className for styling
+- **Theme-aware**: Automatically adapts to light/dark themes
+- **Validation**: Supports `aria-invalid` for form validation states

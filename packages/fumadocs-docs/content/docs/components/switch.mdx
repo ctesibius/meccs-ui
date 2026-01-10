@@ -1,0 +1,133 @@
+---
+title: Switch
+description: A toggle switch component built on Radix UI primitives
+preview: switch
+---
+
+import {
+  BasicSwitch,
+  SwitchStates,
+  SwitchWithLabel
+} from '@/components/examples/switch-examples';
+import { AutoPreviewWithCode } from '@/components/auto-preview-with-code';
+import { PreviewWithCode } from '@/components/preview-with-code';
+
+# Switch
+
+A toggle switch component built on Radix UI primitives, perfect for on/off settings and binary choices.
+
+## Installation
+
+```bash
+npm install @nqlib/nqui
+```
+
+## Basic Usage
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/switch-examples"
+  componentName="BasicSwitch"
+>
+  <BasicSwitch />
+</AutoPreviewWithCode>
+
+## States
+
+<PreviewWithCode
+  code={`import { Switch } from '@nqlib/nqui';
+import { Label } from '@nqlib/nqui';
+
+export function SwitchStates() {
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center space-x-2">
+        <Switch id="enabled" defaultChecked />
+        <Label htmlFor="enabled" className="text-sm">Enabled</Label>
+      </div>
+      <div className="flex items-center space-x-2">
+        <Switch id="disabled" />
+        <Label htmlFor="disabled" className="text-sm">Disabled</Label>
+      </div>
+      <div className="flex items-center space-x-2">
+        <Switch id="disabled-checked" disabled defaultChecked />
+        <Label htmlFor="disabled-checked" className="text-sm text-muted-foreground">Disabled checked</Label>
+      </div>
+    </div>
+  );
+}`}
+>
+  <SwitchStates />
+</PreviewWithCode>
+
+## With Labels
+
+<PreviewWithCode
+  code={`import { Switch } from '@nqlib/nqui';
+import { Label } from '@nqlib/nqui';
+import { useState } from 'react';
+
+export function SwitchWithLabel() {
+  const [airplaneMode, setAirplaneMode] = useState(false);
+  const [wifi, setWifi] = useState(true);
+  const [bluetooth, setBluetooth] = useState(false);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <Label htmlFor="airplane" className="text-sm font-medium">
+          Airplane Mode
+        </Label>
+        <Switch
+          id="airplane"
+          checked={airplaneMode}
+          onCheckedChange={setAirplaneMode}
+        />
+      </div>
+      <div className="flex items-center justify-between">
+        <Label htmlFor="wifi" className="text-sm font-medium">
+          Wi-Fi
+        </Label>
+        <Switch
+          id="wifi"
+          checked={wifi}
+          onCheckedChange={setWifi}
+        />
+      </div>
+      <div className="flex items-center justify-between">
+        <Label htmlFor="bluetooth" className="text-sm font-medium">
+          Bluetooth
+        </Label>
+        <Switch
+          id="bluetooth"
+          checked={bluetooth}
+          onCheckedChange={setBluetooth}
+        />
+      </div>
+    </div>
+  );
+}`}
+>
+  <SwitchWithLabel />
+</PreviewWithCode>
+
+## API Reference
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `checked` | `boolean` | - | Controlled checked state |
+| `defaultChecked` | `boolean` | `false` | Uncontrolled default checked state |
+| `onCheckedChange` | `(checked: boolean) => void` | - | Checked state change handler |
+| `disabled` | `boolean` | `false` | Whether the switch is disabled |
+| `required` | `boolean` | `false` | Whether the switch is required |
+| `name` | `string` | - | Form name attribute |
+| `value` | `string` | - | Form value attribute |
+| `className` | `string` | - | Additional CSS classes |
+
+### Features
+
+- **Accessibility**: Full keyboard navigation and screen reader support
+- **Smooth animations**: Smooth thumb transition on state change
+- **Theme-aware**: Automatically adapts to light/dark themes
+- **Form integration**: Works seamlessly with HTML forms

@@ -1,0 +1,115 @@
+---
+title: Textarea
+description: A multi-line text input component for longer form content
+preview: textarea
+---
+
+import {
+  BasicTextarea,
+  TextareaSizes,
+  TextareaStates,
+  TextareaWithValue
+} from '@/components/examples/textarea-examples';
+import { AutoPreviewWithCode } from '@/components/auto-preview-with-code';
+import { PreviewWithCode } from '@/components/preview-with-code';
+
+# Textarea
+
+A multi-line text input component for collecting longer form content like comments, descriptions, or messages.
+
+## Installation
+
+```bash
+npm install @nqlib/nqui
+```
+
+## Basic Usage
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/textarea-examples"
+  componentName="BasicTextarea"
+>
+  <BasicTextarea />
+</AutoPreviewWithCode>
+
+## Sizes
+
+Customize textarea height with className:
+
+<PreviewWithCode
+  code={`import { Textarea } from '@nqlib/nqui';
+
+export function TextareaSizes() {
+  return (
+    <div className="space-y-3">
+      <Textarea className="min-h-20" placeholder="Small textarea" />
+      <Textarea className="min-h-32" placeholder="Medium textarea" />
+      <Textarea className="min-h-48" placeholder="Large textarea" />
+    </div>
+  );
+}`}
+>
+  <TextareaSizes />
+</PreviewWithCode>
+
+## States
+
+Textareas can have different states:
+
+<PreviewWithCode
+  code={`import { Textarea } from '@nqlib/nqui';
+
+export function TextareaStates() {
+  return (
+    <div className="space-y-3">
+      <Textarea placeholder="Default textarea" />
+      <Textarea disabled placeholder="Disabled textarea" />
+      <Textarea defaultValue="Read-only content" readOnly />
+    </div>
+  );
+}`}
+>
+  <TextareaStates />
+</PreviewWithCode>
+
+## With Default Value
+
+<PreviewWithCode
+  code={`import { Textarea } from '@nqlib/nqui';
+
+export function TextareaWithValue() {
+  return (
+    <Textarea
+      defaultValue="This is a textarea with some default content. You can edit this text."
+      className="min-h-24"
+    />
+  );
+}`}
+>
+  <TextareaWithValue />
+</PreviewWithCode>
+
+## API Reference
+
+### Props
+
+The Textarea component accepts all standard HTML textarea props:
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `placeholder` | `string` | - | Placeholder text |
+| `disabled` | `boolean` | `false` | Whether the textarea is disabled |
+| `readOnly` | `boolean` | `false` | Whether the textarea is read-only |
+| `value` | `string` | - | Controlled textarea value |
+| `defaultValue` | `string` | - | Uncontrolled textarea default value |
+| `onChange` | `(e: ChangeEvent<HTMLTextAreaElement>) => void` | - | Change event handler |
+| `rows` | `number` | - | Number of visible rows |
+| `cols` | `number` | - | Number of visible columns |
+| `className` | `string` | - | Additional CSS classes |
+
+### Features
+
+- **Auto-resize**: Uses `field-sizing-content` for automatic height adjustment
+- **Accessibility**: Full ARIA support and keyboard navigation
+- **Validation**: Supports `aria-invalid` for form validation states
+- **Theme-aware**: Automatically adapts to light/dark themes

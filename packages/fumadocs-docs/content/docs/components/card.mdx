@@ -1,0 +1,203 @@
+---
+title: Card
+description: A flexible card component for displaying content in a contained format
+preview: card
+---
+
+import {
+  BasicCard,
+  CardWithDescription,
+  CardWithFooter,
+  CardGrid,
+  ComplexCard
+} from '@/components/examples/card-examples';
+
+# Card
+
+Cards are used to display content in a contained format. The Card component provides a structured way to organize related information.
+
+## Installation
+
+```bash
+npm install @nqlib/nqui
+```
+
+## Basic Usage
+
+<PreviewWithCode
+  code={`import { Card, CardHeader, CardTitle, CardContent } from '@nqlib/nqui';
+
+export function BasicCard() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Card Title</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p>Card content goes here</p>
+      </CardContent>
+    </Card>
+  );
+}`}
+>
+  <BasicCard />
+</PreviewWithCode>
+
+## With Description
+
+Cards can include a description:
+
+<PreviewWithCode
+  code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@nqlib/nqui';
+
+export function CardWithDescription() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Card Title</CardTitle>
+        <CardDescription>This is a description of the card content</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p>Card content goes here</p>
+      </CardContent>
+    </Card>
+  );
+}`}
+>
+  <CardWithDescription />
+</PreviewWithCode>
+
+## With Footer
+
+Cards can include a footer section:
+
+<PreviewWithCode
+  code={`import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@nqlib/nqui';
+import { Button } from '@nqlib/nqui';
+
+export function CardWithFooter() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Card Title</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p>Card content goes here</p>
+      </CardContent>
+      <CardFooter>
+        <Button>Action</Button>
+      </CardFooter>
+    </Card>
+  );
+}`}
+>
+  <CardWithFooter />
+</PreviewWithCode>
+
+## Grid Layout
+
+Cards work great in grid layouts:
+
+<PreviewWithCode
+  code={`import { Card, CardHeader, CardTitle, CardContent } from '@nqlib/nqui';
+
+export function CardGrid() {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <Card>
+        <CardHeader>
+          <CardTitle>Card 1</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>Content for card 1</p>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Card 2</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>Content for card 2</p>
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Card 3</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>Content for card 3</p>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}`}
+>
+  <CardGrid />
+</PreviewWithCode>
+
+## Complex Example
+
+A more complex card with multiple elements:
+
+<PreviewWithCode
+  code={`import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@nqlib/nqui';
+import { Button } from '@nqlib/nqui';
+
+export function ComplexCard() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Project Alpha</CardTitle>
+        <CardDescription>Active project with 12 team members</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-2">
+          <p className="text-sm">Status: In Progress</p>
+          <p className="text-sm">Due Date: March 15, 2024</p>
+          <p className="text-sm">Progress: 65%</p>
+        </div>
+      </CardContent>
+      <CardFooter className="flex justify-between">
+        <Button variant="outline">View Details</Button>
+        <Button>Edit Project</Button>
+      </CardFooter>
+    </Card>
+  );
+}`}
+>
+  <ComplexCard />
+</PreviewWithCode>
+
+## API Reference
+
+### Card Components
+
+The Card component is composed of several sub-components:
+
+- **Card**: The root container component
+- **CardHeader**: Container for the card header (title, description)
+- **CardTitle**: The card title
+- **CardDescription**: Optional description text
+- **CardContent**: Main content area
+- **CardFooter**: Optional footer section
+
+### Props
+
+All card components accept standard HTML div props and can be styled with className.
+
+### Usage Pattern
+
+```tsx
+<Card>
+  <CardHeader>
+    <CardTitle>Title</CardTitle>
+    <CardDescription>Optional description</CardDescription>
+  </CardHeader>
+  <CardContent>
+    {/* Main content */}
+  </CardContent>
+  <CardFooter>
+    {/* Footer content */}
+  </CardFooter>
+</Card>
+```

@@ -1,0 +1,150 @@
+---
+title: Button
+description: A versatile button component with multiple variants and sizes
+preview: button
+---
+
+import {
+  BasicButton,
+  ButtonVariants,
+  ButtonSizes,
+  ButtonStates,
+  ButtonWithIcons
+} from '@/components/examples/button-examples';
+import { AutoPreviewWithCode } from '@/components/auto-preview-with-code';
+
+# Button
+
+The Button component is a versatile element for user interactions, built on top of Radix UI primitives with enhanced styling options.
+
+## Installation
+
+```bash
+npm install @nqlib/nqui
+```
+
+## Basic Usage
+
+<AutoPreviewWithCode
+  examplePath="@/components/examples/button-examples"
+  componentName="BasicButton"
+>
+  <BasicButton />
+</AutoPreviewWithCode>
+
+## Variants
+
+Buttons come in different visual variants:
+
+<PreviewWithCode
+  code={`import { Button } from '@nqlib/nqui';
+
+export function ButtonVariants() {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Button variant="default">Default</Button>
+      <Button variant="destructive">Destructive</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="link">Link</Button>
+    </div>
+  );
+}`}
+>
+  <ButtonVariants />
+</PreviewWithCode>
+
+## Sizes
+
+Buttons support multiple sizes:
+
+<PreviewWithCode
+  code={`import { Button } from '@nqlib/nqui';
+
+export function ButtonSizes() {
+  return (
+    <div className="flex items-center gap-2">
+      <Button size="sm">Small</Button>
+      <Button size="default">Default</Button>
+      <Button size="lg">Large</Button>
+    </div>
+  );
+}`}
+>
+  <ButtonSizes />
+</PreviewWithCode>
+
+## States
+
+Buttons can have different states:
+
+<PreviewWithCode
+  code={`import { Button } from '@nqlib/nqui';
+
+export function ButtonStates() {
+  return (
+    <div className="flex gap-2">
+      <Button>Default</Button>
+      <Button disabled>Disabled</Button>
+      <Button variant="outline" disabled>Disabled Outline</Button>
+    </div>
+  );
+}`}
+>
+  <ButtonStates />
+</PreviewWithCode>
+
+## With Icons
+
+Buttons can include icons:
+
+<PreviewWithCode
+  code={`import { Button } from '@nqlib/nqui';
+import { Download, ArrowRight } from 'lucide-react';
+
+export function ButtonWithIcons() {
+  return (
+    <div className="flex gap-2">
+      <Button>
+        <Download className="mr-2 h-4 w-4" />
+        Download
+      </Button>
+      <Button variant="outline">
+        Continue
+        <ArrowRight className="ml-2 h-4 w-4" />
+      </Button>
+    </div>
+  );
+}`}
+>
+  <ButtonWithIcons />
+</PreviewWithCode>
+
+
+## API Reference
+
+### Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `"default" \| "destructive" \| "outline" \| "secondary" \| "ghost" \| "link"` | `"default"` | The visual style variant |
+| `size` | `"default" \| "sm" \| "lg" \| "icon"` | `"default"` | The size of the button |
+| `disabled` | `boolean` | `false` | Whether the button is disabled |
+| `asChild` | `boolean` | `false` | Render as child component (Radix UI pattern) |
+
+### Variants
+
+- **default**: Primary button style with solid background
+- **destructive**: Red/danger variant for destructive actions
+- **outline**: Button with border and transparent background
+- **secondary**: Secondary button style
+- **ghost**: Minimal styling, no border or background
+- **link**: Text button that looks like a link
+
+### Sizes
+
+- **sm**: Small button (compact)
+- **default**: Standard button size
+- **lg**: Large button
+- **icon**: Square button for icon-only buttons
